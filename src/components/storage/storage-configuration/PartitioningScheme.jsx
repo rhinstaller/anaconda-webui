@@ -86,54 +86,64 @@ const getMountPointLabel = mountPoint => (
 // A device without a mount point is swap, which is excluded under that name.
 const getExcludeKey = device => device.mountPoint || device.format;
 
-/* A request can only drop mount points the default layout already creates, so
- * the layout itself decides what there is to offer. Mount points the platform
- * needs to boot are not negotiable, and a mount point the user already dropped
- * is missing from the layout but still has to keep its checkbox.
+/* Returns the preview of the user's request (devices) and the mount points the
+ * scheme can create (schemeMountPoints), which become the checkboxes.
+ *
+ * To learn which mount points the scheme can create, configure the request once
+ * per scheme and file system with nothing excluded. Then configure the request
+ * itself, so the last configured partitioning is always the one that gets saved.
  */
-const getOptionalMountPoints = ({ constraints, devices, excluded }) => {
-    const required = (constraints ?? []).map(constraint => constraint["mount-point"].v);
-    const inLayout = (devices ?? []).map(getExcludeKey);
-
-    return [...new Set([...inLayout, ...excluded])]
-            .filter(mountPoint => !required.includes(mountPoint))
-            .sort();
-};
-
-const useLayoutPreview = ({ reclaimActions, request }) => {
+const usePreview = ({ reclaimActions, request }) => {
     const [preview, setPreview] = useState({ isLoading: true });
-    const latestRequest = useRef(0);
+    const mountPointsCache = useRef({});
     const queue = useRef(Promise.resolve());
 
     useEffect(() => {
-        const requestId = ++latestRequest.current;
-        // Show the spinner instead of the previous layout while recomputing,
-        // but drop a stale error so a fixed configuration stops showing the
-        // old complaint.
-        setPreview({ isLoading: true });
+        let cancelled = false;
+        const excluded = request["excluded-mount-points"].v;
+        // The disks cannot change while the modal is open, so this identifies the list.
+        const key = request["partitioning-scheme"].v + ":" + (request["file-system-type"]?.v ?? "");
+
+        // Show the spinner, and the checkboxes when this scheme was seen before.
+        setPreview({ isLoading: true, schemeMountPoints: mountPointsCache.current[key] });
+
+        const configure = toConfigure => createPartitioningFromRequest({ configure: true, reclaimActions, request: toConfigure })
+                .then(({ layout }) => layout);
 
         const timer = setTimeout(() => {
-            // Configure one partitioning at a time so that the newest request is
-            // also the last one announced by the backend as the current layout.
+            // One partitioning at a time, so the newest request is also the last
+            // one announced by the backend as the current layout.
             queue.current = queue.current.catch(() => {}).then(async () => {
-                if (requestId !== latestRequest.current) {
+                if (cancelled) {
                     return;
                 }
 
                 try {
-                    const { layout } = await createPartitioningFromRequest({ configure: true, reclaimActions, request });
-                    if (requestId === latestRequest.current) {
-                        setPreview({ devices: layout, isLoading: false });
+                    const isCached = Object.hasOwn(mountPointsCache.current, key);
+                    let devices;
+                    if (!isCached) {
+                        devices = await configure({ ...request, "excluded-mount-points": cockpit.variant("as", []) });
+                        mountPointsCache.current[key] = [...new Set(devices.map(getExcludeKey))].sort();
+                    }
+                    // With nothing excluded, the run above already is the user's request.
+                    if (isCached || excluded.length > 0) {
+                        devices = await configure(request);
+                    }
+                    if (!cancelled) {
+                        setPreview({ devices, isLoading: false, schemeMountPoints: mountPointsCache.current[key] });
                     }
                 } catch (error) {
-                    if (requestId === latestRequest.current) {
-                        setPreview({ error, isLoading: false });
+                    if (!cancelled) {
+                        setPreview({ error, isLoading: false, schemeMountPoints: mountPointsCache.current[key] });
                     }
                 }
             });
         }, PREVIEW_DEBOUNCE_MS);
 
-        return () => clearTimeout(timer);
+        return () => {
+            cancelled = true;
+            clearTimeout(timer);
+        };
     }, [reclaimActions, request]);
 
     return preview;
@@ -240,24 +250,19 @@ const ConfigureModal = ({ initialConfig, initialRequest, onCancel, onSave, recla
     const [config, setConfig] = useState(initialConfig);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitError, setSubmitError] = useState();
+
     const scheme = schemes.find(s => s.id === config.scheme);
     const hasFileSystemType = scheme?.hasFileSystemType ?? false;
+    // Keep the exclusions this scheme ignores, a switch back may create them.
     const request = useMemo(
         () => getAutopartDBusRequest({ ...config, baseRequest: initialRequest, hasFileSystemType }),
         [config, hasFileSystemType, initialRequest]
     );
-    const { devices, error, isLoading } = useLayoutPreview({ reclaimActions, request });
+    const { devices, error, isLoading, schemeMountPoints } = usePreview({ reclaimActions, request });
 
-    // Compute the checkbox list once from the first preview, then keep it static
-    const [optionalMountPoints, setOptionalMountPoints] = useState(null);
-
-    useEffect(() => {
-        if (devices && optionalMountPoints === null) {
-            setOptionalMountPoints(
-                getOptionalMountPoints({ constraints, devices, excluded: initialConfig.excluded })
-            );
-        }
-    }, [devices, optionalMountPoints, constraints, initialConfig.excluded]);
+    // Mount points the platform needs to boot are not negotiable.
+    const required = (constraints ?? []).map(constraint => constraint["mount-point"].v);
+    const optionalMountPoints = (schemeMountPoints ?? []).filter(mountPoint => !required.includes(mountPoint));
 
     const toggleMountPoint = (mountPoint, isCreated) => setConfig({
         ...config,
@@ -317,7 +322,7 @@ const ConfigureModal = ({ initialConfig, initialRequest, onCancel, onSave, recla
                               onChange={fileSystem => setConfig({ ...config, fileSystem })}
                               options={supportedFileSystems.map(id => ({ id, title: id }))}
                             />}
-                            {optionalMountPoints && optionalMountPoints.length > 0 &&
+                            {optionalMountPoints.length > 0 &&
                             <FormGroup>
                                 {optionalMountPoints.map(mountPoint => (
                                     <Checkbox
