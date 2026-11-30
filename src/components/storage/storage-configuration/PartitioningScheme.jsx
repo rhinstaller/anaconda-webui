@@ -327,7 +327,7 @@ const ConfigureModal = ({ initialConfig, initialRequest, onCancel, onSave, recla
                                 {optionalMountPoints.map(mountPoint => (
                                     <Checkbox
                                       key={mountPoint}
-                                      id={`${idPrefix}-create-${mountPoint.replace(/\//g, "-")}`}
+                                      id={`${idPrefix}-create-${mountPoint.replace(/^\//, "").replace(/\//g, "-")}`}
                                       label={getMountPointLabel(mountPoint)}
                                       isChecked={!config.excluded.includes(mountPoint)}
                                       isDisabled={isLoading}
