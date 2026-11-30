@@ -3,7 +3,7 @@
 # Copyright (C) 2026 Red Hat, Inc.
 # SPDX-License-Identifier: LGPL-2.1-or-later
 
-from anacondalib import VirtInstallMachineCase
+from anacondalib import VirtInstallMachineCase, disk_images
 from installer import Installer
 from review import Review
 from storage import BOOT_PARTITION_DEFAULT_SIZE, EFI_PARTITION_DEFAULT_SIZE, Storage
@@ -54,7 +54,8 @@ class TestStoragePartitioningScheme(VirtInstallMachineCase):
         # The preview shows the layout of the partitioning the request creates,
         # which on Btrfs is a subvolume for each mount point. The test image uses
         # the Fedora Server profile, which asks only for root, so there are no
-        # optional mount points to offer here.
+        # optional mount points to offer here. TestStoragePartitioningSchemeDestructive
+        # boots the base profile, which asks for /home too.
         s.check_preview_row(mount_point="/", file_system="btrfs")
         s.check_preview_row(mount_point="/boot")
 
@@ -180,6 +181,64 @@ class TestStoragePartitioningScheme(VirtInstallMachineCase):
         # The applied request keeps both the reclaimed space and the scheme.
         r.check_disk_row("vda", "/", "vda3, LVM", reformat=True, fs_type="ext4")
         r.check_disk_row("vda", "/boot", "vda2", reformat=True, fs_type="ext4")
+
+
+# The base profile asks for /home, so the modal has a mount point to offer.
+class TestStoragePartitioningSchemeDestructive(VirtInstallMachineCase):
+    provision = {"machine1": {"additional_boot_options": "inst.profile=fedora"}}
+
+    # /home needs 50 GiB free on LVM, so this disk is too small for it.
+    @disk_images([("", 15)])
+    def testOptionalMountPoints(self):
+        """
+        Description:
+            Offer the mount points a scheme creates and keep what was unchecked
+
+        Expected results:
+            - Btrfs offers /home, the profile asks for it
+            - Unchecking /home drops it from the preview and is saved
+            - Switching to LVM resolves the preview and drops the checkbox,
+              because /home needs 50 GiB free that this disk does not have
+            - The exclusion survives a scheme that does not create /home
+        """
+        b = self.browser
+        m = self.machine
+
+        i = Installer(b, m)
+        s = Storage(b, m)
+
+        i.open()
+        i.reach(i.steps.INSTALLATION_METHOD)
+        s.set_scenario("erase-all")
+        i.next(next_page=i.steps.STORAGE_CONFIGURATION)
+
+        s.open_modal()
+        s.set_scheme("BTRFS")
+        s.check_create_mount_point("/home")
+        s.check_preview_row(mount_point="/home")
+
+        s.set_create_mount_point("/home", False)
+        s.check_create_mount_point("/home", False)
+        s.check_preview_row(mount_point="/home", present=False)
+        s.save_modal()
+
+        # The saved request keeps the exclusion, so it comes back with the modal.
+        s.open_modal()
+        s.check_create_mount_point("/home", False)
+
+        # LVM needs 50 GiB free for /home, so here it has none to offer.
+        s.set_scheme("LVM")
+        s.check_create_mount_point_present("/home", False)
+        s.check_preview_row(mount_point="/")
+        s.save_modal()
+        s.check_summary("LVM")
+
+        # The exclusion outlives the scheme that ignores it.
+        s.open_modal()
+        s.set_scheme("BTRFS")
+        s.check_create_mount_point("/home", False)
+        s.check_preview_row(mount_point="/home", present=False)
+        s.close_modal()
 
 
 if __name__ == '__main__':

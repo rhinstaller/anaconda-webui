@@ -818,6 +818,25 @@ class StoragePartitioningScheme():
         else:
             self.browser.wait_not_present(f"#{self._PREFIX}-file-system-toggle")
 
+    def _mount_point_checkbox(self, mount_point):
+        """Checkbox that keeps a mount point the scheme creates."""
+        return f"#{self._PREFIX}-create-{mount_point.lstrip('/').replace('/', '-')}"
+
+    @log_step(snapshot_before=True)
+    def set_create_mount_point(self, mount_point, created=True):
+        self.browser.set_checked(self._mount_point_checkbox(mount_point), created)
+        self.wait_preview_done()
+
+    def check_create_mount_point(self, mount_point, created=True):
+        state = ":checked" if created else ":not(:checked)"
+        self.browser.wait_visible(self._mount_point_checkbox(mount_point) + state)
+
+    def check_create_mount_point_present(self, mount_point, present=True):
+        if present:
+            self.browser.wait_visible(self._mount_point_checkbox(mount_point))
+        else:
+            self.browser.wait_not_present(self._mount_point_checkbox(mount_point))
+
     def check_preview_row(self, mount_point=None, device=None, file_system=None, present=True):
         row = f"#{self._PREFIX}-preview tr"
         if mount_point is not None:
