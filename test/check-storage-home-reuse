@@ -10,7 +10,7 @@ from installer import Installer
 from review import Review
 from storage import BOOT_PARTITION_DEFAULT_SIZE, BOOT_PARTITION_DEFAULT_SIZE_GB, EFI_PARTITION_DEFAULT_SIZE, Storage
 from testlib import nondestructive, skipImage, test_main  # pylint: disable=import-error
-from utils import move_standard_fedora_disk_to_MBR_disk, move_standard_fedora_disk_to_win_disk, pretend_default_scheme, rsync_directory
+from utils import move_standard_fedora_disk_to_MBR_disk, move_standard_fedora_disk_to_win_disk, pretend_default_scheme
 
 TEST_DIR = os.path.dirname(__file__)
 ROOT_DIR = os.path.dirname(TEST_DIR)
@@ -56,12 +56,11 @@ class _TestStorageHomeReuseHelpers:
         btrfs subvolume create /mnt/root
         btrfs subvolume create /mnt/home
 
-        # Copy data from the first disk / to the new disk
+        # Copy root and home from the Fedora cloud image's Btrfs partition.
         mkdir -p /mnt-fedora
-        mount /dev/{dev_fedora}4 /mnt-fedora
-        """)
-
-        rsync_directory(self.machine, "/mnt-fedora", "/mnt/")
+        mount -o ro,subvolid=5 /dev/{dev_fedora}3 /mnt-fedora
+        rsync -aHAXx /mnt-fedora/root /mnt-fedora/home /mnt/
+        """, timeout=90)
 
         self.machine.execute(f"""
         # Adjust /etc/fstab to contain the new device UUIDS
@@ -73,9 +72,9 @@ class _TestStorageHomeReuseHelpers:
         umount -l /mnt
         cryptsetup close crypt
 
-        # Do the same for /boot
+        # Copy the boot subvolume to the separate ext4 partition.
         mount /dev/{dev}2 /mnt
-        mount /dev/{dev_fedora}3 /mnt-fedora
+        mount -o ro,subvol=boot /dev/{dev_fedora}3 /mnt-fedora
         rsync -aAXHv /mnt-fedora/ /mnt/
 
         umount -l /mnt-fedora
@@ -177,7 +176,7 @@ class TestStorageHomeReuse(VirtInstallMachineCase, _TestStorageHomeReuseHelpers)
     def _testMultipleRoots_partition_disk(self):
         self._remove_unknown_mountpoints("vda")
 
-    @disk_images([("fedora-rawhide", 15), ("fedora-43", 15), ("debian-testing", 15)])
+    @disk_images([("fedora-rawhide", 15), ("fedora-45", 15), ("debian-testing", 15)])
     @skipImage("btrfs support missing on fedora-eln image", "fedora-eln-boot")
     # FIXME: Reinstall option does not work with UEFI when /boot is on btrfs
     # @run_boot("bios", "efi")
@@ -249,7 +248,7 @@ class TestStorageHomeReuseDestructive(VirtInstallMachineCase, _TestStorageHomeRe
         self._remove_unknown_mountpoints("vda")
         self.move_standard_fedora_disk_to_encrypted("/dev/vda", "vdb", "einszwei")
 
-    @disk_images([("fedora-rawhide", 15), ("fedora-43", 15)])
+    @disk_images([("fedora-rawhide", 15), ("fedora-45", 15)])
     def testHomeReuseFedoraEncrypted(self):
         """
         Description:
