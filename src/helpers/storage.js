@@ -5,7 +5,42 @@
 
 import cockpit from "cockpit";
 
+import { runStorageTask, scanDevicesWithTask } from "../apis/storage.js";
+import { setBootloaderDrive } from "../apis/storage_bootloader.js";
+import { resetPartitioning } from "../apis/storage_partitioning.js";
+
+import { getDiskSelectionAction, setReclaimActionsAction } from "../actions/storage-actions.js";
+
 import { checkIfArraysAreEqual } from "./utils.js";
+
+/* Rescan the storage devices and refresh the disk selection.
+ *
+ * Resets the partitioning and the bootloader drive, as the set of devices (and
+ * thus the valid bootloader location) may have changed.
+ *
+ * @param {function} onSuccess - Called after the rescan and refresh finish
+ * @param {function} onFail - Error handler
+ * @param {function} dispatch - The store dispatch function
+ */
+export const rescanDevices = ({ dispatch, onFail, onSuccess }) => {
+    // The reclaim actions reference device names from the scan they were
+    // taken from, so they cannot be replayed after a rescan.
+    dispatch(setReclaimActionsAction({ reclaimActions: [] }));
+    return scanDevicesWithTask()
+            .then(task => {
+                return runStorageTask({
+                    onFail,
+                    onSuccess: () => Promise.all([
+                        resetPartitioning(),
+                        setBootloaderDrive({ drive: "" }),
+                    ])
+                            .then(() => dispatch(getDiskSelectionAction()))
+                            .then(onSuccess)
+                            .catch(onFail),
+                    task
+                });
+            });
+};
 
 export const requestsFromDbus = (requests) => {
     return requests.map(request => Object.entries(request).reduce((acc, [key, value]) => ({ ...acc, [key]: value.v }), {}));
