@@ -16,18 +16,11 @@ import { Flex, FlexItem } from "@patternfly/react-core/dist/esm/layouts/Flex/ind
 import { Stack } from "@patternfly/react-core/dist/esm/layouts/Stack/index.js";
 import { SyncAltIcon } from "@patternfly/react-icons/dist/esm/icons/sync-alt-icon";
 
-import {
-    runStorageTask,
-    scanDevicesWithTask,
-} from "../../../apis/storage.js";
 import { setBootloaderDrive } from "../../../apis/storage_bootloader.js";
 import { setSelectedDisks } from "../../../apis/storage_disks_selection.js";
-import { resetPartitioning } from "../../../apis/storage_partitioning.js";
-
-import { getDiskSelectionAction, setReclaimActionsAction } from "../../../actions/storage-actions.js";
 
 import { debug as loggerDebug } from "../../../helpers/log.js";
-import { getDeviceChildren, selectDefaultDisks } from "../../../helpers/storage.js";
+import { getDeviceChildren, rescanDevices, selectDefaultDisks } from "../../../helpers/storage.js";
 import { checkIfArraysAreEqual } from "../../../helpers/utils.js";
 
 import { StorageContext } from "../../../contexts/Common.jsx";
@@ -40,6 +33,8 @@ import {
 } from "../../../hooks/Storage.jsx";
 
 import { EmptyStatePanel } from "cockpit-components-empty-state.jsx";
+
+import { SpecializedDisksSelect } from "./SpecializedDisksSelect.jsx";
 
 import "./InstallationDestination.scss";
 
@@ -178,29 +173,16 @@ const LocalDisksSelect = ({
 
 const rescanDisks = (setIsRescanningDisks, dispatch, errorHandler) => {
     setIsRescanningDisks(true);
-    // The reclaim actions reference device names from the scan they were
-    // taken from, so they cannot be replayed after a rescan.
-    dispatch(setReclaimActionsAction({ reclaimActions: [] }));
-
-    scanDevicesWithTask()
-            .then(task => {
-                return runStorageTask({
-                    onFail: exc => {
-                        setIsRescanningDisks(false);
-                        errorHandler(exc);
-                    },
-                    onSuccess: () => Promise.all([
-                        resetPartitioning(),
-                        setBootloaderDrive({ drive: "" }),
-                    ])
-                            .then(() => dispatch(getDiskSelectionAction()))
-                            .finally(() => {
-                                setIsRescanningDisks(false);
-                            })
-                            .catch(errorHandler),
-                    task
-                });
-            });
+    rescanDevices({
+        dispatch,
+        onFail: exc => {
+            setIsRescanningDisks(false);
+            errorHandler(exc);
+        },
+        onSuccess: () => {
+            setIsRescanningDisks(false);
+        },
+    });
 };
 
 export const InstallationDestination = ({
@@ -262,7 +244,17 @@ export const InstallationDestination = ({
 
     return (
         <FormSection
-          title={<Title headingLevel={headingLevel} id={idPrefix + "-disk-selector-title"}>{_("Destination")}</Title>}
+          title={
+              <Flex
+                alignItems={{ default: "alignItemsCenter" }}
+                justifyContent={{ default: "justifyContentSpaceBetween" }}
+              >
+                  <Title headingLevel={headingLevel} id={idPrefix + "-disk-selector-title"}>
+                      {_("Destination")}
+                  </Title>
+                  <SpecializedDisksSelect dispatch={dispatch} />
+              </Flex>
+          }
         >
             <FormGroup>
                 <Flex direction={{ default: "column" }} spaceItems={{ default: "spaceItemsSm" }}>
