@@ -21,7 +21,7 @@ BOTS_DIR = f'{ROOT_DIR}/bots'
 @nondestructive
 class TestStorageMountPoints(VirtInstallMachineCase, StorageCase):
     @run_boot("bios", "efi")
-    @disk_images([("", 15), ("fedora-43", "15")])
+    @disk_images([("", 15), ("fedora-45", "15")])
     @skipImage("btrfs support missing on fedora-eln image", "fedora-eln-boot")
     def testBasic(self):
         """
@@ -63,8 +63,8 @@ class TestStorageMountPoints(VirtInstallMachineCase, StorageCase):
                 next_idx += 1
 
             s.check_mountpoint_row(next_idx, "/boot", "Select a device", False)
-            s.select_mountpoint_row_device(next_idx, f"{dev}3")
-            s.check_mountpoint_row_format_type(next_idx, "ext4")
+            s.select_mountpoint_row_device(next_idx, "boot")
+            s.check_mountpoint_row_format_type(next_idx, "btrfs")
             next_idx += 1
 
             return next_idx
@@ -98,13 +98,11 @@ class TestStorageMountPoints(VirtInstallMachineCase, StorageCase):
         # verify review screen
         r.check_disk(dev, "16.1 GB vdb (Virtio Block Device)")
 
-        next_idx = 2
         if self.is_efi:
-            r.check_disk_row(dev, "/boot/efi", f"vdb{next_idx}", "105 MB", True, "efi")
-        next_idx += 1
-        r.check_disk_row(dev, "/boot", f"vdb{next_idx}", "2.10 GB", True, "ext4")
-        r.check_disk_row(dev, "/", f"vdb{next_idx + 1}", "11.8 GB", True, "btrfs subvolume")
-        r.check_disk_row(dev, "/home", f"vdb{next_idx + 1}", "11.8 GB", False)
+            r.check_disk_row(dev, "/boot/efi", f"{dev}2", "105 MB", True, "efi")
+        r.check_disk_row(dev, "/boot", f"{dev}3", "13.8 GB", True, "btrfs subvolume")
+        r.check_disk_row(dev, "/", f"{dev}3", "13.8 GB", True, "btrfs subvolume")
+        r.check_disk_row(dev, "/home", f"{dev}3", "13.8 GB", False)
 
         applied_partitioning = s.dbus_get_applied_partitioning()
 
@@ -117,7 +115,7 @@ class TestStorageMountPoints(VirtInstallMachineCase, StorageCase):
         if self.is_efi:
             s.check_mountpoint_row(next_idx, "/boot/efi", f"{dev}2", False)
             next_idx += 1
-        s.check_mountpoint_row(next_idx, "/boot", f"{dev}3", False)
+        s.check_mountpoint_row(next_idx, "/boot", "boot", False)
 
         if self.is_efi:
             i.next(should_fail=True)
@@ -136,10 +134,11 @@ class TestStorageMountPoints(VirtInstallMachineCase, StorageCase):
 
         disk = "/dev/vdb"
         m.execute(f"sgdisk --new=0:0:0 {disk}")
-        m.execute(f"mkswap {disk}5")
+        m.execute(f"mkswap {disk}4")
+        m.execute(f"udevadm trigger --settle --action=change {disk}4")
         s.rescan_disks()
         s.select_mountpoint([("vda", False), ("vdb", True)])
-        s.check_mountpoint_row_device_available(1, f"{dev}5", True, True)
+        s.check_mountpoint_row_device_available(1, f"{dev}4", True, True)
 
     def _testNoRootMountPoint_partition_disk(self):
         b = self.browser
