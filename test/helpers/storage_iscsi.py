@@ -10,7 +10,6 @@ from testlib import Error, wait  # pylint: disable=import-error
 HELPERS_DIR = os.path.dirname(__file__)
 sys.path.append(HELPERS_DIR)
 
-INITIATOR_FILE = "/etc/iscsi/initiatorname.iscsi"
 
 # Directory for the backing files of the 'fileio' backstores on the iSCSI server
 # machine. The files are sparse, so only the data actually written to the
@@ -218,51 +217,6 @@ class StorageISCSIHelpers():
 
         return wait(find_device, msg="Waiting for the iSCSI disk to appear")
 
-    def attach_disk_cockpit(self, test_case, storage,
-                            initiator_iqn, target_iqn,
-                            user_name, discovery_password, auth_password):
-        storage.enter_cockpit_storage()
-        tc = test_case
-
-        tc.click_devices_dropdown("Change iSCSI initiator name")
-        tc.dialog({"name": initiator_iqn})
-
-        tc.click_devices_dropdown("Add iSCSI portal")
-        tc.dialog_wait_open()
-        portal_vals = {"address": self.target_ip}
-        # An empty discovery password means the target does not require
-        # authentication for the discovery, so leave the credentials unset.
-        if discovery_password:
-            portal_vals["username"] = user_name
-            portal_vals["password"] = discovery_password
-        tc.dialog_set_vals(portal_vals)
-        tc.dialog_apply()
-
-        # The dialog closes and a new dialog opens but we can't get
-        # between that, so we just wait for the new fields to
-        # appear.
-        tc.browser.wait_visible(tc.dialog_field("target"))
-        tc.browser.wait_in_text(tc.dialog_field("target"), target_iqn)
-        tc.dialog_apply()
-
-        # Login will fail and a new dialog opens
-        tc.browser.wait_visible(tc.dialog_field("username"))
-        if discovery_password:
-            # With discovery authentication the login credentials are pre-filled
-            # from the discovery, only the password differs for the login.
-            tc.dialog_wait_val("username", user_name)
-            tc.dialog_wait_val("password", discovery_password)
-            tc.dialog_set_val("password", auth_password)
-        else:
-            # Without discovery authentication the login credentials are empty
-            # and have to be filled in.
-            tc.dialog_set_val("username", user_name)
-            tc.dialog_set_val("password", auth_password)
-        tc.dialog_apply()
-        tc.dialog_wait_close()
-
-        storage.exit_cockpit_storage()
-
     def attach_disk(self, browser,
                     initiator_iqn, target_iqn,
                     user_name, discovery_password, auth_password):
@@ -401,28 +355,6 @@ class StorageISCSIHelpers():
         tc.browser.wait_in_text(
             tc.card_row_col("Storage", row_name=f"{device}1", col_index=4),
             mount_point)
-
-    def write_initiator_config(self, root="/mnt/sysroot"):
-        """Copy the iSCSI configuration of the installer to the installed system
-
-        This is what blivet's iscsi.write() does at the end of the installation.
-        It is skipped for a disk attached outside of blivet (in Cockpit storage),
-        so the installed system would not know about the node and could not
-        connect to the target on boot.
-        """
-        self.client.execute(f"""set -eu
-            if [ -d /var/lib/iscsi ]; then
-                rm -rf {root}/var/lib/iscsi
-                cp -a /var/lib/iscsi {root}/var/lib/iscsi
-            fi
-            mkdir -p -m 0755 {root}/etc/iscsi
-            cp -a {INITIATOR_FILE} {root}{INITIATOR_FILE}
-            # 'cp -a' copies the SELinux labels too and /var/lib/iscsi of the
-            # installer runtime is labeled 'mock_var_lib_t' (the runtime image is
-            # built in mock). iscsid is not allowed to read the node database
-            # with such a label ("iscsiadm: No records found" on boot), so
-            # relabel the copied files according to the installed system.
-            chroot {root} restorecon -R /etc/iscsi /var/lib/iscsi""")
 
     def fixup_node_startup(self, root="/mnt/sysroot"):
         """Set node.startup to 'automatic' in the installed system's node database
