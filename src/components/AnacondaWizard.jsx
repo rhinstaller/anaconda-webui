@@ -168,12 +168,7 @@ export const AnacondaWizard = ({ automatedInstall, currentStepId, dispatch, isFe
         return null;
     }
 
-    let startIndex = stepsOrder.findIndex(step => step.isFirstScreen) + 1;
-
-    // HACK: start index is calculated incorrectly for KS installations
-    if (automatedInstall) {
-        startIndex += 1;
-    }
+    const startIndex = stepsOrder.findIndex(step => step.isFirstScreen) + 1;
 
     // Properties from usePage to be passed to the Wizard Footer,
     // in case the Page is not using custom footer.

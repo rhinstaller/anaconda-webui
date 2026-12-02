@@ -25,11 +25,7 @@ class InstallerSteps(UserDict):
     def __init__(self, hidden_steps=None, scenario=None, machine=None):
         super().__init__()
 
-        if (scenario == "mount-point-mapping"):
-            self.STORAGE_CONFIGURATION = "anaconda-screen-storage-configuration-manual"
-
         ACCOUNTS = self.ACCOUNTS
-        CUSTOM_MOUNT_POINT = self.CUSTOM_MOUNT_POINT
         DATE_TIME = self.DATE_TIME
         INSTALLATION_METHOD = self.INSTALLATION_METHOD
         INSTALLATION_SOURCE = self.INSTALLATION_SOURCE
@@ -47,7 +43,6 @@ class InstallerSteps(UserDict):
             INSTALLATION_SOURCE: [SOFTWARE_SELECTION],
             SOFTWARE_SELECTION: [INSTALLATION_METHOD],
             STORAGE_CONFIGURATION: [ACCOUNTS],
-            CUSTOM_MOUNT_POINT: [ACCOUNTS],
             ACCOUNTS: [REVIEW],
             REVIEW: [PROGRESS],
             PROGRESS: [],
@@ -61,26 +56,27 @@ class InstallerSteps(UserDict):
 
         if scenario in ['use-configured-storage', 'use-configured-storage-kickstart', 'home-reuse']:
             _steps_jump[INSTALLATION_METHOD] = [ACCOUNTS]
-            _hidden_steps.extend([CUSTOM_MOUNT_POINT, STORAGE_CONFIGURATION])
+            _hidden_steps.extend([STORAGE_CONFIGURATION])
 
             if scenario != 'use-configured-storage':
                 del _steps_jump[STORAGE_CONFIGURATION]
-                del _steps_jump[CUSTOM_MOUNT_POINT]
         else:
-            _steps_jump[INSTALLATION_METHOD] = [STORAGE_CONFIGURATION, CUSTOM_MOUNT_POINT]
+            _steps_jump[INSTALLATION_METHOD] = [STORAGE_CONFIGURATION]
 
         self._steps_jump = _steps_jump
         self.hidden_steps = _hidden_steps
 
-        _parent_steps = {CUSTOM_MOUNT_POINT: STORAGE_CONFIGURATION}
-        self._parent_steps = _parent_steps
+        self._parent_steps = {}
 
         _steps_callbacks = {
             ACCOUNTS: create_user,
-            STORAGE_CONFIGURATION: lambda browser, machine: StorageEncryption(
-                browser, machine
-            ).set_encryption_selected(False),
         }
+        # The mount point mapping scenario renders the mount point assignment
+        # table instead of the encryption options on the storage configuration page
+        if scenario != "mount-point-mapping":
+            _steps_callbacks[STORAGE_CONFIGURATION] = lambda browser, machine: StorageEncryption(
+                browser, machine
+            ).set_encryption_selected(False)
         self._steps_callbacks = _steps_callbacks
 
 

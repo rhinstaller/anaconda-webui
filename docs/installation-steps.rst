@@ -94,7 +94,7 @@ Installs using only unallocated free space, preserving existing partitions and d
 8. Storage configuration
 ------------------------
 
-Automatic partitioning configuration, disk encryption, and storage options.
+Automatic partitioning configuration, disk encryption, and storage options, or manual mount point mapping for advanced storage setups.
 
 9. Create Account
 -----------------
