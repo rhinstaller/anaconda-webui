@@ -25,7 +25,7 @@ const _ = cockpit.gettext;
 
 const REVIEW_STEP_ID = "anaconda-screen-review";
 const STORAGE_METHOD_STEP_ID = "anaconda-screen-method";
-const MOUNT_POINT_MAPPING_STEP_ID = "anaconda-screen-mount-point-mapping";
+const STORAGE_CONFIGURATION_STEP_ID = "anaconda-screen-storage-configuration";
 
 /** Readiness of storage configuration for the review step */
 const StorageCompleteStatus = Object.freeze({
@@ -101,7 +101,7 @@ const useStorageSpaceNotification = (status, freeSpace, requiredSpace) => {
     const { setStepNotification } = useContext(PageContext) ?? {};
     const { goToStepById } = useWizardContext();
     const fixupStepId = storageScenarioId === "mount-point-mapping"
-        ? MOUNT_POINT_MAPPING_STEP_ID
+        ? STORAGE_CONFIGURATION_STEP_ID
         : STORAGE_METHOD_STEP_ID;
 
     useEffect(() => {

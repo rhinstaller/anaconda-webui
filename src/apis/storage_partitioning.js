@@ -6,7 +6,9 @@ import cockpit from "cockpit";
 
 import {
     bootloaderTypes,
+    filterPartitioningRequests,
     getDeviceDisk,
+    requestsToDbus,
 } from "../helpers/storage.js";
 import { _callClient, _getProperty } from "./helpers.js";
 
@@ -472,12 +474,35 @@ export const createPartitioningFromRequest = async ({ configure = false, reclaim
     };
 };
 
-export const applyStorage = async ({ devices, luks, partitioning }) => {
-    if (luks?.encrypted !== undefined) {
-        await partitioningSetEncrypt({ encrypt: luks.encrypted, partitioning });
-    }
-    if (luks?.passphrase) {
-        await partitioningSetPassphrase({ partitioning, passphrase: luks.passphrase });
+/**
+ * Configure, apply and validate the given partitioning.
+ *
+ * For manual partitioning, the given mount point assignment `requests` (plain format)
+ * are filtered and set on the partitioning first.
+ * For automatic partitioning, the given `luks` encryption settings are set first.
+ *
+ * @param {Object} devices          Device data, used to select the bootloader drive
+ * @param {Object} luks             Encryption settings (automatic partitioning only)
+ * @param {string} partitioning     DBus path to a partitioning
+ * @param {Array} requests          Mount point assignment requests (manual partitioning only)
+ */
+export const applyStorage = async ({ devices, luks, partitioning, requests }) => {
+    const method = await getPartitioningMethod({ partitioning });
+
+    if (method === "MANUAL") {
+        if (requests) {
+            await setManualPartitioningRequests({
+                partitioning,
+                requests: requestsToDbus(filterPartitioningRequests(requests)),
+            });
+        }
+    } else {
+        if (luks?.encrypted !== undefined) {
+            await partitioningSetEncrypt({ encrypt: luks.encrypted, partitioning });
+        }
+        if (luks?.passphrase) {
+            await partitioningSetPassphrase({ partitioning, passphrase: luks.passphrase });
+        }
     }
 
     const [currentBootDrive, selectedDisks] = await Promise.all([
@@ -486,7 +511,6 @@ export const applyStorage = async ({ devices, luks, partitioning }) => {
     ]);
     const shouldResetBootDrive = currentBootDrive && !selectedDisks?.includes(currentBootDrive);
 
-    const method = await getPartitioningMethod({ partitioning });
     if (method === "MANUAL") {
         const requests = await gatherRequests({ partitioning });
         const bootloaderDevice = requests.find(request => bootloaderTypes.includes(request["format-type"].v))?.["device-spec"].v;

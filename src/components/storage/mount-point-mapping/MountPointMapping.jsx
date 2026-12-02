@@ -13,18 +13,15 @@ import { MenuToggle } from "@patternfly/react-core/dist/esm/components/MenuToggl
 import { Select, SelectGroup, SelectOption } from "@patternfly/react-core/dist/esm/components/Select/index.js";
 import { Switch } from "@patternfly/react-core/dist/esm/components/Switch/index.js";
 import { TextInput } from "@patternfly/react-core/dist/esm/components/TextInput/index.js";
-import { useWizardFooter } from "@patternfly/react-core/dist/esm/components/Wizard/index.js";
 import { Flex, FlexItem } from "@patternfly/react-core/dist/esm/layouts/Flex/index.js";
 import { TrashIcon } from "@patternfly/react-icons/dist/esm/icons/trash-icon";
 
 import {
-    applyStorage,
     gatherRequests,
     setManualPartitioningRequests
 } from "../../../apis/storage_partitioning.js";
 
 import {
-    filterPartitioningRequests,
     getDeviceAncestors,
     getDeviceChildren,
     getLockedEncryptedDevices,
@@ -44,13 +41,10 @@ import { getNewPartitioning, useMountPointConstraints, useOriginalDevices } from
 import { EmptyStatePanel } from "cockpit-components-empty-state.jsx";
 import { ListingTable } from "cockpit-components-table.jsx";
 
-import { AnacondaWizardFooter } from "../../AnacondaWizardFooter.jsx";
-import { createStorageValidationNotification } from "../Common.jsx";
-
 import "./MountPointMapping.scss";
 
 const _ = cockpit.gettext;
-const SCREEN_ID = "anaconda-screen-mount-point-mapping";
+const SCREEN_ID = "anaconda-screen-storage-configuration";
 
 /* Filter out the partitioning requests array to contain only:
  * - rows with required mount points
@@ -718,65 +712,7 @@ export const usePartitioningReuse = () => {
 };
 
 export const MountPointMapping = () => {
-    // Display custom footer
-    const getFooter = useMemo(() => <CustomFooter />, []);
-    useWizardFooter(getFooter);
-
     return (
         <RequestsTable idPrefix={SCREEN_ID + "-table"} />
     );
-};
-
-const CustomFooter = () => {
-    const { setIsFormDisabled, setIsFormValid, setStepNotification } = useContext(PageContext) ?? {};
-    const { partitioning } = useContext(StorageContext);
-    const devices = useOriginalDevices();
-    const step = SCREEN_ID;
-    const [partitioningApplied, setPartitioningApplied] = useState(false);
-
-    const onNext = async ({ goToNextStep }) => {
-        if (partitioningApplied) {
-            setPartitioningApplied(false);
-            setStepNotification();
-            goToNextStep();
-            setIsFormDisabled(false);
-            return;
-        }
-
-        const partitioningPath = partitioning.path;
-
-        setIsFormDisabled(true);
-
-        try {
-            // Before applying storage, filter requests from partitioning.requests
-            // partitioning.requests are in plain format, but filterPartitioningRequests handles both
-            const filteredRequests = filterPartitioningRequests(partitioning.requests || []);
-            // Convert to DBus format before sending to backend
-            await setManualPartitioningRequests({
-                partitioning: partitioningPath,
-                requests: requestsToDbus(filteredRequests),
-            });
-
-            const { validationReport } = await applyStorage({ devices, partitioning: partitioningPath });
-            const notification = createStorageValidationNotification(validationReport, step);
-
-            setStepNotification(notification);
-            setPartitioningApplied(notification?.variant === "warning");
-            // Applying the partitioning again would only fail again, this time with
-            // a misleading error, because the disks are already used up.
-            setIsFormValid(notification?.variant !== "danger");
-
-            if (!notification) {
-                goToNextStep();
-            }
-        } catch (ex) {
-            setPartitioningApplied(false);
-            setIsFormValid(false);
-            setStepNotification({ message: ex.message || String(ex), step });
-        } finally {
-            setIsFormDisabled(false);
-        }
-    };
-
-    return <AnacondaWizardFooter onNext={onNext} />;
 };

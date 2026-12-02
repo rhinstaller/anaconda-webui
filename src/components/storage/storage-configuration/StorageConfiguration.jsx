@@ -11,28 +11,55 @@ import { applyStorage } from "../../../apis/storage_partitioning.js";
 
 import { PageContext, StorageContext } from "../../../contexts/Common.jsx";
 
+import { useOriginalDevices, usePartitioningReset } from "../../../hooks/Storage.jsx";
+
 import { AnacondaWizardFooter } from "../../AnacondaWizardFooter.jsx";
 import { createStorageValidationNotification } from "../Common.jsx";
+import { MountPointMapping, usePartitioningReuse } from "../mount-point-mapping/MountPointMapping.jsx";
 import { DiskEncryption } from "./DiskEncryption.jsx";
 import { PartitioningScheme } from "./PartitioningScheme.jsx";
 
 const SCREEN_ID = "anaconda-screen-storage-configuration";
 
+/* Page initialization hook for the storage configuration screen.
+ * The storage scenario can't change while this screen is shown, so the
+ * selected hook stays the same across renders.
+ */
+export const useStorageConfigurationInit = () => {
+    const { storageScenarioId } = useContext(StorageContext);
+    const usePageInit = storageScenarioId === "mount-point-mapping"
+        /* Create a new manual partitioning, reusing the previously assigned requests */
+        ? usePartitioningReuse
+        /* Reset partitioning on page load to prevent stacking planned changes */
+        : usePartitioningReset;
+
+    usePageInit();
+};
+
 export const StorageConfiguration = ({ dispatch, onCritFail }) => {
-    const { setIsFormValid } = useContext(PageContext) ?? {};
-    const { luks, partitioning } = useContext(StorageContext);
+    const { storageScenarioId } = useContext(StorageContext);
+    const isMountPointMapping = storageScenarioId === "mount-point-mapping";
 
     // Display custom footer
-    const getFooter = useMemo(
-        () =>
-            <CustomFooter
-              luks={luks}
-              partitioning={partitioning.path}
-            />,
-        [luks, partitioning.path]
-    );
+    const getFooter = useMemo(() => <CustomFooter />, []);
 
     useWizardFooter(getFooter);
+
+    if (isMountPointMapping) {
+        return <MountPointMapping />;
+    }
+
+    return (
+        <GuidedStorageConfiguration
+          dispatch={dispatch}
+          onCritFail={onCritFail}
+        />
+    );
+};
+
+const GuidedStorageConfiguration = ({ dispatch, onCritFail }) => {
+    const { setIsFormValid } = useContext(PageContext) ?? {};
+    const { luks } = useContext(StorageContext);
 
     useEffect(() => {
         setIsFormValid(!luks.encrypted);
@@ -49,8 +76,10 @@ export const StorageConfiguration = ({ dispatch, onCritFail }) => {
     );
 };
 
-const CustomFooter = ({ luks, partitioning }) => {
+const CustomFooter = () => {
     const { setIsFormDisabled, setIsFormValid, setStepNotification } = useContext(PageContext) ?? {};
+    const { luks, partitioning } = useContext(StorageContext);
+    const devices = useOriginalDevices();
     const step = SCREEN_ID;
     const [partitioningApplied, setPartitioningApplied] = useState(false);
 
@@ -66,7 +95,12 @@ const CustomFooter = ({ luks, partitioning }) => {
 
         setIsFormDisabled(true);
         try {
-            const { validationReport } = await applyStorage({ luks, partitioning });
+            const { validationReport } = await applyStorage({
+                devices,
+                luks,
+                partitioning: partitioning.path,
+                requests: partitioning.requests,
+            });
             const notification = createStorageValidationNotification(validationReport, step);
 
             setStepNotification(notification);

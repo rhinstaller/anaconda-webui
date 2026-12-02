@@ -8,8 +8,9 @@ DATE_TIME = "anaconda-screen-date-time"
 INSTALLATION_METHOD = "anaconda-screen-method"
 INSTALLATION_SOURCE = "anaconda-screen-installation-source"
 SOFTWARE_SELECTION = "anaconda-screen-software-selection"
-CUSTOM_MOUNT_POINT = "anaconda-screen-mount-point-mapping"
 STORAGE_CONFIGURATION = "anaconda-screen-storage-configuration"
+# Mount point mapping is rendered within the storage configuration screen
+CUSTOM_MOUNT_POINT = STORAGE_CONFIGURATION
 ACCOUNTS = "anaconda-screen-accounts"
 REVIEW = "anaconda-screen-review"
 PROGRESS = "anaconda-screen-progress"
