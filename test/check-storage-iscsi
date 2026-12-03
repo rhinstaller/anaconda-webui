@@ -15,63 +15,20 @@ from testlib import test_main  # pylint: disable=import-error
 class TestStorageISCSI(anacondalib.VirtInstallMachineCase, StorageCase):
     provision = iscsi_provision()
 
-    def testBasicCHAP(self):
+    def testBasicCHAPWithRetries(self):
         """
         Description:
             Test that it is possible to attach an iSCSI disk using the
             anaconda-webui iSCSI dialog (discovery and login with CHAP
-            authentication).
-
-        Expected results:
-            - The target is discovered and the login succeeds.
-            - The disk is visible in the Select Destination list after the login
-              triggered devices rescan.
-        """
-        b = self.browser
-        m = self.machine
-        i = Installer(b, m)
-        s = Storage(b, m)
-
-        iscsi = StorageISCSIHelpers(self.machines['iscsi-server'], m)
-
-        auth_password = iscsi.auth_password
-        discovery_password  = iscsi.discovery_password
-        initiator_iqn = iscsi.initiator_iqn
-        target_iqn = iscsi.target_iqn
-        user_name = iscsi.user_name
-
-        iscsi.setup_iscsi_server()
-
-        local_disk = "vda"
-
-        i.open()
-        i.reach(i.steps.INSTALLATION_METHOD)
-        s.check_disk_selected(local_disk)
-
-        iscsi.attach_disk(b,
-                          initiator_iqn,
-                          target_iqn,
-                          user_name,
-                          discovery_password,
-                          auth_password,
-                          )
-
-        iscsi_dev = iscsi.get_device_node()
-        # The login already rescanned the devices, the disk should be present.
-        s.select_disks([(local_disk, True), (iscsi_dev, True)])
-
-    def testBasicCHAPRetries(self):
-        """
-        Description:
-            Test that the anaconda-webui iSCSI dialogs stay usable
-            after a failed discovery or login and allow the user to correct
-            the entered values.
+            authentication), including recovering from failed discovery and
+            login attempts.
 
         Expected results:
             - A failed discovery shows an error in the dialog, fixing the
               password discovers the target.
             - A failed login shows an error in the dialog, fixing the
               password and the initiator name lets the login succeed.
+            - The target is discovered and the login succeeds.
             - The disk is visible in the Select Destination list after the
               login triggered devices rescan.
         """
