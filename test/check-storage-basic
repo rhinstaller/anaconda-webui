@@ -106,12 +106,27 @@ class TestStorageBasic(VirtInstallMachineCase):
         s.check_disk_selected(dev, selected=False)
         i.check_next_disabled(False)
 
+    def _testScenarioSelection_partition_disk(self):
+        # rhbz#2164792: reference a device which is not on any of the usable disks
+        # (/dev/sr0, the installer ISO) in the fstab of the existing Fedora system
+        self.machine.execute("test -b /dev/sr0")
+        self.machine.execute("""
+            set -e
+            mount /dev/vdb3 /mnt
+            echo '/dev/sr0 /media/cdrom auto noauto,ro 0 0' >> /mnt/root/etc/fstab
+            umount /mnt
+        """)
+
+    @disk_images([("", 15), ("fedora-rawhide", 15)])
     def testScenarioSelection(self):
         """
         Description:
             Test that the use-free-space scenario is conditionally available
             and the user selection for scenario is kept when moving back and forth
-            between screens
+            between screens.
+            Test that scenarios availability checks do not crash when the existing
+            Fedora system has a mount point on a device which is not on any of the
+            usable disks (rhbz#2164792).
         """
         b = self.browser
         i = Installer(b, self.machine)
@@ -139,6 +154,12 @@ class TestStorageBasic(VirtInstallMachineCase):
         i.next()
         i.back()
         s.check_scenario_selected("use-free-space")
+
+        # Select the Fedora disk whose fstab references /dev/sr0
+        s.select_disks([("vda", False), ("vdb", True)])
+        s.check_os_detected("vdb", "Fedora Linux")
+        s.wait_scenario_visible("erase-all")
+        b.wait_not_present("#critical-error-bz-report-modal")
 
     def testPartitioningObject(self):
         """
