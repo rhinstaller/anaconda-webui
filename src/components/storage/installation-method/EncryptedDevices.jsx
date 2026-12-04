@@ -90,9 +90,17 @@ const UnlockDialog = ({ dispatch, lockedEncryptedDevices, onClose }) => {
             res => {
                 if (res.every(r => r.status === "fulfilled")) {
                     if (res.every(r => r.value)) {
-                        // Refresh the list of existing systems after unlocking the devices
+                        // Refresh the list of existing systems after unlocking the devices.
+                        // Do not refresh the device data before the task finishes:
+                        // the dialog would get unmounted as there are no more locked
+                        // devices, and the user could continue while the task still
+                        // has the existing systems mounted.
                         findExistingSystems({
-                            onFail: exc => setDialogWarning(exc.message),
+                            onFail: exc => {
+                                setDialogWarning(exc.message);
+                                setInProgress(false);
+                                dispatch(getDevicesAction());
+                            },
                             onSuccess: () => {
                                 onClose();
                                 dispatch(getDevicesAction());
@@ -114,11 +122,11 @@ const UnlockDialog = ({ dispatch, lockedEncryptedDevices, onClose }) => {
                             setDialogWarning(_("Passphrase did not match any locked device"));
                         }
                         setInProgress(false);
-                    }
 
-                    // Blivet does not send a signal when a device is unlocked,
-                    // so we need to refresh the device data manually.
-                    dispatch(getDevicesAction());
+                        // Blivet does not send a signal when a device is unlocked,
+                        // so we need to refresh the device data manually.
+                        dispatch(getDevicesAction());
+                    }
                 }
             },
             exc => {
@@ -132,7 +140,7 @@ const UnlockDialog = ({ dispatch, lockedEncryptedDevices, onClose }) => {
         <Modal
           description={_("All devices using this passphrase will be unlocked")}
           id={idPrefix}
-          position="top" variant="small" isOpen onClose={() => onClose()}
+          position="top" variant="small" isOpen onClose={inProgress ? undefined : () => onClose()}
         >
             <ModalHeader
               title={_("Unlock encrypted devices")}
@@ -177,7 +185,7 @@ const UnlockDialog = ({ dispatch, lockedEncryptedDevices, onClose }) => {
                 <Button variant="primary" onClick={onSubmit} isAriaDisabled={inProgress} isLoading={inProgress} id={idPrefix + "-submit-btn"}>
                     {_("Unlock")}
                 </Button>
-                <Button variant="secondary" onClick={() => onClose()} id={idPrefix + "-close-btn"}>
+                <Button variant="secondary" onClick={() => onClose()} isDisabled={inProgress} id={idPrefix + "-close-btn"}>
                     {_("Close")}
                 </Button>
             </ModalFooter>
