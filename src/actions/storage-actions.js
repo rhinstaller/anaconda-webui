@@ -52,8 +52,14 @@ export const getDevicesAction = () => {
         // where GetDevices snapshots an ID that vanishes before GetDeviceData is called.
         const rootDiskIds = await getUsableDisks();
         const ancestorIds = await getAncestors({ diskIds: rootDiskIds });
+        // Existing systems can reference devices outside of the usable disks trees,
+        // for example an optical drive in /etc/fstab, make sure we have data for them.
+        const existingSystemsDeviceIds = existingSystems.flatMap(system => [
+            ...(system.devices?.v ?? []),
+            ...Object.values(system["mount-points"]?.v ?? {}),
+        ]);
         const deviceData = {};
-        const toVisit = [...new Set([...rootDiskIds, ...ancestorIds])];
+        const toVisit = [...new Set([...rootDiskIds, ...ancestorIds, ...existingSystemsDeviceIds])];
         const visited = new Set();
 
         while (toVisit.length > 0) {

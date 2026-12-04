@@ -43,7 +43,7 @@ export const useAvailabilityHomeReuse = () => {
 
         const getUnknownMountPoints = (scheme, existingOS) => {
             const reuseRequest = getAutopartReuseDBusRequest({ reuseEFIPart, scheme });
-            const isBootloader = (device) => bootloaderTypes.includes(devices[device].formatData.type.v);
+            const isBootloader = (device) => bootloaderTypes.includes(devices[device]?.formatData?.type.v);
             // Ignore bootloader device mount points, they have special handling
             const existingMountPoints = Object.entries(existingOS["mount-points"].v)
                     .filter(mp => !isBootloader(mp[1]))
