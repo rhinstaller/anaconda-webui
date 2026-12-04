@@ -31,6 +31,10 @@ import {
     getSupportedPartitioningSchemes,
 } from "../apis/storage_partitioning.js";
 
+// The backend reports every file system blivet can create.
+// We want to limit them.
+const AUTOPART_FILE_SYSTEMS = ["ext4", "xfs"];
+
 export const getDevicesAction = () => {
     return async (dispatch) => {
         if (installationState.active) {
@@ -131,12 +135,17 @@ export const getDevicesAction = () => {
 
 export const getPartitioningOptionsAction = () => {
     return async (dispatch) => {
-        const [defaultFileSystem, defaultScheme, supportedFileSystems, supportedSchemes] = await Promise.all([
+        let [defaultFileSystem, defaultScheme, supportedFileSystems, supportedSchemes] = await Promise.all([
             getDefaultFileSystemType(),
             getDefaultPartitioningScheme(),
             getSupportedFileSystemTypes(),
             getSupportedPartitioningSchemes(),
         ]);
+
+        supportedFileSystems = supportedFileSystems.filter(type => AUTOPART_FILE_SYSTEMS.includes(type));
+        if (!supportedFileSystems.includes(defaultFileSystem)) {
+            defaultFileSystem = supportedFileSystems[0] ?? defaultFileSystem;
+        }
 
         dispatch({
             payload: { defaultFileSystem, defaultScheme, supportedFileSystems, supportedSchemes },
