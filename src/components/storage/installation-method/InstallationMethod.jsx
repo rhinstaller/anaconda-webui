@@ -29,6 +29,7 @@ import {
 import { AnacondaWizardFooter } from "../../AnacondaWizardFooter.jsx";
 import { createStorageValidationNotification } from "../Common.jsx";
 import { scenarios } from "../scenarios/index.js";
+import { BootloaderSelect } from "./BootloaderSelect.jsx";
 import { InstallationDestination } from "./InstallationDestination.jsx";
 import { InstallationScenario } from "./InstallationScenario.jsx";
 import { ReclaimSpaceModal } from "./ReclaimSpaceModal.jsx";
@@ -83,6 +84,7 @@ export const InstallationMethod = ({
                   setShowStorage={setShowStorage}
                 />
             </DialogsContext.Provider>
+            <BootloaderSelect idPrefix={idPrefix} />
         </Form>
     );
 };

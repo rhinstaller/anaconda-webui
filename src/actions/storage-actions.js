@@ -6,6 +6,7 @@
 import cockpit from "cockpit";
 
 import { installationState } from "../apis/installation_state.js";
+import { getSelectableBootloaderTypes } from "../apis/storage_bootloader.js";
 import {
     getActions,
     getAncestors,
@@ -131,15 +132,18 @@ export const getDevicesAction = () => {
 
 export const getPartitioningOptionsAction = () => {
     return async (dispatch) => {
-        const [defaultFileSystem, defaultScheme, supportedFileSystems, supportedSchemes] = await Promise.all([
+        // Storage consults Payloads for the boot loader choices. Read them before
+        // the wizard asks Payloads for space, which in turn calls Storage.
+        const [defaultFileSystem, defaultScheme, supportedFileSystems, supportedSchemes, bootloaderTypes] = await Promise.all([
             getDefaultFileSystemType(),
             getDefaultPartitioningScheme(),
             getSupportedFileSystemTypes(),
             getSupportedPartitioningSchemes(),
+            getSelectableBootloaderTypes(),
         ]);
 
         dispatch({
-            payload: { defaultFileSystem, defaultScheme, supportedFileSystems, supportedSchemes },
+            payload: { bootloaderTypes, defaultFileSystem, defaultScheme, supportedFileSystems, supportedSchemes },
             type: "GET_PARTITIONING_OPTIONS",
         });
     };

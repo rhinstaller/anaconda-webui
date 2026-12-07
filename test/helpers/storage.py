@@ -384,6 +384,15 @@ class StorageDBus():
         self.machine = machine
         self._bus_address = self.machine.execute("cat /run/anaconda/bus.address")
 
+    def dbus_get_selectable_bootloaders(self):
+        """Return the choices advertised by Anaconda, including on older test images."""
+        busctl = f'busctl --address="{self._bus_address}"'
+        target = f"{STORAGE_SERVICE} {STORAGE_OBJECT_PATH}/Bootloader {STORAGE_INTERFACE}.Bootloader"
+        if "GetSelectableTypes" not in self.machine.execute(f"{busctl} introspect {target}"):
+            return []
+        result = self.machine.execute(f"{busctl} --json=short call {target} GetSelectableTypes")
+        return json.loads(result)["data"][0]
+
     def dbus_scan_devices(self):
         task = self.machine.execute(f'busctl --address="{self._bus_address}" \
             call \
