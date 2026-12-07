@@ -28,6 +28,7 @@ export const storageInitialState = {
     mountPoints: {},
     partitioning: {},
     partitioningOptions: {
+        bootloaderTypes: [],
         defaultFileSystem: "",
         defaultScheme: "",
         supportedFileSystems: [],

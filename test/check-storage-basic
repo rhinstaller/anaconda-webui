@@ -7,6 +7,7 @@ import os
 
 from anacondalib import VirtInstallMachineCase, disk_images, pixel_tests_ignore
 from installer import Installer
+from review import Review
 from storage import Storage
 from testlib import nondestructive, test_main  # pylint: disable=import-error
 from utils import check_cockpit_module_js_error
@@ -259,6 +260,63 @@ class TestStorageBasic(VirtInstallMachineCase):
             "#anaconda-screen-storage-configuration-step-notification",
             "Selected disks vda contain volume group 'vg' that also uses further unselected disks"
         )
+
+
+@nondestructive
+class TestBootloaderSelection(VirtInstallMachineCase):
+    provision = {"machine1": {"payload_type": "dnf"}}
+
+    def testBootloaderLookupDenied(self):
+        """A failed boot loader lookup must not block the rest of the storage wizard."""
+        reload_bus = ('busctl --address="$(cat /run/anaconda/bus.address)" call '
+                      'org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus ReloadConfig')
+        self.write_file("/usr/share/anaconda/dbus/confs/test-bootloader-lookup.conf", """
+            <busconfig>
+              <policy context="mandatory">
+                <deny send_interface="org.fedoraproject.Anaconda.Modules.Storage.Bootloader"
+                      send_member="GetSelectableTypes"/>
+              </policy>
+            </busconfig>
+        """, post_restore_action=reload_bus)
+        self.machine.execute(reload_bus)
+
+        i = Installer(self.browser, self.machine)
+        i.open()
+        i.reach(i.steps.INSTALLATION_METHOD)
+        i.check_next_disabled(False)
+        self.browser.wait_not_present(f"#{i.steps.INSTALLATION_METHOD}-boot-loader")
+        self.assertIn("AccessDenied", self.machine.execute("grep 'Could not query selectable boot loaders' /tmp/anaconda-webui.log"))
+
+    def testBootloaderSelection(self):
+        """Switch boot loaders and verify that the reviewed partition plan follows the choice."""
+        b = self.browser
+        i = Installer(b, self.machine)
+        s = Storage(b, self.machine)
+        r = Review(b, self.machine)
+        picker = f"#{i.steps.INSTALLATION_METHOD}-boot-loader"
+
+        i.open()
+        i.reach(i.steps.INSTALLATION_METHOD)
+        if "SDBOOT" not in s.dbus_get_selectable_bootloaders():
+            i.check_next_disabled(False)
+            b.wait_not_present(picker)
+            return
+
+        b.wait_val(picker, "DEFAULT")
+        b.select_from_dropdown(picker, "SDBOOT")
+        b.wait_val(picker, "SDBOOT")
+        i.check_next_disabled(False)
+        i.reach(i.steps.REVIEW)
+        b.wait_visible('#storage-review-table-vda tr[data-mount="/boot/efi"][data-size="2.00 GB"]')
+        r.check_disk_row_not_present("vda", "/boot")
+
+        i.reach_on_sidebar(i.steps.INSTALLATION_METHOD)
+        b.wait_val(picker, "SDBOOT")
+        b.select_from_dropdown(picker, "DEFAULT")
+        b.wait_val(picker, "DEFAULT")
+        i.check_next_disabled(False)
+        i.reach(i.steps.REVIEW)
+        b.wait_visible('#storage-review-table-vda tr[data-mount="/boot"]')
 
 
 if __name__ == '__main__':
