@@ -1,0 +1,50 @@
+#!/usr/bin/python3
+#
+# Copyright (C) 2026 Red Hat, Inc.
+# SPDX-License-Identifier: LGPL-2.1-or-later
+
+import anacondalib
+from installer import Installer
+from testlib import nondestructive, test_main  # pylint: disable=import-error
+
+
+@nondestructive
+class TestStorageZFCP(anacondalib.VirtInstallMachineCase):
+
+    def testMenuEntry(self):
+        """
+        Description:
+            Test that the zFCP entry is available in the specialized disks
+            menu of the Installation Method step.
+
+        Expected results:
+            - The "Add zFCP device" entry is present in the menu.
+            - The entry is disabled on architectures that do not support zFCP.
+            - The entry opens the zFCP dialog on s390x.
+        """
+        b = self.browser
+        m = self.machine
+        i = Installer(b, m)
+
+        i.open()
+        i.reach(i.steps.INSTALLATION_METHOD)
+
+        b.click("#configure-specialized-disks-button")
+        b.wait_visible("#add-zfcp-device-dialog-button")
+
+        if m.execute("uname -m").strip() == "s390x":
+            b.wait_js_cond(
+                "!document.querySelector('#add-zfcp-device-dialog-button').disabled"
+            )
+            b.click("#add-zfcp-device-dialog-button")
+            b.wait_visible("#add-zfcp-device-dialog-modal")
+            b.click("#add-zfcp-device-dialog-cancel")
+            b.wait_not_present("#add-zfcp-device-dialog-modal")
+        else:
+            b.wait_js_cond(
+                "document.querySelector('#add-zfcp-device-dialog-button').disabled"
+            )
+
+
+if __name__ == '__main__':
+    test_main()

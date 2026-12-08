@@ -9,6 +9,7 @@ import { Dropdown, DropdownList } from "@patternfly/react-core/dist/esm/componen
 import { MenuToggle } from "@patternfly/react-core/dist/esm/components/MenuToggle/index.js";
 
 import { AddISCSITarget, DiscoverISCSITargetModal } from "./ISCSITarget.jsx";
+import { AddZFCPDeviceModal, AddZFCPTarget } from "./ZFCPTarget.jsx";
 
 const _ = cockpit.gettext;
 
@@ -17,6 +18,7 @@ const idPrefix = "configure-specialized-disks";
 export const SpecializedDisksSelect = ({ dispatch }) => {
     const [isOpen, setIsOpen] = useState(false);
     const [isISCSIModalOpen, setIsISCSIModalOpen] = useState(false);
+    const [isZFCPModalOpen, setIsZFCPModalOpen] = useState(false);
 
     return (
         <>
@@ -38,12 +40,18 @@ export const SpecializedDisksSelect = ({ dispatch }) => {
             >
                 <DropdownList>
                     <AddISCSITarget key="iscsi" onOpen={() => setIsISCSIModalOpen(true)} />
+                    <AddZFCPTarget key="zfcp" onOpen={() => setIsZFCPModalOpen(true)} />
                 </DropdownList>
             </Dropdown>
             {isISCSIModalOpen &&
                 <DiscoverISCSITargetModal
                   dispatch={dispatch}
                   onClose={() => setIsISCSIModalOpen(false)}
+                />}
+            {isZFCPModalOpen &&
+                <AddZFCPDeviceModal
+                  dispatch={dispatch}
+                  onClose={() => setIsZFCPModalOpen(false)}
                 />}
         </>
     );
