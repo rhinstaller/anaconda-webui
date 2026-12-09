@@ -476,7 +476,7 @@ class ISCSILoginDialog():
         if xfail:
             self.browser.wait_in_text(f"{modal} #{self.idPrefix}-error", xfail)
         else:
-            # The login triggers a devices rescan, which can take a while on a
+            # The login triggers a devices refresh, which can take a while on a
             # network attached device, before both dialogs close.
             with self.browser.wait_timeout(120):
                 self.browser.wait_not_present(modal)

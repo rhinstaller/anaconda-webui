@@ -28,7 +28,7 @@ import {
 } from "../../../apis/storage_iscsi.js";
 
 import { objectsFromDbus } from "../../../apis/helpers.js";
-import { rescanDevices } from "../../../helpers/storage.js";
+import { findNewDevices } from "../../../helpers/storage.js";
 
 import { ModalError } from "cockpit-components-inline-notification.jsx";
 
@@ -239,7 +239,9 @@ const LoginISCSITargetModal = ({ dispatch, node, onClose, onSuccess, portal }) =
                 setError(exc);
             },
             onSuccess: () => {
-                return rescanDevices({
+                // Unlike doing the the complete storageReset, finding the devices
+                // just updates the live storage model (as in the GTK frontend).
+                return findNewDevices({
                     dispatch,
                     onFail: exc => {
                         setLoginInProgress(false);
