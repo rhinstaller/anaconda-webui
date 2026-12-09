@@ -7,9 +7,10 @@ import cockpit from "cockpit";
 
 import { runStorageTask, scanDevicesWithTask } from "../apis/storage.js";
 import { setBootloaderDrive } from "../apis/storage_bootloader.js";
+import { findDevicesWithTask } from "../apis/storage_devicetree.js";
 import { resetPartitioning } from "../apis/storage_partitioning.js";
 
-import { getDiskSelectionAction, setReclaimActionsAction } from "../actions/storage-actions.js";
+import { getDevicesAction, getDiskSelectionAction, setReclaimActionsAction } from "../actions/storage-actions.js";
 
 import { checkIfArraysAreEqual } from "./utils.js";
 
@@ -34,6 +35,49 @@ export const rescanDevices = ({ dispatch, onFail, onSuccess }) => {
                         resetPartitioning(),
                         setBootloaderDrive({ drive: "" }),
                     ])
+                            .then(() => dispatch(getDiskSelectionAction()))
+                            .then(onSuccess)
+                            .catch(onFail),
+                    task
+                });
+            });
+};
+
+/* Find new storage devices and refresh the devices and disk selection.
+ *
+ * Unlike rescanDevices(), this only repopulates the current device tree, so it
+ * preserves the existing storage model and device IDs.
+ *
+ * The partitioning has to be reset before finding the devices. Otherwise the
+ * main device tree can still point to the partitioning playground, the found
+ * devices would not be visible to the partitioning modules, and a later reset
+ * would discard them. This is the same ordering the GTK frontend uses.
+ *
+ * Failures of the resets or of starting the device find are intentionally not
+ * caught, so they propagate as an unhandled rejection and surface on the
+ * Installation Failed screen, the same way scanDevicesWithTask does in
+ * rescanDevices. They are not recoverable by the caller (e.g. retrying the
+ * iSCSI login), unlike the errors reported via onFail.
+ *
+ * @param {function} onSuccess - Called after the devices are refreshed
+ * @param {function} onFail - Error handler for the device find task and the
+ *   following refresh
+ * @param {function} dispatch - The store dispatch function
+ */
+export const findNewDevices = ({ dispatch, onFail, onSuccess }) => {
+    // Resetting the partitioning drops the playground that held the reclaimed
+    // space, and the device set just changed, so discard the stale reclaim plan.
+    dispatch(setReclaimActionsAction({ reclaimActions: [] }));
+
+    return Promise.all([
+        resetPartitioning(),
+        setBootloaderDrive({ drive: "" }),
+    ])
+            .then(() => findDevicesWithTask())
+            .then(task => {
+                return runStorageTask({
+                    onFail,
+                    onSuccess: () => dispatch(getDevicesAction())
                             .then(() => dispatch(getDiskSelectionAction()))
                             .then(onSuccess)
                             .catch(onFail),

@@ -148,6 +148,13 @@ export const getMountPoints = ({ deviceTree } = {}) => {
     return new DeviceTree(deviceTree).callViewer("GetMountPoints", []);
 };
 
+/**
+ * @returns {Promise}           Resolves a DBus path to a task
+ */
+export const findDevicesWithTask = () => {
+    return new DeviceTree().callHandler("FindDevicesWithTask", []);
+};
+
 export const findExistingSystems = async ({ onFail, onSuccess }) => {
     const tasks = await new StorageClient().client.call(
         OBJECT_PATH,
