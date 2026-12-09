@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anaconda 38.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 19:56+0000\n"
+"POT-Creation-Date: 2026-12-08 13:41+0000\n"
 "PO-Revision-Date: 2026-10-11 04:15+0000\n"
 "Last-Translator: Khoa Le <inctenone@gmail.com>\n"
 "Language-Team: Vietnamese <https://translate.fedoraproject.org/projects/"
@@ -19,14 +19,14 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 2026.10.1\n"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:143
-#: src/components/storage/installation-method/InstallationDestination.jsx:280
+#: src/components/storage/installation-method/InstallationDestination.jsx:138
+#: src/components/storage/installation-method/InstallationDestination.jsx:272
 msgid "$0 $1"
 msgstr "$0$1"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:349
-#: src/components/storage/installation-method/InstallationDestination.jsx:163
-#: src/components/storage/installation-method/InstallationDestination.jsx:273
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:343
+#: src/components/storage/installation-method/InstallationDestination.jsx:158
+#: src/components/storage/installation-method/InstallationDestination.jsx:265
 msgid "$0 ($1)"
 msgstr "$0 ($1)"
 
@@ -66,19 +66,19 @@ msgstr[0] "$0 cảnh báo"
 msgid "$0 will be deleted"
 msgstr "$0 sẽ được xoá"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:190
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:184
 msgid "'$0' filesystem cannot be on an encrypted block device"
 msgstr "Hệ thống tập tin '$0' không thể nằm trên thiết bị khối mã hóa"
 
-#: src/helpers/storage.js:267
+#: src/helpers/storage.js:302
 msgid "'$0' must be assigned to $1"
 msgstr "$0 phải được gán cho $1"
 
-#: src/helpers/storage.js:270
+#: src/helpers/storage.js:305
 msgid "'$0' must be on a device formatted to '$1'"
 msgstr "'$0' phải được lưu vào thiết bị có định dạng '$1'"
 
-#: src/helpers/storage.js:261
+#: src/helpers/storage.js:296
 msgid ""
 "'$0' must be on an EFI System Partition. The selected partition uses a FAT "
 "filesystem, but is not marked as an ESP. Set the partition type to EFI "
@@ -124,7 +124,11 @@ msgstr "Hoạt động"
 msgid "Add another server..."
 msgstr "Thêm máy chủ khác..."
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:644
+#: src/components/storage/installation-method/ISCSITarget.jsx:52
+msgid "Add iSCSI target"
+msgstr ""
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:638
 msgid "Add mount"
 msgstr "Thêm điểm gắn kết"
 
@@ -202,6 +206,10 @@ msgstr "Tự động thiết lập múi giờ"
 msgid "Available free space: $0. Installation requires: $1."
 msgstr "Bộ nhớ còn trống: $0. Việc cài đặt cần: $1."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:166
+msgid "Available targets"
+msgstr ""
+
 #: src/components/error/BugzillaReport.jsx:599
 #: src/components/error/BugzillaReport.jsx:624
 #: src/components/AnacondaWizardFooter.jsx:62
@@ -245,9 +253,19 @@ msgstr ""
 "cho mục đích thử nghiệm và phát triển, và sẵn sàng báo cáo bất kỳ lỗi hoặc "
 "sự cố nào để cải thiện phần mềm này."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:273
+msgid "CHAP credentials for initiator authentication by target"
+msgstr ""
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:140
+msgid "CHAP discovery authentication"
+msgstr ""
+
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:382
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:72
-#: src/components/storage/installation-method/InstallationDestination.jsx:379
+#: src/components/storage/installation-method/InstallationDestination.jsx:371
+#: src/components/storage/installation-method/ISCSITarget.jsx:208
+#: src/components/storage/installation-method/ISCSITarget.jsx:312
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:229
 #: src/components/localization/Keyboard.jsx:282
 #: src/components/error/Error.jsx:163 src/components/review/Hostname.jsx:127
@@ -272,7 +290,7 @@ msgstr "Các ổ đã chọn không đủ bộ nhớ."
 msgid "Change"
 msgstr "Thay đổi"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:351
+#: src/components/storage/installation-method/InstallationDestination.jsx:343
 msgid "Change destination"
 msgstr "Thay đổi đích"
 
@@ -315,7 +333,7 @@ msgstr "Xóa tìm kiếm"
 msgid "Click 'Next' again to proceed despite these warnings."
 msgstr "Nhấn \"Tiếp” lần nữa để tiếp tục dù có các cảnh báo này."
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:384
+#: src/components/storage/installation-method/InstallationDestination.jsx:376
 #: src/components/storage/installation-method/EncryptedDevices.jsx:181
 #: src/components/network/CockpitNetworkConfiguration.jsx:64
 msgid "Close"
@@ -360,6 +378,12 @@ msgstr "Cấu hình máy chủ NTP tùy chỉnh"
 
 #: src/components/network/CockpitNetworkConfiguration.jsx:40
 msgid "Configure network"
+msgstr "Cấu hình mạng"
+
+#: src/components/storage/installation-method/SpecializedDisksSelect.jsx:35
+#, fuzzy
+#| msgid "Configure network"
+msgid "Configure specialized & network disks"
 msgstr "Cấu hình mạng"
 
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:117
@@ -428,11 +452,11 @@ msgstr "Xóa phân vùng"
 msgid "Create account"
 msgstr "Tạo tài khoản"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:66
+#: src/components/storage/installation-method/InstallationDestination.jsx:61
 msgid "Currently installed: $0"
 msgstr "Đang cài đặt: $0"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:225
 msgid "Custom"
 msgstr "Tùy chỉnh"
 
@@ -457,7 +481,7 @@ msgstr "Xóa một số phân vùng có thể khiến $0 không khởi động �
 msgid "Description"
 msgstr "Mô tả"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:265
+#: src/components/storage/installation-method/InstallationDestination.jsx:253
 msgid "Destination"
 msgstr "Đích đến"
 
@@ -474,7 +498,7 @@ msgid "Detected valid storage layout:"
 msgstr "Đã phát hiện bố cục lưu trữ hợp lệ:"
 
 #: src/components/storage/StorageReview.jsx:246
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:620
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:614
 msgid "Device"
 msgstr "Thiết bị"
 
@@ -482,11 +506,15 @@ msgstr "Thiết bị"
 msgid "Disabled"
 msgstr ""
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:388
+#: src/components/storage/installation-method/ISCSITarget.jsx:117
+msgid "Discover iSCSI targets"
+msgstr ""
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:382
 msgid "Duplicate device."
 msgstr "Thiết bị trùng lặp."
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:237
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
 msgid "Duplicate mount point."
 msgstr "Điểm gắn kết trùng lặp."
 
@@ -697,6 +725,10 @@ msgstr "Đang trong quá trình"
 msgid "Initializing..."
 msgstr "Đang khởi tạo..."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:121
+msgid "Initiator name"
+msgstr ""
+
 #: src/components/storage/scenarios/use-free-space/index.js:27
 #: src/components/storage/scenarios/use-configured-storage/index.js:25
 #: src/components/storage/scenarios/use-configured-storage/index.js:39
@@ -739,7 +771,7 @@ msgstr "Loại cài đặt"
 msgid "Installing"
 msgstr "Đang cài đặt"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:311
+#: src/components/storage/installation-method/InstallationDestination.jsx:303
 msgid "Insufficient disk space"
 msgstr "Dung lượng đĩa không đủ"
 
@@ -819,22 +851,20 @@ msgstr "Vị trí"
 msgid "Locked devices"
 msgstr "Các thiết bị đã khoá"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:184
+#: src/components/storage/installation-method/ISCSITarget.jsx:304
 #: src/components/login/LoginPage.jsx:118
 msgid "Log in"
 msgstr "Đăng nhập"
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:266
+msgid "Log in to iSCSI target $0"
+msgstr ""
 
 #: src/components/localization/Keyboard.jsx:124
 #: src/components/localization/Keyboard.jsx:128
 msgid "Make current"
 msgstr "Đặt làm hiện tại"
-
-#: src/components/storage/mount-point-mapping/index.js:19
-msgid "Manual disk configuration"
-msgstr "Cài đặt ổ cứng thủ công"
-
-#: src/components/storage/mount-point-mapping/index.js:20
-msgid "Manual disk configuration: Mount point mapping"
-msgstr "Cấu hình đĩa thủ công: Phân vùng gắn kết"
 
 #: src/components/review/Hostname.jsx:111
 msgid "May contain letters, numbers, and dashes."
@@ -852,7 +882,7 @@ msgstr "Trung gian"
 msgid "Metalink"
 msgstr ""
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:314
+#: src/components/storage/installation-method/InstallationDestination.jsx:306
 msgid "Minimum of $0 required"
 msgstr "Yêu cầu tối thiểu $0"
 
@@ -860,7 +890,7 @@ msgstr "Yêu cầu tối thiểu $0"
 msgid "Mirrorlist"
 msgstr ""
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:137
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:131
 msgid "Mismatch between parent device and child device reformat selection."
 msgstr "Lựa chọn định dạng lại không khớp giữa thiết bị cha và thiết bị con."
 
@@ -871,12 +901,12 @@ msgstr "Đang thăm dò (probe) đĩa..."
 
 #: src/components/storage/StorageReview.jsx:250
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:222
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:619
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:613
 msgid "Mount point"
 msgstr "Điểm gắn kết"
 
 #: src/components/storage/scenarios/mount-point-mapping/index.js:23
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:617
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:611
 msgid "Mount point assignment"
 msgstr "Phân bổ điểm gắn kết"
 
@@ -943,16 +973,16 @@ msgstr "Lỗi plugin mạng"
 msgid "Next"
 msgstr "Tiếp tục"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:624
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:618
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:162
 msgid "No devices"
 msgstr "Không có thiết bị"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:125
+#: src/components/storage/installation-method/InstallationDestination.jsx:120
 msgid "No disks available"
 msgstr "Không có thiết bị nào có sẵn"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:323
+#: src/components/storage/installation-method/InstallationDestination.jsx:315
 msgid "No disks selected"
 msgstr "Không có đĩa nào được chọn"
 
@@ -1043,6 +1073,13 @@ msgstr "Chuỗi mật khẩu không trùng với bất cứ thiết bị nào đ
 msgid "Passphrases must match"
 msgstr "Chuỗi mật khẩu phải trùng khớp"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:152
+#: src/components/storage/installation-method/ISCSITarget.jsx:285
+#, fuzzy
+#| msgid "Password set."
+msgid "Password"
+msgstr "Mật khẩu đã được đặt."
+
 #: src/components/installation/InstallationProgress.jsx:277
 msgid "Pending"
 msgstr "Đang chờ xử lý"
@@ -1061,7 +1098,7 @@ msgstr "Vui lòng nhập mã PIN"
 msgid "Please report this issue at $0."
 msgstr "báo cáo sự cố thủ công"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:326
+#: src/components/storage/installation-method/InstallationDestination.jsx:318
 msgid "Please select at least one disk to continue"
 msgstr "Vui lòng chọn ít nhất một đĩa để tiếp tục"
 
@@ -1168,7 +1205,7 @@ msgstr "Thu hồi dung lượng"
 msgid "Reclaim space (required)"
 msgstr "Thu hồi dung lượng (bắt buộc)"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:230
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:224
 msgid "Recommended"
 msgstr "Đề xuất"
 
@@ -1176,8 +1213,8 @@ msgstr "Đề xuất"
 msgid "Recommended partitions:"
 msgstr "Phân vùng được đề xuất:"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:408
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:621
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:402
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:615
 msgid "Reformat"
 msgstr "Định dạng lại"
 
@@ -1190,8 +1227,8 @@ msgstr ""
 msgid "Reinstall Fedora"
 msgstr "Cài đặt lại Fedora"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:435
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:622
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:429
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:616
 #: src/components/localization/Keyboard.jsx:157
 #: src/components/localization/Keyboard.jsx:161
 msgid "Remove"
@@ -1268,7 +1305,7 @@ msgstr "Đang báo lỗi..."
 msgid "Repository URL"
 msgstr "Trống"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:229
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:223
 msgid "Required"
 msgstr "Bắt buộc"
 
@@ -1276,11 +1313,11 @@ msgstr "Bắt buộc"
 msgid "Requirements"
 msgstr "Yêu cầu"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:116
+#: src/components/storage/installation-method/InstallationDestination.jsx:111
 msgid "Rescan devices"
 msgstr "Quét lại các thiết bị"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:97
+#: src/components/storage/installation-method/InstallationDestination.jsx:92
 msgid "Rescanning of the disks failed."
 msgstr "Quét lại các đĩa thất bại."
 
@@ -1385,12 +1422,12 @@ msgid ""
 "Secure your data using disk-based encryption. Only applies to new partitions"
 msgstr "Bảo mật dữ liệu bằng mã hóa đĩa. Chỉ áp dụng cho các phân vùng mới"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:376
+#: src/components/storage/installation-method/InstallationDestination.jsx:368
 msgid "Select"
 msgstr "Chọn"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:304
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:338
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:298
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:332
 msgid "Select a device"
 msgstr "Chọn môt thiết bị"
 
@@ -1398,7 +1435,7 @@ msgstr "Chọn môt thiết bị"
 msgid "Select city"
 msgstr "Chọn thành phố"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:359
+#: src/components/storage/installation-method/InstallationDestination.jsx:351
 msgid "Select destination"
 msgstr "Chọn đích đến"
 
@@ -1410,7 +1447,7 @@ msgstr "Chọn khu vực"
 msgid "Selected (top = current)"
 msgstr "Đã chọn (trên cùng = hiện tại)"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:120
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:114
 msgid "Selected device's format '$0' cannot be reformatted."
 msgstr "Không thể định dạng lại định dạng '$0' của thiết bị đã chọn."
 
@@ -1525,13 +1562,16 @@ msgstr "Dòng theo dõi"
 msgid "Standard partitions"
 msgstr "Phân vùng bình thường"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:200
+msgid "Start discovery"
+msgstr ""
+
 #: src/components/review/ReviewConfiguration.jsx:303
 msgid "Storage"
 msgstr "Bộ nhớ"
 
+#: src/components/storage/storage-configuration/index.js:20
 #: src/components/storage/storage-configuration/index.js:21
-#: src/components/storage/storage-configuration/index.js:22
-#: src/components/steps.js:39
 #: src/components/installation/InstallationProgress.jsx:232
 msgid "Storage configuration"
 msgstr "Thiết đặt bộ nhớ"
@@ -1625,6 +1665,10 @@ msgid ""
 "being configured."
 msgstr ""
 "Cấu hình hệ thống: Cài đặt phần mềm hoàn tất. Hệ thống đang được cấu hình."
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:129
+msgid "Target IP address"
+msgstr ""
 
 #: src/components/app.jsx:177
 msgid "The Anaconda installation has stopped unexpectedly."
@@ -1817,6 +1861,8 @@ msgstr "Sử dụng thiết bị RAID cho phân vùng tự động"
 msgid "User creation"
 msgstr "Tạo tài khoản"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:144
+#: src/components/storage/installation-method/ISCSITarget.jsx:277
 #: src/components/users/Accounts.jsx:289
 msgid "User name"
 msgstr "Tên người dùng"
@@ -1981,6 +2027,12 @@ msgstr ""
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:393
 msgid "undo"
 msgstr "hoàn tác"
+
+#~ msgid "Manual disk configuration"
+#~ msgstr "Cài đặt ổ cứng thủ công"
+
+#~ msgid "Manual disk configuration: Mount point mapping"
+#~ msgstr "Cấu hình đĩa thủ công: Phân vùng gắn kết"
 
 #~ msgid "Storage editor is available only in the `Installation method` step."
 #~ msgstr ""
@@ -2259,9 +2311,6 @@ msgstr "hoàn tác"
 
 #~ msgid "Not enough RAM"
 #~ msgstr "Không có đủ bộ nhớ (RAM)"
-
-#~ msgid "Password set."
-#~ msgstr "Mật khẩu đã được đặt."
 
 #, python-format
 #~ msgid "Please ssh install@%s to begin the install."

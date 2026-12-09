@@ -24,7 +24,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anaconda 32.22\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 19:56+0000\n"
+"POT-Creation-Date: 2026-12-08 13:41+0000\n"
 "PO-Revision-Date: 2026-11-29 10:58+0000\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <https://translate.fedoraproject.org/projects/"
@@ -37,14 +37,14 @@ msgstr ""
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: Weblate 2026.11.2\n"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:143
-#: src/components/storage/installation-method/InstallationDestination.jsx:280
+#: src/components/storage/installation-method/InstallationDestination.jsx:138
+#: src/components/storage/installation-method/InstallationDestination.jsx:272
 msgid "$0 $1"
 msgstr "$0 $1"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:349
-#: src/components/storage/installation-method/InstallationDestination.jsx:163
-#: src/components/storage/installation-method/InstallationDestination.jsx:273
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:343
+#: src/components/storage/installation-method/InstallationDestination.jsx:158
+#: src/components/storage/installation-method/InstallationDestination.jsx:265
 msgid "$0 ($1)"
 msgstr "$0 ($1)"
 
@@ -88,19 +88,19 @@ msgstr[2] "$0 попереджень"
 msgid "$0 will be deleted"
 msgstr "$0 буде видалено"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:190
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:184
 msgid "'$0' filesystem cannot be on an encrypted block device"
 msgstr "Файлова система '$0' не може бути на зашифрованому блоковому пристрої"
 
-#: src/helpers/storage.js:267
+#: src/helpers/storage.js:302
 msgid "'$0' must be assigned to $1"
 msgstr "«$0» має бути пов'язано з $1"
 
-#: src/helpers/storage.js:270
+#: src/helpers/storage.js:305
 msgid "'$0' must be on a device formatted to '$1'"
 msgstr "«$0» має перебувати на пристрої з форматуванням «$1»"
 
-#: src/helpers/storage.js:261
+#: src/helpers/storage.js:296
 msgid ""
 "'$0' must be on an EFI System Partition. The selected partition uses a FAT "
 "filesystem, but is not marked as an ESP. Set the partition type to EFI "
@@ -146,7 +146,14 @@ msgstr "Дії"
 msgid "Add another server..."
 msgstr "Додати інший сервер…"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:644
+#: src/components/storage/installation-method/ISCSITarget.jsx:52
+#, fuzzy
+#| msgctxt "GUI|Installation Destination|Filter"
+#| msgid "Add _iSCSI Target..."
+msgid "Add iSCSI target"
+msgstr "Додати пристрій _iSCSI…"
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:638
 msgid "Add mount"
 msgstr "Додати монтування"
 
@@ -222,6 +229,12 @@ msgstr "Автоматично встановити часовий пояс"
 msgid "Available free space: $0. Installation requires: $1."
 msgstr "Доступний вільний простір: $0. Для встановлення необхідно: $1."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:166
+#, fuzzy
+#| msgid "Available locales"
+msgid "Available targets"
+msgstr "Доступні локалі"
+
 #: src/components/error/BugzillaReport.jsx:599
 #: src/components/error/BugzillaReport.jsx:624
 #: src/components/AnacondaWizardFooter.jsx:62
@@ -266,9 +279,24 @@ msgstr ""
 "тестування або подальшої розробки і що ви маєте намір повідомляти про всі "
 "вади і проблеми з метою покращення його роботи."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:273
+#, fuzzy
+#| msgid "No credentials (discovery authentication disabled)"
+msgid "CHAP credentials for initiator authentication by target"
+msgstr "Без реєстраційних даних (розпізнавання з визначенням вимкнено)"
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:140
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|iSCSI|Configure"
+#| msgid "_Discovery Authentication Type:"
+msgid "CHAP discovery authentication"
+msgstr "_Тип розпізнавання під час пошуку:"
+
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:382
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:72
-#: src/components/storage/installation-method/InstallationDestination.jsx:379
+#: src/components/storage/installation-method/InstallationDestination.jsx:371
+#: src/components/storage/installation-method/ISCSITarget.jsx:208
+#: src/components/storage/installation-method/ISCSITarget.jsx:312
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:229
 #: src/components/localization/Keyboard.jsx:282
 #: src/components/error/Error.jsx:163 src/components/review/Hostname.jsx:127
@@ -289,7 +317,7 @@ msgstr "Не вдалося створити це компонування на 
 msgid "Change"
 msgstr "Змінити"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:351
+#: src/components/storage/installation-method/InstallationDestination.jsx:343
 msgid "Change destination"
 msgstr "Змінити призначення"
 
@@ -331,7 +359,7 @@ msgstr "Спорожнити поле пошуку"
 msgid "Click 'Next' again to proceed despite these warnings."
 msgstr "Натисніть «Далі» ще раз, щоб продовжити попри попередження."
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:384
+#: src/components/storage/installation-method/InstallationDestination.jsx:376
 #: src/components/storage/installation-method/EncryptedDevices.jsx:181
 #: src/components/network/CockpitNetworkConfiguration.jsx:64
 msgid "Close"
@@ -375,6 +403,12 @@ msgstr "Налаштувати нетипові сервери NTP"
 #: src/components/network/CockpitNetworkConfiguration.jsx:40
 msgid "Configure network"
 msgstr "Налаштувати мережу"
+
+#: src/components/storage/installation-method/SpecializedDisksSelect.jsx:35
+#, fuzzy
+#| msgid "Specialized & Network Disks"
+msgid "Configure specialized & network disks"
+msgstr "Спеціалізовані диски та диски у мережі"
 
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:117
 msgid "Configure storage"
@@ -434,11 +468,11 @@ msgstr "Створити розділ резервної пам'яті на ди
 msgid "Create account"
 msgstr "Створити обліковий запис"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:66
+#: src/components/storage/installation-method/InstallationDestination.jsx:61
 msgid "Currently installed: $0"
 msgstr "Зараз встановлено: $0"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:225
 msgid "Custom"
 msgstr "Нетипове"
 
@@ -463,7 +497,7 @@ msgstr "Вилучення певних розділів може завадит
 msgid "Description"
 msgstr "Опис"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:265
+#: src/components/storage/installation-method/InstallationDestination.jsx:253
 msgid "Destination"
 msgstr "Призначення"
 
@@ -480,7 +514,7 @@ msgid "Detected valid storage layout:"
 msgstr "Виявлене коректне компонування сховищ даних:"
 
 #: src/components/storage/StorageReview.jsx:246
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:620
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:614
 msgid "Device"
 msgstr "Пристрій"
 
@@ -488,11 +522,17 @@ msgstr "Пристрій"
 msgid "Disabled"
 msgstr "Вимкнено"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:388
+#: src/components/storage/installation-method/ISCSITarget.jsx:117
+#, fuzzy
+#| msgid "Discover disks"
+msgid "Discover iSCSI targets"
+msgstr "Виявити диски"
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:382
 msgid "Duplicate device."
 msgstr "Дублювання пристрою."
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:237
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
 msgid "Duplicate mount point."
 msgstr "Дублювання точки монтування."
 
@@ -704,6 +744,13 @@ msgstr "Виконуємо"
 msgid "Initializing..."
 msgstr "Започаткування…"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:121
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|iSCSI|Configure"
+#| msgid "iSCSI _Initiator Name:"
+msgid "Initiator name"
+msgstr "Назва _ініціатора iSCSI:"
+
 #: src/components/storage/scenarios/use-free-space/index.js:27
 #: src/components/storage/scenarios/use-configured-storage/index.js:25
 #: src/components/storage/scenarios/use-configured-storage/index.js:39
@@ -744,7 +791,7 @@ msgstr "Тип встановлення"
 msgid "Installing"
 msgstr "Встановлюємо"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:311
+#: src/components/storage/installation-method/InstallationDestination.jsx:303
 msgid "Insufficient disk space"
 msgstr "Недостатньо місця на диску"
 
@@ -823,22 +870,20 @@ msgstr "Розташування"
 msgid "Locked devices"
 msgstr "Заблоковані пристрої"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:184
+#: src/components/storage/installation-method/ISCSITarget.jsx:304
 #: src/components/login/LoginPage.jsx:118
 msgid "Log in"
 msgstr "Увійти"
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:266
+msgid "Log in to iSCSI target $0"
+msgstr ""
 
 #: src/components/localization/Keyboard.jsx:124
 #: src/components/localization/Keyboard.jsx:128
 msgid "Make current"
 msgstr "Зробити поточним"
-
-#: src/components/storage/mount-point-mapping/index.js:19
-msgid "Manual disk configuration"
-msgstr "Налаштування дисків вручну"
-
-#: src/components/storage/mount-point-mapping/index.js:20
-msgid "Manual disk configuration: Mount point mapping"
-msgstr "Налаштування дисків вручну: прив'язування точок монтування"
 
 #: src/components/review/Hostname.jsx:111
 msgid "May contain letters, numbers, and dashes."
@@ -856,7 +901,7 @@ msgstr "Носій"
 msgid "Metalink"
 msgstr "Метапосилання"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:314
+#: src/components/storage/installation-method/InstallationDestination.jsx:306
 msgid "Minimum of $0 required"
 msgstr "Потрібно принаймні $0"
 
@@ -864,7 +909,7 @@ msgstr "Потрібно принаймні $0"
 msgid "Mirrorlist"
 msgstr "Список дзеркал"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:137
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:131
 msgid "Mismatch between parent device and child device reformat selection."
 msgstr ""
 "Невідповідність між вибраними параметрами повторного форматування "
@@ -876,12 +921,12 @@ msgstr "Сучасна буферизація сховища даних"
 
 #: src/components/storage/StorageReview.jsx:250
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:222
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:619
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:613
 msgid "Mount point"
 msgstr "Точка монтування"
 
 #: src/components/storage/scenarios/mount-point-mapping/index.js:23
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:617
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:611
 msgid "Mount point assignment"
 msgstr "Прив'язка до точки монтування"
 
@@ -949,16 +994,16 @@ msgstr "Помилка додатка мережі"
 msgid "Next"
 msgstr "Далі"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:624
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:618
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:162
 msgid "No devices"
 msgstr "Немає пристроїв"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:125
+#: src/components/storage/installation-method/InstallationDestination.jsx:120
 msgid "No disks available"
 msgstr "Немає доступних дисків"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:323
+#: src/components/storage/installation-method/InstallationDestination.jsx:315
 msgid "No disks selected"
 msgstr "Не позначено жодного диска"
 
@@ -1047,6 +1092,11 @@ msgstr "Пароль не є відповідним до жодного забл
 msgid "Passphrases must match"
 msgstr "Паролі мають збігатися"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:152
+#: src/components/storage/installation-method/ISCSITarget.jsx:285
+msgid "Password"
+msgstr "Пароль"
+
 #: src/components/installation/InstallationProgress.jsx:277
 msgid "Pending"
 msgstr "У черзі"
@@ -1063,7 +1113,7 @@ msgstr "Будь ласка, введіть PIN-код"
 msgid "Please report this issue at $0."
 msgstr "Будь ласка, повідомте про цю ваду тут: $0."
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:326
+#: src/components/storage/installation-method/InstallationDestination.jsx:318
 msgid "Please select at least one disk to continue"
 msgstr "Будь ласка, позначте принаймні один диск, щоб продовжити"
 
@@ -1170,7 +1220,7 @@ msgstr "Звільнити місце"
 msgid "Reclaim space (required)"
 msgstr "Звільнити місце (обов'язково)"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:230
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:224
 msgid "Recommended"
 msgstr "Рекомендовано"
 
@@ -1178,8 +1228,8 @@ msgstr "Рекомендовано"
 msgid "Recommended partitions:"
 msgstr "Рекомендовані розділи:"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:408
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:621
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:402
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:615
 msgid "Reformat"
 msgstr "Повторно форматувати"
 
@@ -1192,8 +1242,8 @@ msgstr "Зареєстровано"
 msgid "Reinstall Fedora"
 msgstr "Перевстановити Fedora"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:435
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:622
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:429
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:616
 #: src/components/localization/Keyboard.jsx:157
 #: src/components/localization/Keyboard.jsx:161
 msgid "Remove"
@@ -1262,7 +1312,7 @@ msgstr "Звітування щодо вади…"
 msgid "Repository URL"
 msgstr "Адреса сховища"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:229
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:223
 msgid "Required"
 msgstr "Обов'язковий"
 
@@ -1270,11 +1320,11 @@ msgstr "Обов'язковий"
 msgid "Requirements"
 msgstr "Вимоги"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:116
+#: src/components/storage/installation-method/InstallationDestination.jsx:111
 msgid "Rescan devices"
 msgstr "Виконати повторний пошук пристроїв"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:97
+#: src/components/storage/installation-method/InstallationDestination.jsx:92
 msgid "Rescanning of the disks failed."
 msgstr "Повторне сканування дисків зазнало невдачі."
 
@@ -1380,12 +1430,12 @@ msgstr ""
 "Захистіть ваші дані за допомогою шифрування дисків. Можна застосувати лише "
 "до нових розділів"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:376
+#: src/components/storage/installation-method/InstallationDestination.jsx:368
 msgid "Select"
 msgstr "Позначити"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:304
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:338
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:298
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:332
 msgid "Select a device"
 msgstr "Виберіть пристрій"
 
@@ -1393,7 +1443,7 @@ msgstr "Виберіть пристрій"
 msgid "Select city"
 msgstr "Виберіть місто"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:359
+#: src/components/storage/installation-method/InstallationDestination.jsx:351
 msgid "Select destination"
 msgstr "Виберіть призначення"
 
@@ -1405,7 +1455,7 @@ msgstr "Виберіть регіон"
 msgid "Selected (top = current)"
 msgstr "Вибрані (верхня = поточна)"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:120
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:114
 msgid "Selected device's format '$0' cannot be reformatted."
 msgstr "Повторне форматування для вибраного формату пристрою «$0» неможливе."
 
@@ -1517,13 +1567,19 @@ msgstr "Трасування стеку"
 msgid "Standard partitions"
 msgstr "Стандартні розділи"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:200
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|DASD|Configure"
+#| msgid "_Start Discovery"
+msgid "Start discovery"
+msgstr "По_чати пошук"
+
 #: src/components/review/ReviewConfiguration.jsx:303
 msgid "Storage"
 msgstr "Сховище даних"
 
+#: src/components/storage/storage-configuration/index.js:20
 #: src/components/storage/storage-configuration/index.js:21
-#: src/components/storage/storage-configuration/index.js:22
-#: src/components/steps.js:39
 #: src/components/installation/InstallationProgress.jsx:232
 msgid "Storage configuration"
 msgstr "Налаштування сховища даних"
@@ -1614,6 +1670,13 @@ msgid ""
 msgstr ""
 "Налаштовування системи: встановлення програмного забезпечення завершено. "
 "Тепер виконуємо налаштовування системи."
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:129
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|iSCSI|Configure"
+#| msgid "_Target IP Address:"
+msgid "Target IP address"
+msgstr "_Цільова адреса IP:"
 
 #: src/components/app.jsx:177
 msgid "The Anaconda installation has stopped unexpectedly."
@@ -1811,6 +1874,8 @@ msgstr "Використати пристрій RAID для автоматичн
 msgid "User creation"
 msgstr "Створення запису користувача"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:144
+#: src/components/storage/installation-method/ISCSITarget.jsx:277
 #: src/components/users/Accounts.jsx:289
 msgid "User name"
 msgstr "Ім’я користувача"
@@ -1979,6 +2044,12 @@ msgstr "проміжна, буде використано DHCP"
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:393
 msgid "undo"
 msgstr "скасувати"
+
+#~ msgid "Manual disk configuration"
+#~ msgstr "Налаштування дисків вручну"
+
+#~ msgid "Manual disk configuration: Mount point mapping"
+#~ msgstr "Налаштування дисків вручну: прив'язування точок монтування"
 
 #~ msgid "Storage editor is available only in the `Installation method` step."
 #~ msgstr ""
@@ -2797,10 +2868,6 @@ msgstr "скасувати"
 #~ msgid "Add Specialized Disk"
 #~ msgstr "Додати спеціалізований диск"
 
-#~ msgctxt "GUI|Installation Destination|Filter"
-#~ msgid "Add _iSCSI Target..."
-#~ msgstr "Додати пристрій _iSCSI…"
-
 #~ msgid "Add a new mount point."
 #~ msgstr "Додати нову точку монтування."
 
@@ -2974,9 +3041,6 @@ msgstr "скасувати"
 
 #~ msgid "Automatic partitioning selected"
 #~ msgstr "Визначено автоматичний розподіл на розділи"
-
-#~ msgid "Available locales"
-#~ msgstr "Доступні локалі"
 
 #~ msgid "Available regions"
 #~ msgstr "Доступні регіони"
@@ -4417,9 +4481,6 @@ msgstr "скасувати"
 #~ msgid "No *.iso files found in device root folder"
 #~ msgstr "У кореневій теці пристрою не знайдено файлів *.iso"
 
-#~ msgid "No credentials (discovery authentication disabled)"
-#~ msgstr "Без реєстраційних даних (розпізнавання з визначенням вимкнено)"
-
 #~ msgctxt "GUI|Advanced Storage|NVDIM"
 #~ msgid "No device to be reconfigured selected."
 #~ msgstr "Не вказано пристрою для повторного налаштовування."
@@ -4634,9 +4695,6 @@ msgstr "скасувати"
 #~ msgstr ""
 #~ "Пароль, заданий у команді {}, є надто коротким у режимі FIPS. Будь ласка, "
 #~ "скористайтеся принаймні {} символами."
-
-#~ msgid "Password"
-#~ msgstr "Пароль"
 
 #~ msgid "Password (confirm): "
 #~ msgstr "Пароль (підтвердження): "
@@ -5426,9 +5484,6 @@ msgstr "скасувати"
 
 #~ msgid "Source changed - please verify"
 #~ msgstr "Джерело змінено. Будь ласка, перевірте."
-
-#~ msgid "Specialized & Network Disks"
-#~ msgstr "Спеціалізовані диски та диски у мережі"
 
 #~ msgid "Specify Repo Options"
 #~ msgstr "Вкажіть параметри сховища"
@@ -7166,10 +7221,6 @@ msgstr "скасувати"
 #~ msgid "_Discard All Changes"
 #~ msgstr "_Відкинути усі зміни"
 
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "_Discovery Authentication Type:"
-#~ msgstr "_Тип розпізнавання під час пошуку:"
-
 #~ msgctxt "GUI|Selected Disks Dialog"
 #~ msgid "_Do not install boot loader"
 #~ msgstr "_Не встановлювати завантажувач"
@@ -7562,10 +7613,6 @@ msgstr "скасувати"
 #~ msgid "_Source:"
 #~ msgstr "Д_жерело:"
 
-#~ msgctxt "GUI|Advanced Storage|DASD|Configure"
-#~ msgid "_Start Discovery"
-#~ msgstr "По_чати пошук"
-
 #~ msgctxt "GUI|Advanced Storage|iSCSI|Configure|Start"
 #~ msgid "_Start Discovery"
 #~ msgstr "По_чати пошук"
@@ -7577,10 +7624,6 @@ msgstr "скасувати"
 #~ msgctxt "GUI|Network|Wireless"
 #~ msgid "_Stop Hotspot..."
 #~ msgstr "З_упинити обчислювальний вузол…"
-
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "_Target IP Address:"
-#~ msgstr "_Цільова адреса IP:"
 
 #~ msgctxt "GUI|Installation Destination|Filter|Search|Port Target LUN"
 #~ msgid "_Target:"
@@ -7709,10 +7752,6 @@ msgstr "скасувати"
 
 #~ msgid "http:// or https:// or ftp://"
 #~ msgstr "http://, https:// або ftp://"
-
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "iSCSI _Initiator Name:"
-#~ msgstr "Назва _ініціатора iSCSI:"
 
 #~ msgid ""
 #~ "iscsi --iface must be specified (binding used) either for all targets or "
@@ -8192,9 +8231,6 @@ msgstr "скасувати"
 
 #~ msgid "Boot loader installation"
 #~ msgstr "Налаштовування завантажувача"
-
-#~ msgid "Discover disks"
-#~ msgstr "Виявити диски"
 
 #~ msgid ""
 #~ "Select the language you would like to use. This language will also be "

@@ -38,7 +38,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anaconda 32.22\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 19:56+0000\n"
+"POT-Creation-Date: 2026-12-08 13:41+0000\n"
 "PO-Revision-Date: 2025-12-31 03:50+0000\n"
 "Last-Translator: Hugo Carvalho <hugokarvalho@hotmail.com>\n"
 "Language-Team: Portuguese <https://translate.fedoraproject.org/projects/"
@@ -50,14 +50,14 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Weblate 5.15.1\n"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:143
-#: src/components/storage/installation-method/InstallationDestination.jsx:280
+#: src/components/storage/installation-method/InstallationDestination.jsx:138
+#: src/components/storage/installation-method/InstallationDestination.jsx:272
 msgid "$0 $1"
 msgstr "$0 $1"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:349
-#: src/components/storage/installation-method/InstallationDestination.jsx:163
-#: src/components/storage/installation-method/InstallationDestination.jsx:273
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:343
+#: src/components/storage/installation-method/InstallationDestination.jsx:158
+#: src/components/storage/installation-method/InstallationDestination.jsx:265
 msgid "$0 ($1)"
 msgstr "$0 ($1)"
 
@@ -102,23 +102,23 @@ msgstr[1] "$0 avisos"
 msgid "$0 will be deleted"
 msgstr "$0 será apagado"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:190
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:184
 msgid "'$0' filesystem cannot be on an encrypted block device"
 msgstr ""
 "O sistema de ficheiros '$0' não pode estar num dispositivo de bloco "
 "encriptado"
 
-#: src/helpers/storage.js:267
+#: src/helpers/storage.js:302
 #, fuzzy
 #| msgid "'$0' must be on a device formatted to '$1'"
 msgid "'$0' must be assigned to $1"
 msgstr "'$0' tem de estar num dispositivo formatado para $1"
 
-#: src/helpers/storage.js:270
+#: src/helpers/storage.js:305
 msgid "'$0' must be on a device formatted to '$1'"
 msgstr "'$0' tem de estar num dispositivo formatado para $1"
 
-#: src/helpers/storage.js:261
+#: src/helpers/storage.js:296
 msgid ""
 "'$0' must be on an EFI System Partition. The selected partition uses a FAT "
 "filesystem, but is not marked as an ESP. Set the partition type to EFI "
@@ -163,7 +163,14 @@ msgstr "Ação"
 msgid "Add another server..."
 msgstr "Adicionar outro servidor..."
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:644
+#: src/components/storage/installation-method/ISCSITarget.jsx:52
+#, fuzzy
+#| msgctxt "GUI|Installation Destination|Filter"
+#| msgid "Add _iSCSI Target..."
+msgid "Add iSCSI target"
+msgstr "Adicionar um _iSCSI Target..."
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:638
 msgid "Add mount"
 msgstr "Adicionar ponto de montagem"
 
@@ -248,6 +255,12 @@ msgstr "Definir automaticamente o fuso horário"
 msgid "Available free space: $0. Installation requires: $1."
 msgstr "Espaço livre disponível: $0. A instalação requer: $1."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:166
+#, fuzzy
+#| msgid "Available locales"
+msgid "Available targets"
+msgstr "Localidades disponíveis"
+
 #: src/components/error/BugzillaReport.jsx:599
 #: src/components/error/BugzillaReport.jsx:624
 #: src/components/AnacondaWizardFooter.jsx:62
@@ -295,9 +308,24 @@ msgstr ""
 "teste e desenvolvimento e que está disposto a relatar quaisquer erros ou "
 "problemas para melhorar este trabalho."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:273
+#, fuzzy
+#| msgid "No credentials (discovery authentication disabled)"
+msgid "CHAP credentials for initiator authentication by target"
+msgstr "Sem credenciais (autenticação por descoberta desativada)"
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:140
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|iSCSI|Configure"
+#| msgid "_Discovery Authentication Type:"
+msgid "CHAP discovery authentication"
+msgstr "_Descobrir tipo de autenticação:"
+
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:382
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:72
-#: src/components/storage/installation-method/InstallationDestination.jsx:379
+#: src/components/storage/installation-method/InstallationDestination.jsx:371
+#: src/components/storage/installation-method/ISCSITarget.jsx:208
+#: src/components/storage/installation-method/ISCSITarget.jsx:312
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:229
 #: src/components/localization/Keyboard.jsx:282
 #: src/components/error/Error.jsx:163 src/components/review/Hostname.jsx:127
@@ -322,7 +350,7 @@ msgstr "Não há espaço livre suficiente nos discos selecionados."
 msgid "Change"
 msgstr "Alteração"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:351
+#: src/components/storage/installation-method/InstallationDestination.jsx:343
 msgid "Change destination"
 msgstr "Mudar destino"
 
@@ -367,7 +395,7 @@ msgstr "Limpar pesquisa"
 msgid "Click 'Next' again to proceed despite these warnings."
 msgstr "Clique em \"Seguinte\" novamente para continuar, apesar destes avisos."
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:384
+#: src/components/storage/installation-method/InstallationDestination.jsx:376
 #: src/components/storage/installation-method/EncryptedDevices.jsx:181
 #: src/components/network/CockpitNetworkConfiguration.jsx:64
 msgid "Close"
@@ -418,6 +446,12 @@ msgstr "Configurar servidores NTP personalizados"
 #| msgid "Configure storage"
 msgid "Configure network"
 msgstr "Configurar o armazenamento"
+
+#: src/components/storage/installation-method/SpecializedDisksSelect.jsx:35
+#, fuzzy
+#| msgid "Specialized & Network Disks"
+msgid "Configure specialized & network disks"
+msgstr "Discos Especializados e de Rede"
 
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:117
 msgid "Configure storage"
@@ -489,11 +523,11 @@ msgstr "partição estendida"
 msgid "Create account"
 msgstr "Criar conta"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:66
+#: src/components/storage/installation-method/InstallationDestination.jsx:61
 msgid "Currently installed: $0"
 msgstr "Instalação atual: $0"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:225
 msgid "Custom"
 msgstr "Personalizar"
 
@@ -520,7 +554,7 @@ msgstr "A eliminação de certas partições pode impedir que $0 arranque: $1"
 msgid "Description"
 msgstr "Descrição"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:265
+#: src/components/storage/installation-method/InstallationDestination.jsx:253
 msgid "Destination"
 msgstr "Destino"
 
@@ -539,7 +573,7 @@ msgid "Detected valid storage layout:"
 msgstr "Esquema de armazenamento válido detetado:"
 
 #: src/components/storage/StorageReview.jsx:246
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:620
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:614
 msgid "Device"
 msgstr "Dispositivo"
 
@@ -547,11 +581,17 @@ msgstr "Dispositivo"
 msgid "Disabled"
 msgstr "Desativado"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:388
+#: src/components/storage/installation-method/ISCSITarget.jsx:117
+#, fuzzy
+#| msgid "Rescan disks"
+msgid "Discover iSCSI targets"
+msgstr "Atualizar Discos"
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:382
 msgid "Duplicate device."
 msgstr "Dispositivo duplicado."
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:237
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
 msgid "Duplicate mount point."
 msgstr "Ponto de montagem duplicado."
 
@@ -758,6 +798,13 @@ msgstr "Em curso"
 msgid "Initializing..."
 msgstr "A instalar..."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:121
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|iSCSI|Configure"
+#| msgid "iSCSI _Initiator Name:"
+msgid "Initiator name"
+msgstr "Nome do Iniciador iSCSI:"
+
 #: src/components/storage/scenarios/use-free-space/index.js:27
 #: src/components/storage/scenarios/use-configured-storage/index.js:25
 #: src/components/storage/scenarios/use-configured-storage/index.js:39
@@ -800,7 +847,7 @@ msgstr "Tipo de instalação"
 msgid "Installing"
 msgstr "A instalar"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:311
+#: src/components/storage/installation-method/InstallationDestination.jsx:303
 msgid "Insufficient disk space"
 msgstr "Não há espaço suficiente no disco"
 
@@ -883,6 +930,8 @@ msgstr "Localização"
 msgid "Locked devices"
 msgstr "Dispositivos bloqueados"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:184
+#: src/components/storage/installation-method/ISCSITarget.jsx:304
 #: src/components/login/LoginPage.jsx:118
 #, fuzzy
 #| msgctxt "GUI|Advanced Storage|iSCSI|Login|Login"
@@ -890,18 +939,14 @@ msgstr "Dispositivos bloqueados"
 msgid "Log in"
 msgstr "_Aceder"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:266
+msgid "Log in to iSCSI target $0"
+msgstr ""
+
 #: src/components/localization/Keyboard.jsx:124
 #: src/components/localization/Keyboard.jsx:128
 msgid "Make current"
 msgstr "Tornar atual"
-
-#: src/components/storage/mount-point-mapping/index.js:19
-msgid "Manual disk configuration"
-msgstr "Configuração manual do disco"
-
-#: src/components/storage/mount-point-mapping/index.js:20
-msgid "Manual disk configuration: Mount point mapping"
-msgstr "Configuração manual do disco: Mapeamento dos pontos de montagem"
 
 #: src/components/review/Hostname.jsx:111
 msgid "May contain letters, numbers, and dashes."
@@ -921,7 +966,7 @@ msgstr "Média"
 msgid "Metalink"
 msgstr "metaligação"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:314
+#: src/components/storage/installation-method/InstallationDestination.jsx:306
 msgid "Minimum of $0 required"
 msgstr "É necessário um mínimo de $0"
 
@@ -931,7 +976,7 @@ msgstr "É necessário um mínimo de $0"
 msgid "Mirrorlist"
 msgstr "lista de espelhos"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:137
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:131
 msgid "Mismatch between parent device and child device reformat selection."
 msgstr ""
 "Incompatibilidade entre a seleção de formatação do dispositivo principal e "
@@ -944,12 +989,12 @@ msgstr "_Modificar Disposição de Armazenamento"
 
 #: src/components/storage/StorageReview.jsx:250
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:222
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:619
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:613
 msgid "Mount point"
 msgstr "Ponto de Montagem"
 
 #: src/components/storage/scenarios/mount-point-mapping/index.js:23
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:617
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:611
 msgid "Mount point assignment"
 msgstr "Atribuição do ponto de montagem"
 
@@ -1021,16 +1066,16 @@ msgstr "Falha no módulo de extensão de armazenamento"
 msgid "Next"
 msgstr "Seguinte"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:624
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:618
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:162
 msgid "No devices"
 msgstr "Sem dispositivos"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:125
+#: src/components/storage/installation-method/InstallationDestination.jsx:120
 msgid "No disks available"
 msgstr "Sem disco disponível"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:323
+#: src/components/storage/installation-method/InstallationDestination.jsx:315
 msgid "No disks selected"
 msgstr "Nenhum disco selecionado"
 
@@ -1125,6 +1170,11 @@ msgstr "A frase-passe não correspondeu a nenhum dispositivo bloqueado"
 msgid "Passphrases must match"
 msgstr "As frases-passe têm de coincidir"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:152
+#: src/components/storage/installation-method/ISCSITarget.jsx:285
+msgid "Password"
+msgstr "Palavra-passe"
+
 #: src/components/installation/InstallationProgress.jsx:277
 msgid "Pending"
 msgstr "Pendente"
@@ -1143,7 +1193,7 @@ msgstr "Por favor insira um nome válido."
 msgid "Please report this issue at $0."
 msgstr ""
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:326
+#: src/components/storage/installation-method/InstallationDestination.jsx:318
 msgid "Please select at least one disk to continue"
 msgstr "Por favor, selecione pelo menos um disco para continuar"
 
@@ -1258,7 +1308,7 @@ msgstr "Requerer espaço"
 msgid "Reclaim space (required)"
 msgstr "Requerer espaço (obrigatório)"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:230
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:224
 msgid "Recommended"
 msgstr "Recomendado"
 
@@ -1266,8 +1316,8 @@ msgstr "Recomendado"
 msgid "Recommended partitions:"
 msgstr "Partições recomendadas:"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:408
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:621
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:402
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:615
 msgid "Reformat"
 msgstr "Reformatar"
 
@@ -1282,8 +1332,8 @@ msgstr "Registado."
 msgid "Reinstall Fedora"
 msgstr "Reinstalar o Fedora"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:435
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:622
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:429
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:616
 #: src/components/localization/Keyboard.jsx:157
 #: src/components/localization/Keyboard.jsx:161
 msgid "Remove"
@@ -1354,7 +1404,7 @@ msgstr "Reportar problema"
 msgid "Repository URL"
 msgstr "URL do repositório"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:229
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:223
 msgid "Required"
 msgstr "Obrigatório"
 
@@ -1362,11 +1412,11 @@ msgstr "Obrigatório"
 msgid "Requirements"
 msgstr "Requisitos"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:116
+#: src/components/storage/installation-method/InstallationDestination.jsx:111
 msgid "Rescan devices"
 msgstr "Atualizar a lista de dispositivos"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:97
+#: src/components/storage/installation-method/InstallationDestination.jsx:92
 msgid "Rescanning of the disks failed."
 msgstr "A análise dos discos falhou."
 
@@ -1473,12 +1523,12 @@ msgstr ""
 "Proteja os seus dados utilizando cifra de disco. Aplica-se apenas a novas "
 "partições"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:376
+#: src/components/storage/installation-method/InstallationDestination.jsx:368
 msgid "Select"
 msgstr "Selecionar"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:304
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:338
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:298
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:332
 msgid "Select a device"
 msgstr "Selecione um dispositivo"
 
@@ -1486,7 +1536,7 @@ msgstr "Selecione um dispositivo"
 msgid "Select city"
 msgstr "Selecionar cidade"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:359
+#: src/components/storage/installation-method/InstallationDestination.jsx:351
 msgid "Select destination"
 msgstr "Selecionar destino"
 
@@ -1498,7 +1548,7 @@ msgstr "Selecionar região"
 msgid "Selected (top = current)"
 msgstr "Selecionado (topo = atual)"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:120
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:114
 msgid "Selected device's format '$0' cannot be reformatted."
 msgstr "O formato do dispositivo selecionado '$0' não pode ser reformatado."
 
@@ -1615,13 +1665,19 @@ msgstr ""
 msgid "Standard partitions"
 msgstr "Partição Padrão"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:200
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|DASD|Configure"
+#| msgid "_Start Discovery"
+msgid "Start discovery"
+msgstr "_Iniciar procura"
+
 #: src/components/review/ReviewConfiguration.jsx:303
 msgid "Storage"
 msgstr "Armazenamento"
 
+#: src/components/storage/storage-configuration/index.js:20
 #: src/components/storage/storage-configuration/index.js:21
-#: src/components/storage/storage-configuration/index.js:22
-#: src/components/steps.js:39
 #: src/components/installation/InstallationProgress.jsx:232
 msgid "Storage configuration"
 msgstr "Configuração de armazenamento"
@@ -1716,6 +1772,13 @@ msgid ""
 msgstr ""
 "Configuração do sistema: Instalação de aplicativo finalizada. O sistema será "
 "configurado agora."
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:129
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|iSCSI|Configure"
+#| msgid "_Target IP Address:"
+msgid "Target IP address"
+msgstr "Endereço IP de destino:"
 
 #: src/components/app.jsx:177
 #, fuzzy
@@ -1930,6 +1993,8 @@ msgstr "Utilizar o dispositivo RAID para partição automática"
 msgid "User creation"
 msgstr "Criação de utilizador"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:144
+#: src/components/storage/installation-method/ISCSITarget.jsx:277
 #: src/components/users/Accounts.jsx:289
 msgid "User name"
 msgstr "Nome de usuário"
@@ -2101,6 +2166,12 @@ msgstr ""
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:393
 msgid "undo"
 msgstr "desfazer"
+
+#~ msgid "Manual disk configuration"
+#~ msgstr "Configuração manual do disco"
+
+#~ msgid "Manual disk configuration: Mount point mapping"
+#~ msgstr "Configuração manual do disco: Mapeamento dos pontos de montagem"
 
 #~ msgid "Storage editor is available only in the `Installation method` step."
 #~ msgstr ""
@@ -2855,10 +2926,6 @@ msgstr "desfazer"
 #~ msgid "Add Specialized Disk"
 #~ msgstr "Adicionar disco especializado"
 
-#~ msgctxt "GUI|Installation Destination|Filter"
-#~ msgid "Add _iSCSI Target..."
-#~ msgstr "Adicionar um _iSCSI Target..."
-
 #~ msgid "Add a new mount point."
 #~ msgstr "Adicione um novo ponto de montagem."
 
@@ -3032,9 +3099,6 @@ msgstr "desfazer"
 
 #~ msgid "Automatic partitioning selected"
 #~ msgstr "Seleccionado particionamento automático"
-
-#~ msgid "Available locales"
-#~ msgstr "Localidades disponíveis"
 
 #~ msgid "Available regions"
 #~ msgstr "Regiões disponíveis"
@@ -4440,9 +4504,6 @@ msgstr "desfazer"
 #~ msgid "No *.iso files found in device root folder"
 #~ msgstr "Nenhum ficheiro *.iso na pasta raiz do dispositivo"
 
-#~ msgid "No credentials (discovery authentication disabled)"
-#~ msgstr "Sem credenciais (autenticação por descoberta desativada)"
-
 #~ msgctxt "GUI|Advanced Storage|NVDIM"
 #~ msgid "No device to be reconfigured selected."
 #~ msgstr "Não foi selecionado nenhum dispositivo para ser reconfigurado."
@@ -4646,9 +4707,6 @@ msgstr "desfazer"
 #~ msgctxt "GUI|Software Source|Proxy Dialog"
 #~ msgid "Pass_word:"
 #~ msgstr "Pala_vra-passe:"
-
-#~ msgid "Password"
-#~ msgstr "Palavra-passe"
 
 #~ msgid "Password (confirm): "
 #~ msgstr "Palavra-passe (confirmar): "
@@ -5423,9 +5481,6 @@ msgstr "desfazer"
 
 #~ msgid "Source changed - please verify"
 #~ msgstr "Fontes alteradas - verificar, por favor"
-
-#~ msgid "Specialized & Network Disks"
-#~ msgstr "Discos Especializados e de Rede"
 
 #~ msgid "Specify Repo Options"
 #~ msgstr "Especificar opções do repositório"
@@ -7117,10 +7172,6 @@ msgstr "desfazer"
 #~ msgid "_Discard All Changes"
 #~ msgstr "_Descartar todas as alterações"
 
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "_Discovery Authentication Type:"
-#~ msgstr "_Descobrir tipo de autenticação:"
-
 #~ msgctxt "GUI|Selected Disks Dialog"
 #~ msgid "_Do not install boot loader"
 #~ msgstr "_Não instalar o gestor de arranque"
@@ -7513,10 +7564,6 @@ msgstr "desfazer"
 #~ msgid "_Software Selection"
 #~ msgstr "Seleção de _software"
 
-#~ msgctxt "GUI|Advanced Storage|DASD|Configure"
-#~ msgid "_Start Discovery"
-#~ msgstr "_Iniciar procura"
-
 #~ msgctxt "GUI|Advanced Storage|iSCSI|Configure|Start"
 #~ msgid "_Start Discovery"
 #~ msgstr "_Iniciar procura"
@@ -7528,10 +7575,6 @@ msgstr "desfazer"
 #~ msgctxt "GUI|Network|Wireless"
 #~ msgid "_Stop Hotspot..."
 #~ msgstr "_Interromper o ponto de acesso..."
-
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "_Target IP Address:"
-#~ msgstr "Endereço IP de destino:"
 
 #~ msgctxt "GUI|Installation Destination|Filter|Search|Port Target LUN"
 #~ msgid "_Target:"
@@ -7652,10 +7695,6 @@ msgstr "desfazer"
 
 #~ msgid "hostname:port"
 #~ msgstr "hostname:port"
-
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "iSCSI _Initiator Name:"
-#~ msgstr "Nome do Iniciador iSCSI:"
 
 #~ msgid ""
 #~ "iscsi --iface must be specified (binding used) either for all targets or "
@@ -8001,11 +8040,6 @@ msgstr "desfazer"
 #~| msgid "to begin installation"
 #~ msgid "Boot loader installation"
 #~ msgstr "para iniciar a instalação"
-
-#, fuzzy
-#~| msgid "Rescan disks"
-#~ msgid "Discover disks"
-#~ msgstr "Atualizar Discos"
 
 #, fuzzy
 #~| msgid "No disks selected"

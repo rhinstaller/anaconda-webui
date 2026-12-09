@@ -22,7 +22,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anaconda 32.22\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 19:56+0000\n"
+"POT-Creation-Date: 2026-12-08 13:41+0000\n"
 "PO-Revision-Date: 2025-03-03 23:11+0000\n"
 "Last-Translator: Weblate Translation Memory <noreply-mt-weblate-translation-"
 "memory@weblate.org>\n"
@@ -37,14 +37,14 @@ msgstr ""
 "1 : 2);\n"
 "X-Generator: Weblate 5.10.2\n"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:143
-#: src/components/storage/installation-method/InstallationDestination.jsx:280
+#: src/components/storage/installation-method/InstallationDestination.jsx:138
+#: src/components/storage/installation-method/InstallationDestination.jsx:272
 msgid "$0 $1"
 msgstr "$0 $1"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:349
-#: src/components/storage/installation-method/InstallationDestination.jsx:163
-#: src/components/storage/installation-method/InstallationDestination.jsx:273
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:343
+#: src/components/storage/installation-method/InstallationDestination.jsx:158
+#: src/components/storage/installation-method/InstallationDestination.jsx:265
 msgid "$0 ($1)"
 msgstr "$0 ($1)"
 
@@ -91,21 +91,21 @@ msgstr[2] ""
 msgid "$0 will be deleted"
 msgstr "$0 bus ištrinta"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:190
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:184
 msgid "'$0' filesystem cannot be on an encrypted block device"
 msgstr "$0 negali būti šifruotas blokinis įrenginys"
 
-#: src/helpers/storage.js:267
+#: src/helpers/storage.js:302
 #, fuzzy
 #| msgid "'$0' must be on a device formatted to '$1'"
 msgid "'$0' must be assigned to $1"
 msgstr "'$0' turi būti '$1' tipo įrenginyje"
 
-#: src/helpers/storage.js:270
+#: src/helpers/storage.js:305
 msgid "'$0' must be on a device formatted to '$1'"
 msgstr "'$0' turi būti '$1' tipo įrenginyje"
 
-#: src/helpers/storage.js:261
+#: src/helpers/storage.js:296
 msgid ""
 "'$0' must be on an EFI System Partition. The selected partition uses a FAT "
 "filesystem, but is not marked as an ESP. Set the partition type to EFI "
@@ -148,7 +148,14 @@ msgstr "Veiksmai"
 msgid "Add another server..."
 msgstr "Pridėti NTP serverį"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:644
+#: src/components/storage/installation-method/ISCSITarget.jsx:52
+#, fuzzy
+#| msgctxt "GUI|Installation Destination|Filter"
+#| msgid "Add _iSCSI Target..."
+msgid "Add iSCSI target"
+msgstr "Pridėti _iSCSI paskirtį..."
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:638
 msgid "Add mount"
 msgstr "Apie prijungimą"
 
@@ -234,6 +241,12 @@ msgstr ""
 msgid "Available free space: $0. Installation requires: $1."
 msgstr "Laisva vieta: $0. Įdiegimui reikalinga: $1."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:166
+#, fuzzy
+#| msgid "Available locales"
+msgid "Available targets"
+msgstr "Galimo lokalės"
+
 #: src/components/error/BugzillaReport.jsx:599
 #: src/components/error/BugzillaReport.jsx:624
 #: src/components/AnacondaWizardFooter.jsx:62
@@ -281,9 +294,24 @@ msgstr ""
 "reikmėms ir pageidaujate pranešti apie bet kokias klaidas ar problemas, taip "
 "pagerinant šį darbą."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:273
+#, fuzzy
+#| msgid "No credentials (discovery authentication disabled)"
+msgid "CHAP credentials for initiator authentication by target"
+msgstr "Nėra įgaliojimų (tapatybės patvirtinimo aptikimas išjungtas)"
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:140
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|iSCSI|Configure"
+#| msgid "_Discovery Authentication Type:"
+msgid "CHAP discovery authentication"
+msgstr "_Aptikti tapatybės patvirtinimo tipą:"
+
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:382
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:72
-#: src/components/storage/installation-method/InstallationDestination.jsx:379
+#: src/components/storage/installation-method/InstallationDestination.jsx:371
+#: src/components/storage/installation-method/ISCSITarget.jsx:208
+#: src/components/storage/installation-method/ISCSITarget.jsx:312
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:229
 #: src/components/localization/Keyboard.jsx:282
 #: src/components/error/Error.jsx:163 src/components/review/Hostname.jsx:127
@@ -308,7 +336,7 @@ msgstr "Pasirinktuose diskuose nepakanka vietos."
 msgid "Change"
 msgstr "Pakeisti"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:351
+#: src/components/storage/installation-method/InstallationDestination.jsx:343
 msgid "Change destination"
 msgstr "Pakeiskite paskirties vietą"
 
@@ -355,7 +383,7 @@ msgstr "Išvalyti paieškos įvestį"
 msgid "Click 'Next' again to proceed despite these warnings."
 msgstr ""
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:384
+#: src/components/storage/installation-method/InstallationDestination.jsx:376
 #: src/components/storage/installation-method/EncryptedDevices.jsx:181
 #: src/components/network/CockpitNetworkConfiguration.jsx:64
 msgid "Close"
@@ -409,6 +437,12 @@ msgstr "Konfigūruoti NTP serverius"
 #| msgid "Configure storage"
 msgid "Configure network"
 msgstr "Konfigūruoti saugyklą"
+
+#: src/components/storage/installation-method/SpecializedDisksSelect.jsx:35
+#, fuzzy
+#| msgid "Specialized & Network Disks"
+msgid "Configure specialized & network disks"
+msgstr "Specializuoti ir tinklo diskai"
 
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:117
 msgid "Configure storage"
@@ -480,11 +514,11 @@ msgstr "išplėstinis skirsnis"
 msgid "Create account"
 msgstr "Sukurti paskyrą"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:66
+#: src/components/storage/installation-method/InstallationDestination.jsx:61
 msgid "Currently installed: $0"
 msgstr "Šiuo metu įdiegta: $0"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:225
 msgid "Custom"
 msgstr "Pasirinktinis"
 
@@ -513,7 +547,7 @@ msgstr "Kai kurių skaidinių ištrynimas gali neleisti $0 paleisti: $1"
 msgid "Description"
 msgstr "Aprašymas"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:265
+#: src/components/storage/installation-method/InstallationDestination.jsx:253
 msgid "Destination"
 msgstr "Paskirtis"
 
@@ -532,7 +566,7 @@ msgid "Detected valid storage layout:"
 msgstr "Aptiktas tinkamas saugyklos išdėstymas:"
 
 #: src/components/storage/StorageReview.jsx:246
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:620
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:614
 msgid "Device"
 msgstr "Įrenginys"
 
@@ -540,11 +574,18 @@ msgstr "Įrenginys"
 msgid "Disabled"
 msgstr "Išjungta"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:388
+#: src/components/storage/installation-method/ISCSITarget.jsx:117
+#, fuzzy
+#| msgctxt "GUI|Refresh Dialog|Rescan"
+#| msgid "_Rescan Disks"
+msgid "Discover iSCSI targets"
+msgstr "Pe_rskaityti diskus iš naujo"
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:382
 msgid "Duplicate device."
 msgstr "Dubliuotas įrenginys."
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:237
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
 msgid "Duplicate mount point."
 msgstr "Dubliuotas prijungimo taškas."
 
@@ -755,6 +796,13 @@ msgstr "Vyksta"
 msgid "Initializing..."
 msgstr "Inicijuojama..."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:121
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|iSCSI|Configure"
+#| msgid "iSCSI _Initiator Name:"
+msgid "Initiator name"
+msgstr "iSCSI _iniciatoriaus pavadinimas:"
+
 #: src/components/storage/scenarios/use-free-space/index.js:27
 #: src/components/storage/scenarios/use-configured-storage/index.js:25
 #: src/components/storage/scenarios/use-configured-storage/index.js:39
@@ -799,7 +847,7 @@ msgstr "Diegimo tipas"
 msgid "Installing"
 msgstr "Diegiama"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:311
+#: src/components/storage/installation-method/InstallationDestination.jsx:303
 msgid "Insufficient disk space"
 msgstr ""
 
@@ -884,6 +932,8 @@ msgstr "Vieta"
 msgid "Locked devices"
 msgstr "Užrakinti įrenginiai"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:184
+#: src/components/storage/installation-method/ISCSITarget.jsx:304
 #: src/components/login/LoginPage.jsx:118
 #, fuzzy
 #| msgctxt "GUI|Advanced Storage|iSCSI|Login|Login"
@@ -891,18 +941,14 @@ msgstr "Užrakinti įrenginiai"
 msgid "Log in"
 msgstr "_Prisijungti"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:266
+msgid "Log in to iSCSI target $0"
+msgstr ""
+
 #: src/components/localization/Keyboard.jsx:124
 #: src/components/localization/Keyboard.jsx:128
 msgid "Make current"
 msgstr ""
-
-#: src/components/storage/mount-point-mapping/index.js:19
-msgid "Manual disk configuration"
-msgstr "Rankinė disko konfigūracija"
-
-#: src/components/storage/mount-point-mapping/index.js:20
-msgid "Manual disk configuration: Mount point mapping"
-msgstr "Rankinė disko konfigūracija: prijungimo taškų susiejimas"
 
 #: src/components/review/Hostname.jsx:111
 msgid "May contain letters, numbers, and dashes."
@@ -922,7 +968,7 @@ msgstr "Laikmena"
 msgid "Metalink"
 msgstr "Meta nuoroda"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:314
+#: src/components/storage/installation-method/InstallationDestination.jsx:306
 msgid "Minimum of $0 required"
 msgstr ""
 
@@ -930,7 +976,7 @@ msgstr ""
 msgid "Mirrorlist"
 msgstr "Veidrodžių sąrašas"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:137
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:131
 msgid "Mismatch between parent device and child device reformat selection."
 msgstr ""
 "Neatitikimas tarp tėvinio įrenginio ir vaikinio įrenginio performatavimo "
@@ -944,12 +990,12 @@ msgstr "Pakeista saugykla"
 
 #: src/components/storage/StorageReview.jsx:250
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:222
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:619
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:613
 msgid "Mount point"
 msgstr "Prijungimo taškas"
 
 #: src/components/storage/scenarios/mount-point-mapping/index.js:23
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:617
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:611
 msgid "Mount point assignment"
 msgstr "Prijungimo taškų priskyrimas"
 
@@ -1027,16 +1073,16 @@ msgstr "Saugyklos papildiniui nepavyko"
 msgid "Next"
 msgstr "Kitas"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:624
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:618
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:162
 msgid "No devices"
 msgstr "Nėra įrenginių"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:125
+#: src/components/storage/installation-method/InstallationDestination.jsx:120
 msgid "No disks available"
 msgstr "Diskų nėra"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:323
+#: src/components/storage/installation-method/InstallationDestination.jsx:315
 msgid "No disks selected"
 msgstr "Nepasirinkti diskai"
 
@@ -1138,6 +1184,11 @@ msgstr "Slaptafrazė neatitiko jokio užrakinto įrenginio"
 msgid "Passphrases must match"
 msgstr "Slaptafrazės turi sutapti"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:152
+#: src/components/storage/installation-method/ISCSITarget.jsx:285
+msgid "Password"
+msgstr "Slaptažodis"
+
 #: src/components/installation/InstallationProgress.jsx:277
 msgid "Pending"
 msgstr "Laukia"
@@ -1156,7 +1207,7 @@ msgstr "Įveskite tinkamą pavadinimą."
 msgid "Please report this issue at $0."
 msgstr ""
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:326
+#: src/components/storage/installation-method/InstallationDestination.jsx:318
 #, fuzzy
 #| msgid "No disks selected; please select at least one disk to install to."
 msgid "Please select at least one disk to continue"
@@ -1276,7 +1327,7 @@ msgstr "Susigrąžinkite vietą"
 msgid "Reclaim space (required)"
 msgstr "Susigrąžinkite vietą (būtina)"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:230
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:224
 msgid "Recommended"
 msgstr "Rekomenduojama"
 
@@ -1284,8 +1335,8 @@ msgstr "Rekomenduojama"
 msgid "Recommended partitions:"
 msgstr "Rekomenduojami skirsniai:"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:408
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:621
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:402
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:615
 msgid "Reformat"
 msgstr "Performatuoti"
 
@@ -1300,8 +1351,8 @@ msgstr "Prisiregistruota."
 msgid "Reinstall Fedora"
 msgstr "Iš naujo įdiekite „Fedora“"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:435
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:622
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:429
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:616
 #: src/components/localization/Keyboard.jsx:157
 #: src/components/localization/Keyboard.jsx:161
 msgid "Remove"
@@ -1368,7 +1419,7 @@ msgstr "Pranešti apie problemą"
 msgid "Repository URL"
 msgstr "Saugyklos URL"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:229
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:223
 msgid "Required"
 msgstr "Būtina"
 
@@ -1376,11 +1427,11 @@ msgstr "Būtina"
 msgid "Requirements"
 msgstr "Reikalavimai"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:116
+#: src/components/storage/installation-method/InstallationDestination.jsx:111
 msgid "Rescan devices"
 msgstr "Iš naujo nuskaityti įrenginius"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:97
+#: src/components/storage/installation-method/InstallationDestination.jsx:92
 msgid "Rescanning of the disks failed."
 msgstr "Nepavyko perskaityti diskų."
 
@@ -1494,12 +1545,12 @@ msgstr ""
 "Apsaugokite savo duomenis naudodami disko šifravimą. Taikoma tik naujiems "
 "skaidiniams"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:376
+#: src/components/storage/installation-method/InstallationDestination.jsx:368
 msgid "Select"
 msgstr "Pasirinkti"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:304
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:338
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:298
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:332
 msgid "Select a device"
 msgstr "Pasirinkite įrenginį"
 
@@ -1509,7 +1560,7 @@ msgstr "Pasirinkite įrenginį"
 msgid "Select city"
 msgstr "Pasirinkti"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:359
+#: src/components/storage/installation-method/InstallationDestination.jsx:351
 msgid "Select destination"
 msgstr "Pasirinkite paskirties vietą"
 
@@ -1525,7 +1576,7 @@ msgstr "Nežymėti nieko"
 msgid "Selected (top = current)"
 msgstr "Pasirinkti išdėstymai"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:120
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:114
 msgid "Selected device's format '$0' cannot be reformatted."
 msgstr "Pasirinkto įrenginio formato „$0“ negalima suformatuoti iš naujo."
 
@@ -1654,13 +1705,19 @@ msgstr ""
 msgid "Standard partitions"
 msgstr "Išplėstinis skirsnis"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:200
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|DASD|Configure"
+#| msgid "_Start Discovery"
+msgid "Start discovery"
+msgstr "_Pradėti aptikimą"
+
 #: src/components/review/ReviewConfiguration.jsx:303
 msgid "Storage"
 msgstr "Saugykla"
 
+#: src/components/storage/storage-configuration/index.js:20
 #: src/components/storage/storage-configuration/index.js:21
-#: src/components/storage/storage-configuration/index.js:22
-#: src/components/steps.js:39
 #: src/components/installation/InstallationProgress.jsx:232
 msgid "Storage configuration"
 msgstr "Saugyklos konfigūracija"
@@ -1756,6 +1813,13 @@ msgid ""
 msgstr ""
 "Sistemos konfigūracija: programinės įrangos diegimas baigtas. Sistema dabar "
 "yra konfigūruojama."
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:129
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|iSCSI|Configure"
+#| msgid "_Target IP Address:"
+msgid "Target IP address"
+msgstr "Paskir_ties IP adresas:"
 
 #: src/components/app.jsx:177
 #, fuzzy
@@ -1964,6 +2028,8 @@ msgstr "Nėra pakankamai vietos automatiniam skaidymui skaidiniais"
 msgid "User creation"
 msgstr "Naudotojo kūrimas"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:144
+#: src/components/storage/installation-method/ISCSITarget.jsx:277
 #: src/components/users/Accounts.jsx:289
 msgid "User name"
 msgstr "Naudotojo vardas"
@@ -2132,6 +2198,12 @@ msgstr ""
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:393
 msgid "undo"
 msgstr "anuliuoti"
+
+#~ msgid "Manual disk configuration"
+#~ msgstr "Rankinė disko konfigūracija"
+
+#~ msgid "Manual disk configuration: Mount point mapping"
+#~ msgstr "Rankinė disko konfigūracija: prijungimo taškų susiejimas"
 
 #~ msgid "Storage editor is available only in the `Installation method` step."
 #~ msgstr ""
@@ -2881,10 +2953,6 @@ msgstr "anuliuoti"
 #~ msgid "Add Specialized Disk"
 #~ msgstr "Pridėti specializuotą diską"
 
-#~ msgctxt "GUI|Installation Destination|Filter"
-#~ msgid "Add _iSCSI Target..."
-#~ msgstr "Pridėti _iSCSI paskirtį..."
-
 #~ msgid "Add a new mount point."
 #~ msgstr "Pridėti naują prijungimo tašką."
 
@@ -3053,9 +3121,6 @@ msgstr "anuliuoti"
 
 #~ msgid "Automatic partitioning selected"
 #~ msgstr "Pasirinktas automatinis skaidymas skirsniais"
-
-#~ msgid "Available locales"
-#~ msgstr "Galimo lokalės"
 
 #~ msgid "Available regions"
 #~ msgstr "Galimi regionai"
@@ -4479,9 +4544,6 @@ msgstr "anuliuoti"
 #~ msgid "No *.iso files found in device root folder"
 #~ msgstr "Nėra *.iso failų įrenginio šakniniame aplanke"
 
-#~ msgid "No credentials (discovery authentication disabled)"
-#~ msgstr "Nėra įgaliojimų (tapatybės patvirtinimo aptikimas išjungtas)"
-
 #~ msgctxt "GUI|Advanced Storage|NVDIM"
 #~ msgid "No device to be reconfigured selected."
 #~ msgstr "Nepasirinkta įrenginių perkonfigūravimui."
@@ -4693,9 +4755,6 @@ msgstr "anuliuoti"
 #~ msgstr ""
 #~ "Komandai {} pateikta slaptafrazė yra per trumpa. Naudokite bent {} "
 #~ "simbolius."
-
-#~ msgid "Password"
-#~ msgstr "Slaptažodis"
 
 #~ msgid "Password (confirm): "
 #~ msgstr "Slaptažodis (patvirtinimas): "
@@ -5467,9 +5526,6 @@ msgstr "anuliuoti"
 
 #~ msgid "Source changed - please verify"
 #~ msgstr "Šaltinis pasikeitė - patikrinkite"
-
-#~ msgid "Specialized & Network Disks"
-#~ msgstr "Specializuoti ir tinklo diskai"
 
 #~ msgid "Specify Repo Options"
 #~ msgstr "Nurodykite PĮ saugyklos nustatymus"
@@ -7147,10 +7203,6 @@ msgstr "anuliuoti"
 #~ msgid "_Discard All Changes"
 #~ msgstr "_Atmesti visus pakeitimus"
 
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "_Discovery Authentication Type:"
-#~ msgstr "_Aptikti tapatybės patvirtinimo tipą:"
-
 #~ msgctxt "GUI|Selected Disks Dialog"
 #~ msgid "_Do not install boot loader"
 #~ msgstr "_Neįdiegti įkėliklio"
@@ -7539,10 +7591,6 @@ msgstr "anuliuoti"
 #~ msgid "_Source:"
 #~ msgstr "Š_altinis:"
 
-#~ msgctxt "GUI|Advanced Storage|DASD|Configure"
-#~ msgid "_Start Discovery"
-#~ msgstr "_Pradėti aptikimą"
-
 #~ msgctxt "GUI|Advanced Storage|iSCSI|Configure|Start"
 #~ msgid "_Start Discovery"
 #~ msgstr "_Pradėti aptikimą"
@@ -7554,10 +7602,6 @@ msgstr "anuliuoti"
 #~ msgctxt "GUI|Network|Wireless"
 #~ msgid "_Stop Hotspot..."
 #~ msgstr "_Stabdyti prieigos tašką..."
-
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "_Target IP Address:"
-#~ msgstr "Paskir_ties IP adresas:"
 
 #~ msgctxt "GUI|Installation Destination|Filter|Search|Port Target LUN"
 #~ msgid "_Target:"
@@ -7686,10 +7730,6 @@ msgstr "anuliuoti"
 
 #~ msgid "http:// or https:// or ftp://"
 #~ msgstr "http:// arba https://, arba ftp://"
-
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "iSCSI _Initiator Name:"
-#~ msgstr "iSCSI _iniciatoriaus pavadinimas:"
 
 #~ msgid ""
 #~ "iscsi --iface must be specified (binding used) either for all targets or "
@@ -8109,12 +8149,6 @@ msgstr "anuliuoti"
 #~| msgid "to begin installation"
 #~ msgid "Boot loader installation"
 #~ msgstr "diegimui pradėti"
-
-#, fuzzy
-#~| msgctxt "GUI|Refresh Dialog|Rescan"
-#~| msgid "_Rescan Disks"
-#~ msgid "Discover disks"
-#~ msgstr "Pe_rskaityti diskus iš naujo"
 
 #, fuzzy
 #~| msgid "No disks selected"

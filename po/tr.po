@@ -28,7 +28,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anaconda 32.22\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 19:56+0000\n"
+"POT-Creation-Date: 2026-12-08 13:41+0000\n"
 "PO-Revision-Date: 2026-10-25 07:49+0000\n"
 "Last-Translator: Oğuz Ersen <oguz@ersen.moe>\n"
 "Language-Team: Turkish <https://translate.fedoraproject.org/projects/"
@@ -40,14 +40,14 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n>1);\n"
 "X-Generator: Weblate 2026.10.1\n"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:143
-#: src/components/storage/installation-method/InstallationDestination.jsx:280
+#: src/components/storage/installation-method/InstallationDestination.jsx:138
+#: src/components/storage/installation-method/InstallationDestination.jsx:272
 msgid "$0 $1"
 msgstr "$0 $1"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:349
-#: src/components/storage/installation-method/InstallationDestination.jsx:163
-#: src/components/storage/installation-method/InstallationDestination.jsx:273
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:343
+#: src/components/storage/installation-method/InstallationDestination.jsx:158
+#: src/components/storage/installation-method/InstallationDestination.jsx:265
 msgid "$0 ($1)"
 msgstr "$0 ($1)"
 
@@ -90,19 +90,19 @@ msgstr[1] "$0 uyarı"
 msgid "$0 will be deleted"
 msgstr "$0 silinecek"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:190
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:184
 msgid "'$0' filesystem cannot be on an encrypted block device"
 msgstr "'$0' dosya sistemi şifrelenmiş bir blok aygıtı üzerinde olamaz"
 
-#: src/helpers/storage.js:267
+#: src/helpers/storage.js:302
 msgid "'$0' must be assigned to $1"
 msgstr "'$0', '$1' olarak atanmalıdır"
 
-#: src/helpers/storage.js:270
+#: src/helpers/storage.js:305
 msgid "'$0' must be on a device formatted to '$1'"
 msgstr "'$0', '$1' olarak biçimlendirilen bir aygıt üzerinde olmalıdır"
 
-#: src/helpers/storage.js:261
+#: src/helpers/storage.js:296
 msgid ""
 "'$0' must be on an EFI System Partition. The selected partition uses a FAT "
 "filesystem, but is not marked as an ESP. Set the partition type to EFI "
@@ -148,7 +148,14 @@ msgstr "Eylemler"
 msgid "Add another server..."
 msgstr "Başka bir sunucu ekle..."
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:644
+#: src/components/storage/installation-method/ISCSITarget.jsx:52
+#, fuzzy
+#| msgctxt "GUI|Installation Destination|Filter"
+#| msgid "Add _iSCSI Target..."
+msgid "Add iSCSI target"
+msgstr "_iSCSI Hedefi Ekle..."
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:638
 msgid "Add mount"
 msgstr "Bağlama noktası ekle"
 
@@ -227,6 +234,12 @@ msgstr "Zaman dilimini otomatik olarak ayarla"
 msgid "Available free space: $0. Installation requires: $1."
 msgstr "Kullanılabilir boş alan: $0. Kurulum için gerekli olan: $1."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:166
+#, fuzzy
+#| msgid "Available locales"
+msgid "Available targets"
+msgstr "Kullanılabilir yerel ayarlar"
+
 #: src/components/error/BugzillaReport.jsx:599
 #: src/components/error/BugzillaReport.jsx:624
 #: src/components/AnacondaWizardFooter.jsx:62
@@ -270,9 +283,24 @@ msgstr ""
 "planladığınızı ve bu çalışmayı iyileştirmek için tüm hata veya sorunları "
 "bildirmeye hazır olduğunuzu kabul edersiniz."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:273
+#, fuzzy
+#| msgid "No credentials (discovery authentication disabled)"
+msgid "CHAP credentials for initiator authentication by target"
+msgstr "Kimlik bilgisi yok (keşif kimlik doğrulama devre dışı bırakıldı)"
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:140
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|iSCSI|Configure"
+#| msgid "_Discovery Authentication Type:"
+msgid "CHAP discovery authentication"
+msgstr "_Keşif Kimlik Doğrulama Türü:"
+
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:382
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:72
-#: src/components/storage/installation-method/InstallationDestination.jsx:379
+#: src/components/storage/installation-method/InstallationDestination.jsx:371
+#: src/components/storage/installation-method/ISCSITarget.jsx:208
+#: src/components/storage/installation-method/ISCSITarget.jsx:312
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:229
 #: src/components/localization/Keyboard.jsx:282
 #: src/components/error/Error.jsx:163 src/components/review/Hostname.jsx:127
@@ -297,7 +325,7 @@ msgstr "Seçilen disklerde yeterli boş alan yok."
 msgid "Change"
 msgstr "Değiştir"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:351
+#: src/components/storage/installation-method/InstallationDestination.jsx:343
 msgid "Change destination"
 msgstr "Hedefi değiştir"
 
@@ -341,7 +369,7 @@ msgid "Click 'Next' again to proceed despite these warnings."
 msgstr ""
 "Bu uyarılara rağmen devam etmek için tekrar 'İleri' düğmesine tıklayın."
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:384
+#: src/components/storage/installation-method/InstallationDestination.jsx:376
 #: src/components/storage/installation-method/EncryptedDevices.jsx:181
 #: src/components/network/CockpitNetworkConfiguration.jsx:64
 msgid "Close"
@@ -385,6 +413,12 @@ msgstr "Özel NTP sunucularını yapılandır"
 #: src/components/network/CockpitNetworkConfiguration.jsx:40
 msgid "Configure network"
 msgstr "Ağı yapılandır"
+
+#: src/components/storage/installation-method/SpecializedDisksSelect.jsx:35
+#, fuzzy
+#| msgid "Specialized & Network Disks"
+msgid "Configure specialized & network disks"
+msgstr "Özelleşmiş Diskler ve Ağ Diskleri"
 
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:117
 msgid "Configure storage"
@@ -448,11 +482,11 @@ msgstr "Bölümü sil"
 msgid "Create account"
 msgstr "Hesap oluştur"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:66
+#: src/components/storage/installation-method/InstallationDestination.jsx:61
 msgid "Currently installed: $0"
 msgstr "Şu anda kurulu: $0"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:225
 msgid "Custom"
 msgstr "Özel"
 
@@ -477,7 +511,7 @@ msgstr "Belirli bölümlerin silinmesi $0 önyüklenmesini engelleyebilir: $1"
 msgid "Description"
 msgstr "Açıklama"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:265
+#: src/components/storage/installation-method/InstallationDestination.jsx:253
 msgid "Destination"
 msgstr "Hedef"
 
@@ -494,7 +528,7 @@ msgid "Detected valid storage layout:"
 msgstr "Algılanan geçerli depolama düzeni:"
 
 #: src/components/storage/StorageReview.jsx:246
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:620
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:614
 msgid "Device"
 msgstr "Aygıt"
 
@@ -502,11 +536,17 @@ msgstr "Aygıt"
 msgid "Disabled"
 msgstr "Devre dışı"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:388
+#: src/components/storage/installation-method/ISCSITarget.jsx:117
+#, fuzzy
+#| msgid "Discover disks"
+msgid "Discover iSCSI targets"
+msgstr "Diskleri keşfet"
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:382
 msgid "Duplicate device."
 msgstr "Yinelenen aygıt."
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:237
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
 msgid "Duplicate mount point."
 msgstr "Yinelenen bağlama noktası."
 
@@ -715,6 +755,13 @@ msgstr "Sürüyor"
 msgid "Initializing..."
 msgstr "Başlatılıyor..."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:121
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|iSCSI|Configure"
+#| msgid "iSCSI _Initiator Name:"
+msgid "Initiator name"
+msgstr "iSCSI _Başlatıcı Adı:"
+
 #: src/components/storage/scenarios/use-free-space/index.js:27
 #: src/components/storage/scenarios/use-configured-storage/index.js:25
 #: src/components/storage/scenarios/use-configured-storage/index.js:39
@@ -755,7 +802,7 @@ msgstr "Kurulum türü"
 msgid "Installing"
 msgstr "Kuruluyor"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:311
+#: src/components/storage/installation-method/InstallationDestination.jsx:303
 msgid "Insufficient disk space"
 msgstr "Yetersiz disk alanı"
 
@@ -836,22 +883,20 @@ msgstr "Konum"
 msgid "Locked devices"
 msgstr "Kilitli aygıtlar"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:184
+#: src/components/storage/installation-method/ISCSITarget.jsx:304
 #: src/components/login/LoginPage.jsx:118
 msgid "Log in"
 msgstr "Oturum aç"
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:266
+msgid "Log in to iSCSI target $0"
+msgstr ""
 
 #: src/components/localization/Keyboard.jsx:124
 #: src/components/localization/Keyboard.jsx:128
 msgid "Make current"
 msgstr "Geçerli yap"
-
-#: src/components/storage/mount-point-mapping/index.js:19
-msgid "Manual disk configuration"
-msgstr "Elle disk yapılandırması"
-
-#: src/components/storage/mount-point-mapping/index.js:20
-msgid "Manual disk configuration: Mount point mapping"
-msgstr "Elle disk yapılandırması: Bağlama noktası eşlemesi"
 
 #: src/components/review/Hostname.jsx:111
 msgid "May contain letters, numbers, and dashes."
@@ -869,7 +914,7 @@ msgstr "Ortam"
 msgid "Metalink"
 msgstr "Metalink"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:314
+#: src/components/storage/installation-method/InstallationDestination.jsx:306
 msgid "Minimum of $0 required"
 msgstr "$0'ın en azı gereklidir"
 
@@ -877,7 +922,7 @@ msgstr "$0'ın en azı gereklidir"
 msgid "Mirrorlist"
 msgstr "Yansı listesi"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:137
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:131
 msgid "Mismatch between parent device and child device reformat selection."
 msgstr ""
 "Üst aygıt ve alt aygıt yeniden biçimlendirme seçimi arasında uyumsuzluk."
@@ -890,12 +935,12 @@ msgstr "Depolama değiştirildi"
 
 #: src/components/storage/StorageReview.jsx:250
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:222
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:619
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:613
 msgid "Mount point"
 msgstr "Bağlama noktası"
 
 #: src/components/storage/scenarios/mount-point-mapping/index.js:23
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:617
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:611
 msgid "Mount point assignment"
 msgstr "Bağlama noktası ataması"
 
@@ -963,16 +1008,16 @@ msgstr "Ağ eklentisi başarısız oldu"
 msgid "Next"
 msgstr "Sonraki"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:624
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:618
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:162
 msgid "No devices"
 msgstr "Aygıt yok"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:125
+#: src/components/storage/installation-method/InstallationDestination.jsx:120
 msgid "No disks available"
 msgstr "Kullanılabilir disk yok"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:323
+#: src/components/storage/installation-method/InstallationDestination.jsx:315
 msgid "No disks selected"
 msgstr "Hiçbir disk seçilmedi"
 
@@ -1065,6 +1110,11 @@ msgstr "Parola herhangi bir kilitli aygıtla eşleşmedi"
 msgid "Passphrases must match"
 msgstr "Parolalar eşleşmeli"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:152
+#: src/components/storage/installation-method/ISCSITarget.jsx:285
+msgid "Password"
+msgstr "Parola"
+
 #: src/components/installation/InstallationProgress.jsx:277
 msgid "Pending"
 msgstr "Bekliyor"
@@ -1081,7 +1131,7 @@ msgstr "Lütfen PIN kodu girin"
 msgid "Please report this issue at $0."
 msgstr "Lütfen bu sorunu $0 adresinde bildirin."
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:326
+#: src/components/storage/installation-method/InstallationDestination.jsx:318
 msgid "Please select at least one disk to continue"
 msgstr "Devam etmek için en az bir disk seçin"
 
@@ -1190,7 +1240,7 @@ msgstr "Alanı geri kazan"
 msgid "Reclaim space (required)"
 msgstr "Alanı geri kazan (gerekli)"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:230
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:224
 msgid "Recommended"
 msgstr "Tavsiye edilir"
 
@@ -1198,8 +1248,8 @@ msgstr "Tavsiye edilir"
 msgid "Recommended partitions:"
 msgstr "Tavsiye edilen bölümler:"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:408
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:621
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:402
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:615
 msgid "Reformat"
 msgstr "Yeniden biçimlendir"
 
@@ -1214,8 +1264,8 @@ msgstr "Kaydedildi."
 msgid "Reinstall Fedora"
 msgstr "Fedora'yı Yeniden Kur"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:435
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:622
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:429
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:616
 #: src/components/localization/Keyboard.jsx:157
 #: src/components/localization/Keyboard.jsx:161
 msgid "Remove"
@@ -1284,7 +1334,7 @@ msgstr "Sorun bildiriliyor..."
 msgid "Repository URL"
 msgstr "Depo URL'si"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:229
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:223
 msgid "Required"
 msgstr "Gerekli"
 
@@ -1292,11 +1342,11 @@ msgstr "Gerekli"
 msgid "Requirements"
 msgstr "Gereksinimler"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:116
+#: src/components/storage/installation-method/InstallationDestination.jsx:111
 msgid "Rescan devices"
 msgstr "Aygıtları yeniden tara"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:97
+#: src/components/storage/installation-method/InstallationDestination.jsx:92
 msgid "Rescanning of the disks failed."
 msgstr "Disklerin yeniden taranması başarısız oldu."
 
@@ -1399,12 +1449,12 @@ msgstr ""
 "Disk tabanlı şifreleme kullanarak verilerinizi güvende tutun. Yalnızca yeni "
 "bölümler için geçerlidir"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:376
+#: src/components/storage/installation-method/InstallationDestination.jsx:368
 msgid "Select"
 msgstr "Seç"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:304
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:338
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:298
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:332
 msgid "Select a device"
 msgstr "Bir aygıt seçin"
 
@@ -1412,7 +1462,7 @@ msgstr "Bir aygıt seçin"
 msgid "Select city"
 msgstr "Şehir seç"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:359
+#: src/components/storage/installation-method/InstallationDestination.jsx:351
 msgid "Select destination"
 msgstr "Hedefi seç"
 
@@ -1424,7 +1474,7 @@ msgstr "Bölge seç"
 msgid "Selected (top = current)"
 msgstr "Seçilen (en üst = geçerli)"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:120
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:114
 msgid "Selected device's format '$0' cannot be reformatted."
 msgstr "Seçilen aygıtın biçimi '$0' yeniden biçimlendirilemiyor."
 
@@ -1540,13 +1590,19 @@ msgstr "Yığın izleme (Stacktrace)"
 msgid "Standard partitions"
 msgstr "Standart Bölüm"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:200
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|DASD|Configure"
+#| msgid "_Start Discovery"
+msgid "Start discovery"
+msgstr "Keşfi _Başlat"
+
 #: src/components/review/ReviewConfiguration.jsx:303
 msgid "Storage"
 msgstr "Depolama"
 
+#: src/components/storage/storage-configuration/index.js:20
 #: src/components/storage/storage-configuration/index.js:21
-#: src/components/storage/storage-configuration/index.js:22
-#: src/components/steps.js:39
 #: src/components/installation/InstallationProgress.jsx:232
 msgid "Storage configuration"
 msgstr "Depolama yapılandırması"
@@ -1643,6 +1699,13 @@ msgid ""
 msgstr ""
 "Sistem yapılandırması: Yazılım kurulumu tamamlandı. Sistem şimdi "
 "yapılandırılıyor."
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:129
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|iSCSI|Configure"
+#| msgid "_Target IP Address:"
+msgid "Target IP address"
+msgstr "_Hedef IP Adresi:"
 
 #: src/components/app.jsx:177
 msgid "The Anaconda installation has stopped unexpectedly."
@@ -1836,6 +1899,8 @@ msgstr "Otomatik bölüntüleme için RAID cihazını kullanın"
 msgid "User creation"
 msgstr "Kullanıcı oluşturma"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:144
+#: src/components/storage/installation-method/ISCSITarget.jsx:277
 #: src/components/users/Accounts.jsx:289
 msgid "User name"
 msgstr "Kullanıcı adı"
@@ -2002,6 +2067,12 @@ msgstr "geçici, DHCP kullanılacak"
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:393
 msgid "undo"
 msgstr "geri al"
+
+#~ msgid "Manual disk configuration"
+#~ msgstr "Elle disk yapılandırması"
+
+#~ msgid "Manual disk configuration: Mount point mapping"
+#~ msgstr "Elle disk yapılandırması: Bağlama noktası eşlemesi"
 
 #~ msgid "Storage editor is available only in the `Installation method` step."
 #~ msgstr ""
@@ -2800,10 +2871,6 @@ msgstr "geri al"
 #~ msgid "Add Specialized Disk"
 #~ msgstr "Özelleşmiş Disk Ekle"
 
-#~ msgctxt "GUI|Installation Destination|Filter"
-#~ msgid "Add _iSCSI Target..."
-#~ msgstr "_iSCSI Hedefi Ekle..."
-
 #~ msgid "Add a new mount point."
 #~ msgstr "Yeni bir bağlama noktası ekle."
 
@@ -2976,9 +3043,6 @@ msgstr "geri al"
 
 #~ msgid "Automatic partitioning selected"
 #~ msgstr "Kendiliğinden bölümlendirme seçildi"
-
-#~ msgid "Available locales"
-#~ msgstr "Kullanılabilir yerel ayarlar"
 
 #~ msgid "Available regions"
 #~ msgstr "Kullanılabilir bölgeler"
@@ -4403,9 +4467,6 @@ msgstr "geri al"
 #~ msgid "No *.iso files found in device root folder"
 #~ msgstr "Aygıt kök klasöründe *.iso dosyası bulunamadı"
 
-#~ msgid "No credentials (discovery authentication disabled)"
-#~ msgstr "Kimlik bilgisi yok (keşif kimlik doğrulama devre dışı bırakıldı)"
-
 #~ msgctxt "GUI|Advanced Storage|NVDIM"
 #~ msgid "No device to be reconfigured selected."
 #~ msgstr "Yeniden yapılandırmak için aygıt seçilmedi."
@@ -4607,9 +4668,6 @@ msgstr "geri al"
 #~ msgctxt "GUI|Software Source|Proxy Dialog"
 #~ msgid "Pass_word:"
 #~ msgstr "Par_ola:"
-
-#~ msgid "Password"
-#~ msgstr "Parola"
 
 #~ msgid "Password (confirm): "
 #~ msgstr "Password (onayla): "
@@ -5384,9 +5442,6 @@ msgstr "geri al"
 
 #~ msgid "Source changed - please verify"
 #~ msgstr "Kaynak değişti - lütfen doğrulayın"
-
-#~ msgid "Specialized & Network Disks"
-#~ msgstr "Özelleşmiş Diskler ve Ağ Diskleri"
 
 #~ msgid "Specify Repo Options"
 #~ msgstr "Depo Seçeneklerini Belirt"
@@ -7079,10 +7134,6 @@ msgstr "geri al"
 #~ msgid "_Discard All Changes"
 #~ msgstr "Tüm Değişiklikleri _At"
 
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "_Discovery Authentication Type:"
-#~ msgstr "_Keşif Kimlik Doğrulama Türü:"
-
 #~ msgctxt "GUI|Selected Disks Dialog"
 #~ msgid "_Do not install boot loader"
 #~ msgstr "Önyükleyici kur_ma"
@@ -7477,10 +7528,6 @@ msgstr "geri al"
 #~ msgid "_Software Selection"
 #~ msgstr "_Yazılım Seçimi"
 
-#~ msgctxt "GUI|Advanced Storage|DASD|Configure"
-#~ msgid "_Start Discovery"
-#~ msgstr "Keşfi _Başlat"
-
 #~ msgctxt "GUI|Advanced Storage|iSCSI|Configure|Start"
 #~ msgid "_Start Discovery"
 #~ msgstr "Keşfi _Başlat"
@@ -7492,10 +7539,6 @@ msgstr "geri al"
 #~ msgctxt "GUI|Network|Wireless"
 #~ msgid "_Stop Hotspot..."
 #~ msgstr "Erişim Noktasını _Durdur..."
-
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "_Target IP Address:"
-#~ msgstr "_Hedef IP Adresi:"
 
 #~ msgctxt "GUI|Installation Destination|Filter|Search|Port Target LUN"
 #~ msgid "_Target:"
@@ -7614,10 +7657,6 @@ msgstr "geri al"
 
 #~ msgid "hostname:port"
 #~ msgstr "ana_makine_adı:bağlantı_noktası"
-
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "iSCSI _Initiator Name:"
-#~ msgstr "iSCSI _Başlatıcı Adı:"
 
 #~ msgid ""
 #~ "iscsi --iface must be specified (binding used) either for all targets or "
@@ -8039,9 +8078,6 @@ msgstr "geri al"
 
 #~ msgid "Boot loader installation"
 #~ msgstr "Önyükleyici kurulumu"
-
-#~ msgid "Discover disks"
-#~ msgstr "Diskleri keşfet"
 
 #~ msgid ""
 #~ "Select the language you would like to use. This language will also be "

@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anaconda 32.22\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 19:56+0000\n"
+"POT-Creation-Date: 2026-12-08 13:41+0000\n"
 "PO-Revision-Date: 2023-11-06 12:20+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Marathi <https://translate.fedoraproject.org/projects/"
@@ -33,14 +33,14 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Weblate 5.1.1\n"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:143
-#: src/components/storage/installation-method/InstallationDestination.jsx:280
+#: src/components/storage/installation-method/InstallationDestination.jsx:138
+#: src/components/storage/installation-method/InstallationDestination.jsx:272
 msgid "$0 $1"
 msgstr ""
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:349
-#: src/components/storage/installation-method/InstallationDestination.jsx:163
-#: src/components/storage/installation-method/InstallationDestination.jsx:273
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:343
+#: src/components/storage/installation-method/InstallationDestination.jsx:158
+#: src/components/storage/installation-method/InstallationDestination.jsx:265
 msgid "$0 ($1)"
 msgstr ""
 
@@ -86,21 +86,21 @@ msgstr[1] ""
 msgid "$0 will be deleted"
 msgstr "वापरकर्ता निर्माण केले जाणार नाही"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:190
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:184
 #, fuzzy
 #| msgid "%s cannot be on an encrypted block device."
 msgid "'$0' filesystem cannot be on an encrypted block device"
 msgstr "%s हे एंक्रिप्टेड ब्लॉक साधनवर नसावे."
 
-#: src/helpers/storage.js:267
+#: src/helpers/storage.js:302
 msgid "'$0' must be assigned to $1"
 msgstr ""
 
-#: src/helpers/storage.js:270
+#: src/helpers/storage.js:305
 msgid "'$0' must be on a device formatted to '$1'"
 msgstr ""
 
-#: src/helpers/storage.js:261
+#: src/helpers/storage.js:296
 msgid ""
 "'$0' must be on an EFI System Partition. The selected partition uses a FAT "
 "filesystem, but is not marked as an ESP. Set the partition type to EFI "
@@ -142,7 +142,11 @@ msgstr "कृती"
 msgid "Add another server..."
 msgstr ""
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:644
+#: src/components/storage/installation-method/ISCSITarget.jsx:52
+msgid "Add iSCSI target"
+msgstr ""
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:638
 msgid "Add mount"
 msgstr ""
 
@@ -227,6 +231,12 @@ msgstr ""
 msgid "Available free space: $0. Installation requires: $1."
 msgstr ""
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:166
+#, fuzzy
+#| msgid "Available regions"
+msgid "Available targets"
+msgstr "उपलब्ध क्षेत्र"
+
 #: src/components/error/BugzillaReport.jsx:599
 #: src/components/error/BugzillaReport.jsx:624
 #: src/components/AnacondaWizardFooter.jsx:62
@@ -268,9 +278,21 @@ msgid ""
 "issues in order to enhance this work."
 msgstr ""
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:273
+msgid "CHAP credentials for initiator authentication by target"
+msgstr ""
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:140
+#, fuzzy
+#| msgid "Authentication"
+msgid "CHAP discovery authentication"
+msgstr "ओळख पटवा"
+
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:382
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:72
-#: src/components/storage/installation-method/InstallationDestination.jsx:379
+#: src/components/storage/installation-method/InstallationDestination.jsx:371
+#: src/components/storage/installation-method/ISCSITarget.jsx:208
+#: src/components/storage/installation-method/ISCSITarget.jsx:312
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:229
 #: src/components/localization/Keyboard.jsx:282
 #: src/components/error/Error.jsx:163 src/components/review/Hostname.jsx:127
@@ -293,7 +315,7 @@ msgstr "नीवडलेल्या डिस्क्स्वर अति�
 msgid "Change"
 msgstr ""
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:351
+#: src/components/storage/installation-method/InstallationDestination.jsx:343
 #, fuzzy
 msgid "Change destination"
 msgstr "वर्णन"
@@ -339,7 +361,7 @@ msgstr ""
 msgid "Click 'Next' again to proceed despite these warnings."
 msgstr ""
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:384
+#: src/components/storage/installation-method/InstallationDestination.jsx:376
 #: src/components/storage/installation-method/EncryptedDevices.jsx:181
 #: src/components/network/CockpitNetworkConfiguration.jsx:64
 msgid "Close"
@@ -393,6 +415,12 @@ msgstr "साधन %s संरचीत करा"
 #, fuzzy
 msgid "Configure network"
 msgstr "स्टोरेज शोधत आहे..."
+
+#: src/components/storage/installation-method/SpecializedDisksSelect.jsx:35
+#, fuzzy
+#| msgid "Specialized & Network Disks"
+msgid "Configure specialized & network disks"
+msgstr "विशिष्ट व नेटवर्क डिस्क्स"
 
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:117
 #, fuzzy
@@ -468,11 +496,11 @@ msgstr "मानक विभाजन"
 msgid "Create account"
 msgstr ""
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:66
+#: src/components/storage/installation-method/InstallationDestination.jsx:61
 msgid "Currently installed: $0"
 msgstr ""
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:225
 msgid "Custom"
 msgstr ""
 
@@ -499,7 +527,7 @@ msgstr ""
 msgid "Description"
 msgstr "वर्णन"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:265
+#: src/components/storage/installation-method/InstallationDestination.jsx:253
 #, fuzzy
 msgid "Destination"
 msgstr "वर्णन"
@@ -520,7 +548,7 @@ msgid "Detected valid storage layout:"
 msgstr ""
 
 #: src/components/storage/StorageReview.jsx:246
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:620
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:614
 msgid "Device"
 msgstr ""
 
@@ -529,12 +557,18 @@ msgstr ""
 msgid "Disabled"
 msgstr "सुरू केले"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:388
+#: src/components/storage/installation-method/ISCSITarget.jsx:117
+#, fuzzy
+#| msgid "Selected Device"
+msgid "Discover iSCSI targets"
+msgstr "नीवडलेले साधन"
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:382
 #, fuzzy
 msgid "Duplicate device."
 msgstr "नीवडलेले साधन"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:237
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
 #, fuzzy
 msgid "Duplicate mount point."
 msgstr "सर्व निवडा"
@@ -749,6 +783,10 @@ msgstr "प्रगती"
 msgid "Initializing..."
 msgstr ""
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:121
+msgid "Initiator name"
+msgstr ""
+
 #: src/components/storage/scenarios/use-free-space/index.js:27
 #: src/components/storage/scenarios/use-configured-storage/index.js:25
 #: src/components/storage/scenarios/use-configured-storage/index.js:39
@@ -796,7 +834,7 @@ msgstr "इंस्टॉलेशन"
 msgid "Installing"
 msgstr "इंस्टॉलेशन"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:311
+#: src/components/storage/installation-method/InstallationDestination.jsx:303
 msgid "Insufficient disk space"
 msgstr ""
 
@@ -878,24 +916,20 @@ msgstr "कृती"
 msgid "Locked devices"
 msgstr "साधन %s संरचीत करा"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:184
+#: src/components/storage/installation-method/ISCSITarget.jsx:304
 #: src/components/login/LoginPage.jsx:118
 msgid "Log in"
+msgstr ""
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:266
+msgid "Log in to iSCSI target $0"
 msgstr ""
 
 #: src/components/localization/Keyboard.jsx:124
 #: src/components/localization/Keyboard.jsx:128
 msgid "Make current"
 msgstr ""
-
-#: src/components/storage/mount-point-mapping/index.js:19
-#, fuzzy
-msgid "Manual disk configuration"
-msgstr "साधन संरचना"
-
-#: src/components/storage/mount-point-mapping/index.js:20
-#, fuzzy
-msgid "Manual disk configuration: Mount point mapping"
-msgstr "साधन संरचना"
 
 #: src/components/review/Hostname.jsx:111
 msgid "May contain letters, numbers, and dashes."
@@ -914,7 +948,7 @@ msgstr ""
 msgid "Metalink"
 msgstr ""
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:314
+#: src/components/storage/installation-method/InstallationDestination.jsx:306
 msgid "Minimum of $0 required"
 msgstr ""
 
@@ -922,7 +956,7 @@ msgstr ""
 msgid "Mirrorlist"
 msgstr ""
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:137
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:131
 msgid "Mismatch between parent device and child device reformat selection."
 msgstr ""
 
@@ -933,12 +967,12 @@ msgstr "स्टोरेज शोधत आहे..."
 
 #: src/components/storage/StorageReview.jsx:250
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:222
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:619
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:613
 msgid "Mount point"
 msgstr ""
 
 #: src/components/storage/scenarios/mount-point-mapping/index.js:23
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:617
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:611
 msgid "Mount point assignment"
 msgstr ""
 
@@ -1010,19 +1044,19 @@ msgstr "इंस्टॉलेशन"
 msgid "Next"
 msgstr ""
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:624
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:618
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:162
 #, fuzzy
 msgid "No devices"
 msgstr "साधन समावेश"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:125
+#: src/components/storage/installation-method/InstallationDestination.jsx:120
 #, fuzzy
 #| msgid "not available"
 msgid "No disks available"
 msgstr "अनुपलब्ध"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:323
+#: src/components/storage/installation-method/InstallationDestination.jsx:315
 msgid "No disks selected"
 msgstr "डिस्क्स् नीवडले नाही"
 
@@ -1122,6 +1156,11 @@ msgstr ""
 msgid "Passphrases must match"
 msgstr "पासवर्ड जुळत नाही!"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:152
+#: src/components/storage/installation-method/ISCSITarget.jsx:285
+msgid "Password"
+msgstr "पासवर्ड"
+
 #: src/components/installation/InstallationProgress.jsx:277
 msgid "Pending"
 msgstr ""
@@ -1140,7 +1179,7 @@ msgstr "कृपया वैध नाव द्या."
 msgid "Please report this issue at $0."
 msgstr ""
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:326
+#: src/components/storage/installation-method/InstallationDestination.jsx:318
 #, fuzzy
 #| msgid "No disks selected; please select at least one disk to install to."
 msgid "Please select at least one disk to continue"
@@ -1258,7 +1297,7 @@ msgstr "पुनःप्राप्यजोगी जागा"
 msgid "Reclaim space (required)"
 msgstr ""
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:230
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:224
 msgid "Recommended"
 msgstr ""
 
@@ -1266,8 +1305,8 @@ msgstr ""
 msgid "Recommended partitions:"
 msgstr ""
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:408
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:621
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:402
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:615
 msgid "Reformat"
 msgstr ""
 
@@ -1284,8 +1323,8 @@ msgstr "जोडणी अपयशी"
 msgid "Reinstall Fedora"
 msgstr "इंस्टॉल करा"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:435
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:622
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:429
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:616
 #: src/components/localization/Keyboard.jsx:157
 #: src/components/localization/Keyboard.jsx:161
 msgid "Remove"
@@ -1351,7 +1390,7 @@ msgstr "चाचणी स्थिती..."
 msgid "Repository URL"
 msgstr "रेपो URL"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:229
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:223
 #, fuzzy
 msgid "Required"
 msgstr "नवीन आकार अशक्य"
@@ -1361,13 +1400,13 @@ msgstr "नवीन आकार अशक्य"
 msgid "Requirements"
 msgstr "नवीन आकार अशक्य"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:116
+#: src/components/storage/installation-method/InstallationDestination.jsx:111
 #, fuzzy
 #| msgid "Configure device %s"
 msgid "Rescan devices"
 msgstr "साधन %s संरचीत करा"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:97
+#: src/components/storage/installation-method/InstallationDestination.jsx:92
 msgid "Rescanning of the disks failed."
 msgstr ""
 
@@ -1483,14 +1522,14 @@ msgid ""
 "Secure your data using disk-based encryption. Only applies to new partitions"
 msgstr ""
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:376
+#: src/components/storage/installation-method/InstallationDestination.jsx:368
 #, fuzzy
 #| msgid "Select all"
 msgid "Select"
 msgstr "सर्व निवडा"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:304
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:338
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:298
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:332
 #, fuzzy
 msgid "Select a device"
 msgstr "नीवडलेले साधन"
@@ -1501,7 +1540,7 @@ msgstr "नीवडलेले साधन"
 msgid "Select city"
 msgstr "सर्व निवडा"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:359
+#: src/components/storage/installation-method/InstallationDestination.jsx:351
 #, fuzzy
 msgid "Select destination"
 msgstr "वर्णन"
@@ -1516,7 +1555,7 @@ msgstr "सर्व निवडा"
 msgid "Selected (top = current)"
 msgstr ""
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:120
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:114
 msgid "Selected device's format '$0' cannot be reformatted."
 msgstr ""
 
@@ -1633,13 +1672,18 @@ msgstr ""
 msgid "Standard partitions"
 msgstr "मानक विभाजन"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:200
+#, fuzzy
+#| msgid "Start VNC"
+msgid "Start discovery"
+msgstr "VNC सुरू करा"
+
 #: src/components/review/ReviewConfiguration.jsx:303
 msgid "Storage"
 msgstr ""
 
+#: src/components/storage/storage-configuration/index.js:20
 #: src/components/storage/storage-configuration/index.js:21
-#: src/components/storage/storage-configuration/index.js:22
-#: src/components/steps.js:39
 #: src/components/installation/InstallationProgress.jsx:232
 #, fuzzy
 msgid "Storage configuration"
@@ -1736,6 +1780,12 @@ msgid ""
 "System configuration: Software installation complete. The system is now "
 "being configured."
 msgstr ""
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:129
+#, fuzzy
+#| msgid "IP Address"
+msgid "Target IP address"
+msgstr "IP पत्ता"
 
 #: src/components/app.jsx:177
 #, fuzzy
@@ -1931,6 +1981,8 @@ msgstr ""
 msgid "User creation"
 msgstr "नेटवर्क संरचना"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:144
+#: src/components/storage/installation-method/ISCSITarget.jsx:277
 #: src/components/users/Accounts.jsx:289
 msgid "User name"
 msgstr ""
@@ -2100,6 +2152,14 @@ msgstr ""
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:393
 msgid "undo"
 msgstr ""
+
+#, fuzzy
+#~ msgid "Manual disk configuration"
+#~ msgstr "साधन संरचना"
+
+#, fuzzy
+#~ msgid "Manual disk configuration: Mount point mapping"
+#~ msgstr "साधन संरचना"
 
 #, fuzzy
 #~| msgid "/boot file system"
@@ -2508,9 +2568,6 @@ msgstr ""
 #~ msgid "Attempting to connect to vnc client on host %s..."
 #~ msgstr "vnc (सेवा)ग्राहक %s यजमानावर जोडण्याचा प्रयत्न करत आहे..."
 
-#~ msgid "Authentication"
-#~ msgstr "ओळख पटवा"
-
 #~ msgid "Authentication required"
 #~ msgstr "ओळख पटवणे आवश्यक"
 
@@ -2525,9 +2582,6 @@ msgstr ""
 
 #~ msgid "Automatic partitioning selected"
 #~ msgstr "स्वयं विभाजन नीवडले"
-
-#~ msgid "Available regions"
-#~ msgstr "उपलब्ध क्षेत्र"
 
 #, python-format
 #~ msgid "Available timezones in region %s"
@@ -2931,9 +2985,6 @@ msgstr ""
 #~ msgid "INSTALLATION SUMMARY"
 #~ msgstr "प्रतिष्ठापन सारांश"
 
-#~ msgid "IP Address"
-#~ msgstr "IP पत्ता"
-
 #~ msgid "IPv4 Address"
 #~ msgstr "IPv4 पत्ता"
 
@@ -3197,9 +3248,6 @@ msgstr ""
 
 #~ msgid "Parent"
 #~ msgstr "पॅरेंट"
-
-#~ msgid "Password"
-#~ msgstr "पासवर्ड"
 
 #~ msgid "Password (confirm): "
 #~ msgstr "पासवर्ड (खात्री करा): "
@@ -3518,9 +3566,6 @@ msgstr ""
 #~ msgid "Source changed - please verify"
 #~ msgstr "स्रोत बदलले - कृपया खात्री करा"
 
-#~ msgid "Specialized & Network Disks"
-#~ msgstr "विशिष्ट व नेटवर्क डिस्क्स"
-
 #~ msgid "Specify Repo Options"
 #~ msgstr "रेपो पर्याय निर्देशीत करा"
 
@@ -3528,11 +3573,6 @@ msgstr ""
 #~ msgstr "वेग"
 
 #~ msgid "Start VNC"
-#~ msgstr "VNC सुरू करा"
-
-#, fuzzy
-#~| msgid "Start VNC"
-#~ msgid "Start date"
 #~ msgstr "VNC सुरू करा"
 
 #~ msgid "Starting VNC..."
@@ -4394,11 +4434,6 @@ msgstr ""
 #~| msgid "Installation"
 #~ msgid "Boot loader installation"
 #~ msgstr "इंस्टॉलेशन"
-
-#, fuzzy
-#~| msgid "Selected Device"
-#~ msgid "Discover disks"
-#~ msgstr "नीवडलेले साधन"
 
 #, fuzzy
 #~| msgid "No disks selected"

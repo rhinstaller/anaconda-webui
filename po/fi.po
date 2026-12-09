@@ -28,7 +28,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anaconda 32.22\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 19:56+0000\n"
+"POT-Creation-Date: 2026-12-08 13:41+0000\n"
 "PO-Revision-Date: 2026-11-11 18:09+0000\n"
 "Last-Translator: Jan Kuparinen <copper_fin@hotmail.com>\n"
 "Language-Team: Finnish <https://translate.fedoraproject.org/projects/"
@@ -40,14 +40,14 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2026.11.1\n"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:143
-#: src/components/storage/installation-method/InstallationDestination.jsx:280
+#: src/components/storage/installation-method/InstallationDestination.jsx:138
+#: src/components/storage/installation-method/InstallationDestination.jsx:272
 msgid "$0 $1"
 msgstr "$0 $1"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:349
-#: src/components/storage/installation-method/InstallationDestination.jsx:163
-#: src/components/storage/installation-method/InstallationDestination.jsx:273
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:343
+#: src/components/storage/installation-method/InstallationDestination.jsx:158
+#: src/components/storage/installation-method/InstallationDestination.jsx:265
 msgid "$0 ($1)"
 msgstr "$0 ($1)"
 
@@ -90,19 +90,19 @@ msgstr[1] "$0 varoitusta"
 msgid "$0 will be deleted"
 msgstr "$0 poistetaan"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:190
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:184
 msgid "'$0' filesystem cannot be on an encrypted block device"
 msgstr "Tiedostojärjestelmä '$0' ei voi olla salatussa lohkolaitteessa"
 
-#: src/helpers/storage.js:267
+#: src/helpers/storage.js:302
 msgid "'$0' must be assigned to $1"
 msgstr "'$0' on määritettävä kohteelle $1"
 
-#: src/helpers/storage.js:270
+#: src/helpers/storage.js:305
 msgid "'$0' must be on a device formatted to '$1'"
 msgstr "'$0':n on oltava '$1':ksi alustetussa laitteessa"
 
-#: src/helpers/storage.js:261
+#: src/helpers/storage.js:296
 msgid ""
 "'$0' must be on an EFI System Partition. The selected partition uses a FAT "
 "filesystem, but is not marked as an ESP. Set the partition type to EFI "
@@ -148,7 +148,14 @@ msgstr "Toimet"
 msgid "Add another server..."
 msgstr "Lisää toinen palvelin..."
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:644
+#: src/components/storage/installation-method/ISCSITarget.jsx:52
+#, fuzzy
+#| msgctxt "GUI|Installation Destination|Filter"
+#| msgid "Add _iSCSI Target..."
+msgid "Add iSCSI target"
+msgstr "Lisää _iSCSI-kohde ..."
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:638
 msgid "Add mount"
 msgstr "Lisää liitos"
 
@@ -227,6 +234,12 @@ msgstr "Aseta aikavyöhyke automaattisesti"
 msgid "Available free space: $0. Installation requires: $1."
 msgstr "Käytettävissä oleva vapaa tila: $0. Asennus vaatii: $1."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:166
+#, fuzzy
+#| msgid "Available locales"
+msgid "Available targets"
+msgstr "Saatavilla olevat maa-asetustot"
+
 #: src/components/error/BugzillaReport.jsx:599
 #: src/components/error/BugzillaReport.jsx:624
 #: src/components/AnacondaWizardFooter.jsx:62
@@ -270,9 +283,24 @@ msgstr ""
 "testaustarkoituksiin, ja olet halukas ilmoittamaan mahdollisista ongelmista "
 "parantaaksesi tätä ohjelmistoa."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:273
+#, fuzzy
+#| msgid "No credentials (discovery authentication disabled)"
+msgid "CHAP credentials for initiator authentication by target"
+msgstr "Ei kirjautumistietoja (etsintätodennus poistettu käytöstä)"
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:140
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|iSCSI|Configure"
+#| msgid "_Discovery Authentication Type:"
+msgid "CHAP discovery authentication"
+msgstr "_Etsintätodennuksen tyyppi:"
+
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:382
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:72
-#: src/components/storage/installation-method/InstallationDestination.jsx:379
+#: src/components/storage/installation-method/InstallationDestination.jsx:371
+#: src/components/storage/installation-method/ISCSITarget.jsx:208
+#: src/components/storage/installation-method/ISCSITarget.jsx:312
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:229
 #: src/components/localization/Keyboard.jsx:282
 #: src/components/error/Error.jsx:163 src/components/review/Hostname.jsx:127
@@ -297,7 +325,7 @@ msgstr "Valituilla levyillä ei ole riittävästi vapaata tilaa."
 msgid "Change"
 msgstr "Vaihda"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:351
+#: src/components/storage/installation-method/InstallationDestination.jsx:343
 msgid "Change destination"
 msgstr "Muuta kohdetta"
 
@@ -341,7 +369,7 @@ msgid "Click 'Next' again to proceed despite these warnings."
 msgstr ""
 "Jatka näistä varoituksista huolimatta napsauttamalla uudelleen Seuraava."
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:384
+#: src/components/storage/installation-method/InstallationDestination.jsx:376
 #: src/components/storage/installation-method/EncryptedDevices.jsx:181
 #: src/components/network/CockpitNetworkConfiguration.jsx:64
 msgid "Close"
@@ -386,6 +414,12 @@ msgstr "Määritä mukautetut NTP-palvelimet"
 #: src/components/network/CockpitNetworkConfiguration.jsx:40
 msgid "Configure network"
 msgstr "Määritä verkko"
+
+#: src/components/storage/installation-method/SpecializedDisksSelect.jsx:35
+#, fuzzy
+#| msgid "Specialized & Network Disks"
+msgid "Configure specialized & network disks"
+msgstr "Erikois- ja verkkolevyt"
 
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:117
 msgid "Configure storage"
@@ -449,11 +483,11 @@ msgstr "Poista osio"
 msgid "Create account"
 msgstr "Luo tili"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:66
+#: src/components/storage/installation-method/InstallationDestination.jsx:61
 msgid "Currently installed: $0"
 msgstr "Tällä hetkellä asennettuna: $0"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:225
 msgid "Custom"
 msgstr "Mukautettu"
 
@@ -478,7 +512,7 @@ msgstr "Tiettyjen osioiden poistaminen voi estää $0:n käynnistymisen: $1"
 msgid "Description"
 msgstr "Kuvaus"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:265
+#: src/components/storage/installation-method/InstallationDestination.jsx:253
 msgid "Destination"
 msgstr "Kohde"
 
@@ -495,7 +529,7 @@ msgid "Detected valid storage layout:"
 msgstr "Havaittu kelvollinen tallennusasettelu:"
 
 #: src/components/storage/StorageReview.jsx:246
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:620
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:614
 msgid "Device"
 msgstr "Laite"
 
@@ -503,11 +537,17 @@ msgstr "Laite"
 msgid "Disabled"
 msgstr "Ei käytössä"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:388
+#: src/components/storage/installation-method/ISCSITarget.jsx:117
+#, fuzzy
+#| msgid "Discover disks"
+msgid "Discover iSCSI targets"
+msgstr "Etsi levyt"
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:382
 msgid "Duplicate device."
 msgstr "Laitteen kaksoiskappale."
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:237
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
 msgid "Duplicate mount point."
 msgstr "Monista liitoskohta."
 
@@ -714,6 +754,13 @@ msgstr "Meneillään"
 msgid "Initializing..."
 msgstr "Alustetaan ..."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:121
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|iSCSI|Configure"
+#| msgid "iSCSI _Initiator Name:"
+msgid "Initiator name"
+msgstr "iSCSI-_aloittajan nimi:"
+
 #: src/components/storage/scenarios/use-free-space/index.js:27
 #: src/components/storage/scenarios/use-configured-storage/index.js:25
 #: src/components/storage/scenarios/use-configured-storage/index.js:39
@@ -754,7 +801,7 @@ msgstr "Asennustyyppi"
 msgid "Installing"
 msgstr "Asennetaan"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:311
+#: src/components/storage/installation-method/InstallationDestination.jsx:303
 msgid "Insufficient disk space"
 msgstr "Riittämätön levytila"
 
@@ -836,22 +883,20 @@ msgstr "Sijainti"
 msgid "Locked devices"
 msgstr "Lukitut laitteet"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:184
+#: src/components/storage/installation-method/ISCSITarget.jsx:304
 #: src/components/login/LoginPage.jsx:118
 msgid "Log in"
 msgstr "Kirjaudu sisään"
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:266
+msgid "Log in to iSCSI target $0"
+msgstr ""
 
 #: src/components/localization/Keyboard.jsx:124
 #: src/components/localization/Keyboard.jsx:128
 msgid "Make current"
 msgstr "Tee nykyiseksi"
-
-#: src/components/storage/mount-point-mapping/index.js:19
-msgid "Manual disk configuration"
-msgstr "Manuaalinen levyn konfigurointi"
-
-#: src/components/storage/mount-point-mapping/index.js:20
-msgid "Manual disk configuration: Mount point mapping"
-msgstr "Manuaalinen levyjen määritys: Liitoskohtien kartoitus"
 
 #: src/components/review/Hostname.jsx:111
 msgid "May contain letters, numbers, and dashes."
@@ -869,7 +914,7 @@ msgstr "Keskivahva"
 msgid "Metalink"
 msgstr "Metalinkki"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:314
+#: src/components/storage/installation-method/InstallationDestination.jsx:306
 msgid "Minimum of $0 required"
 msgstr "Vähintään $0 tarvitaan"
 
@@ -877,7 +922,7 @@ msgstr "Vähintään $0 tarvitaan"
 msgid "Mirrorlist"
 msgstr "Peililuettelo"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:137
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:131
 msgid "Mismatch between parent device and child device reformat selection."
 msgstr ""
 "Isäntälaitteen ja alalaitteen uudelleenmuotoilun valinta ei vastaa toisiaan."
@@ -890,12 +935,12 @@ msgstr "Muokattu tallennustila"
 
 #: src/components/storage/StorageReview.jsx:250
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:222
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:619
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:613
 msgid "Mount point"
 msgstr "Liitoskohta"
 
 #: src/components/storage/scenarios/mount-point-mapping/index.js:23
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:617
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:611
 msgid "Mount point assignment"
 msgstr "Liitoskohdan määrittely"
 
@@ -963,16 +1008,16 @@ msgstr "verkkolaajennus epäonnistui"
 msgid "Next"
 msgstr "Seuraava"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:624
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:618
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:162
 msgid "No devices"
 msgstr "Ei laiteita"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:125
+#: src/components/storage/installation-method/InstallationDestination.jsx:120
 msgid "No disks available"
 msgstr "Levyjä ei saatavilla"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:323
+#: src/components/storage/installation-method/InstallationDestination.jsx:315
 msgid "No disks selected"
 msgstr "Yhtään levyä ei ole valittu"
 
@@ -1065,6 +1110,11 @@ msgstr "Tunnuslause ei vastannut mitään lukittua laitetta"
 msgid "Passphrases must match"
 msgstr "Tunnuslauseiden on oltava samat"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:152
+#: src/components/storage/installation-method/ISCSITarget.jsx:285
+msgid "Password"
+msgstr "Salasana"
+
 #: src/components/installation/InstallationProgress.jsx:277
 msgid "Pending"
 msgstr "Odottaa"
@@ -1081,7 +1131,7 @@ msgstr "Anna PIN-koodi"
 msgid "Please report this issue at $0."
 msgstr "Ilmoita tästä ongelmasta osoitteessa $0."
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:326
+#: src/components/storage/installation-method/InstallationDestination.jsx:318
 msgid "Please select at least one disk to continue"
 msgstr "Valitse vähintään yksi levy jatkaaksesi"
 
@@ -1190,7 +1240,7 @@ msgstr "Vapauta tilaa"
 msgid "Reclaim space (required)"
 msgstr "Pyydä tila takaisin (pakollinen)"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:230
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:224
 msgid "Recommended"
 msgstr "Suositeltu"
 
@@ -1198,8 +1248,8 @@ msgstr "Suositeltu"
 msgid "Recommended partitions:"
 msgstr "Suositellut osiot:"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:408
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:621
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:402
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:615
 msgid "Reformat"
 msgstr "Alusta uudelleen"
 
@@ -1214,8 +1264,8 @@ msgstr "Rekisteröity."
 msgid "Reinstall Fedora"
 msgstr "Asenna Fedora uudelleen"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:435
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:622
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:429
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:616
 #: src/components/localization/Keyboard.jsx:157
 #: src/components/localization/Keyboard.jsx:161
 msgid "Remove"
@@ -1284,7 +1334,7 @@ msgstr "Ilmoitetaan ongelmasta..."
 msgid "Repository URL"
 msgstr "Ohjelmistolähteen URL"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:229
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:223
 msgid "Required"
 msgstr "Vaaditaan"
 
@@ -1292,11 +1342,11 @@ msgstr "Vaaditaan"
 msgid "Requirements"
 msgstr "Vaatimukset"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:116
+#: src/components/storage/installation-method/InstallationDestination.jsx:111
 msgid "Rescan devices"
 msgstr "tutki laitteet uudelleen"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:97
+#: src/components/storage/installation-method/InstallationDestination.jsx:92
 msgid "Rescanning of the disks failed."
 msgstr "Levyjen uudelleenskannaus epäonnistui."
 
@@ -1397,12 +1447,12 @@ msgid ""
 msgstr ""
 "Suojaa tietosi levypohjaisella salauksella. Soveltuu vain uusiin osioihin"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:376
+#: src/components/storage/installation-method/InstallationDestination.jsx:368
 msgid "Select"
 msgstr "Valitse"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:304
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:338
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:298
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:332
 msgid "Select a device"
 msgstr "Valitse laite"
 
@@ -1410,7 +1460,7 @@ msgstr "Valitse laite"
 msgid "Select city"
 msgstr "Valitse kaupunki"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:359
+#: src/components/storage/installation-method/InstallationDestination.jsx:351
 msgid "Select destination"
 msgstr "Valitse kohde"
 
@@ -1422,7 +1472,7 @@ msgstr "Valitse alue"
 msgid "Selected (top = current)"
 msgstr "Valittuna (ylin = nykyinen)"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:120
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:114
 msgid "Selected device's format '$0' cannot be reformatted."
 msgstr "Valitun laitteen muotoa '$0' ei voi alustaa uudelleen."
 
@@ -1537,13 +1587,19 @@ msgstr "Stacktrace"
 msgid "Standard partitions"
 msgstr "Tavallinen osio"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:200
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|DASD|Configure"
+#| msgid "_Start Discovery"
+msgid "Start discovery"
+msgstr "_Aloita etsintä"
+
 #: src/components/review/ReviewConfiguration.jsx:303
 msgid "Storage"
 msgstr "Tallennustila"
 
+#: src/components/storage/storage-configuration/index.js:20
 #: src/components/storage/storage-configuration/index.js:21
-#: src/components/storage/storage-configuration/index.js:22
-#: src/components/steps.js:39
 #: src/components/installation/InstallationProgress.jsx:232
 msgid "Storage configuration"
 msgstr "Tallennustilan määritykset"
@@ -1639,6 +1695,13 @@ msgid ""
 msgstr ""
 "Järjestelmän konfigurointi: Ohjelmiston asennus valmis. Järjestelmää "
 "konfiguroidaan nyt."
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:129
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|iSCSI|Configure"
+#| msgid "_Target IP Address:"
+msgid "Target IP address"
+msgstr "_Kohde-IP-osoite:"
 
 #: src/components/app.jsx:177
 msgid "The Anaconda installation has stopped unexpectedly."
@@ -1835,6 +1898,8 @@ msgstr "Käytä RAID-laitetta automaattista osiointia varten"
 msgid "User creation"
 msgstr "Käyttäjän luominen"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:144
+#: src/components/storage/installation-method/ISCSITarget.jsx:277
 #: src/components/users/Accounts.jsx:289
 msgid "User name"
 msgstr "Käyttäjätunnus"
@@ -2005,6 +2070,12 @@ msgstr "ohimenevä, käyttää DHCP:tä"
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:393
 msgid "undo"
 msgstr "kumoa"
+
+#~ msgid "Manual disk configuration"
+#~ msgstr "Manuaalinen levyn konfigurointi"
+
+#~ msgid "Manual disk configuration: Mount point mapping"
+#~ msgstr "Manuaalinen levyjen määritys: Liitoskohtien kartoitus"
 
 #~ msgid "Storage editor is available only in the `Installation method` step."
 #~ msgstr ""
@@ -2805,10 +2876,6 @@ msgstr "kumoa"
 #~ msgid "Add Specialized Disk"
 #~ msgstr "Lisää erikoislevy"
 
-#~ msgctxt "GUI|Installation Destination|Filter"
-#~ msgid "Add _iSCSI Target..."
-#~ msgstr "Lisää _iSCSI-kohde ..."
-
 #~ msgid "Add a new mount point."
 #~ msgstr "Lisää uusi liitospiste."
 
@@ -2979,9 +3046,6 @@ msgstr "kumoa"
 
 #~ msgid "Automatic partitioning selected"
 #~ msgstr "Automaattinen osiointi valittu"
-
-#~ msgid "Available locales"
-#~ msgstr "Saatavilla olevat maa-asetustot"
 
 #~ msgid "Available regions"
 #~ msgstr "Käytettävissä olevat alueet"
@@ -4412,9 +4476,6 @@ msgstr "kumoa"
 #~ msgid "No *.iso files found in device root folder"
 #~ msgstr "Laitteen juurihakemistosta ei löytynyt *.iso-tiedostoja"
 
-#~ msgid "No credentials (discovery authentication disabled)"
-#~ msgstr "Ei kirjautumistietoja (etsintätodennus poistettu käytöstä)"
-
 #~ msgctxt "GUI|Advanced Storage|NVDIM"
 #~ msgid "No device to be reconfigured selected."
 #~ msgstr "Määritettävää laitetta ei ole valittu."
@@ -4627,9 +4688,6 @@ msgstr "kumoa"
 #~ msgstr ""
 #~ "Komennossa {} annettu tunnuslause on liian lyhyt FIPS-tilassa. Käytä "
 #~ "vähintään {} merkkiä."
-
-#~ msgid "Password"
-#~ msgstr "Salasana"
 
 #~ msgid "Password (confirm): "
 #~ msgstr "Salasana (vahvistus): "
@@ -5408,9 +5466,6 @@ msgstr "kumoa"
 
 #~ msgid "Source changed - please verify"
 #~ msgstr "Lähde vaihtui – vahvista"
-
-#~ msgid "Specialized & Network Disks"
-#~ msgstr "Erikois- ja verkkolevyt"
 
 #~ msgid "Specify Repo Options"
 #~ msgstr "Määritä tietovaraston vaihtoehdot"
@@ -7107,10 +7162,6 @@ msgstr "kumoa"
 #~ msgid "_Discard All Changes"
 #~ msgstr "_Hylkää kaikki muutokset"
 
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "_Discovery Authentication Type:"
-#~ msgstr "_Etsintätodennuksen tyyppi:"
-
 #~ msgctxt "GUI|Selected Disks Dialog"
 #~ msgid "_Do not install boot loader"
 #~ msgstr "_Älä asenna käynnistyslatainta"
@@ -7503,10 +7554,6 @@ msgstr "kumoa"
 #~ msgid "_Source:"
 #~ msgstr "_Lähde:"
 
-#~ msgctxt "GUI|Advanced Storage|DASD|Configure"
-#~ msgid "_Start Discovery"
-#~ msgstr "_Aloita etsintä"
-
 #~ msgctxt "GUI|Advanced Storage|iSCSI|Configure|Start"
 #~ msgid "_Start Discovery"
 #~ msgstr "_Aloita etsintä"
@@ -7518,10 +7565,6 @@ msgstr "kumoa"
 #~ msgctxt "GUI|Network|Wireless"
 #~ msgid "_Stop Hotspot..."
 #~ msgstr "_Pysäytä yhteyskohta..."
-
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "_Target IP Address:"
-#~ msgstr "_Kohde-IP-osoite:"
 
 #~ msgctxt "GUI|Installation Destination|Filter|Search|Port Target LUN"
 #~ msgid "_Target:"
@@ -7650,10 +7693,6 @@ msgstr "kumoa"
 
 #~ msgid "http:// or https:// or ftp://"
 #~ msgstr "http:// tai https:// tai ftp://"
-
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "iSCSI _Initiator Name:"
-#~ msgstr "iSCSI-_aloittajan nimi:"
 
 #~ msgid ""
 #~ "iscsi --iface must be specified (binding used) either for all targets or "
@@ -8089,9 +8128,6 @@ msgstr "kumoa"
 
 #~ msgid "Boot loader installation"
 #~ msgstr "Käynnistyslataimen asennus"
-
-#~ msgid "Discover disks"
-#~ msgstr "Etsi levyt"
 
 #~ msgid ""
 #~ "Select the language you would like to use. This language will also be "

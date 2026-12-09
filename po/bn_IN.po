@@ -24,7 +24,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anaconda 32.22\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 19:56+0000\n"
+"POT-Creation-Date: 2026-12-08 13:41+0000\n"
 "PO-Revision-Date: 2023-11-06 12:16+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Bengali (India) <https://translate.fedoraproject.org/projects/"
@@ -36,14 +36,14 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.1.1\n"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:143
-#: src/components/storage/installation-method/InstallationDestination.jsx:280
+#: src/components/storage/installation-method/InstallationDestination.jsx:138
+#: src/components/storage/installation-method/InstallationDestination.jsx:272
 msgid "$0 $1"
 msgstr ""
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:349
-#: src/components/storage/installation-method/InstallationDestination.jsx:163
-#: src/components/storage/installation-method/InstallationDestination.jsx:273
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:343
+#: src/components/storage/installation-method/InstallationDestination.jsx:158
+#: src/components/storage/installation-method/InstallationDestination.jsx:265
 msgid "$0 ($1)"
 msgstr ""
 
@@ -89,21 +89,21 @@ msgstr[1] ""
 msgid "$0 will be deleted"
 msgstr "কোনো ব্যবহারকারী তৈরি করা হবে না"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:190
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:184
 #, fuzzy
 #| msgid "%s cannot be on an encrypted block device."
 msgid "'$0' filesystem cannot be on an encrypted block device"
 msgstr "%s-কে এনক্রিপ্ট করা ব্লক ডিভাইসের উপর স্থাপন করা যাবে না।"
 
-#: src/helpers/storage.js:267
+#: src/helpers/storage.js:302
 msgid "'$0' must be assigned to $1"
 msgstr ""
 
-#: src/helpers/storage.js:270
+#: src/helpers/storage.js:305
 msgid "'$0' must be on a device formatted to '$1'"
 msgstr ""
 
-#: src/helpers/storage.js:261
+#: src/helpers/storage.js:296
 msgid ""
 "'$0' must be on an EFI System Partition. The selected partition uses a FAT "
 "filesystem, but is not marked as an ESP. Set the partition type to EFI "
@@ -146,7 +146,14 @@ msgstr "কাজ"
 msgid "Add another server..."
 msgstr ""
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:644
+#: src/components/storage/installation-method/ISCSITarget.jsx:52
+#, fuzzy
+#| msgctxt "GUI|Installation Destination|Filter"
+#| msgid "Add _iSCSI Target..."
+msgid "Add iSCSI target"
+msgstr "_iSCSI টার্গেট যোগ করুন..."
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:638
 #, fuzzy
 msgid "Add mount"
 msgstr "সজ্জা যোগ করুন"
@@ -232,6 +239,12 @@ msgstr ""
 msgid "Available free space: $0. Installation requires: $1."
 msgstr ""
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:166
+#, fuzzy
+#| msgid "Available locales"
+msgid "Available targets"
+msgstr "উপলব্ধ লোকাল"
+
 #: src/components/error/BugzillaReport.jsx:599
 #: src/components/error/BugzillaReport.jsx:624
 #: src/components/AnacondaWizardFooter.jsx:62
@@ -273,9 +286,24 @@ msgid ""
 "issues in order to enhance this work."
 msgstr ""
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:273
+#, fuzzy
+#| msgid "No credentials (discovery authentication disabled)"
+msgid "CHAP credentials for initiator authentication by target"
+msgstr "পরিচিতি অনুপস্থিত (সনাক্ত করে অনুমোদনের পদ্ধতি নিষ্ক্রিয় রয়েছে)"
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:140
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|iSCSI|Configure"
+#| msgid "_Discovery Authentication Type:"
+msgid "CHAP discovery authentication"
+msgstr "উন্মোচন প্রমাণীকরণ ধরন (_D):"
+
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:382
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:72
-#: src/components/storage/installation-method/InstallationDestination.jsx:379
+#: src/components/storage/installation-method/InstallationDestination.jsx:371
+#: src/components/storage/installation-method/ISCSITarget.jsx:208
+#: src/components/storage/installation-method/ISCSITarget.jsx:312
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:229
 #: src/components/localization/Keyboard.jsx:282
 #: src/components/error/Error.jsx:163 src/components/review/Hostname.jsx:127
@@ -301,7 +329,7 @@ msgstr "নির্বাচিত ডিস্কে পর্যাপ্ত 
 msgid "Change"
 msgstr "পরিবর্তন সংরক্ষণ করুন (_S)"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:351
+#: src/components/storage/installation-method/InstallationDestination.jsx:343
 #, fuzzy
 msgid "Change destination"
 msgstr "বিবরণ"
@@ -349,7 +377,7 @@ msgstr ""
 msgid "Click 'Next' again to proceed despite these warnings."
 msgstr ""
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:384
+#: src/components/storage/installation-method/InstallationDestination.jsx:376
 #: src/components/storage/installation-method/EncryptedDevices.jsx:181
 #: src/components/network/CockpitNetworkConfiguration.jsx:64
 msgid "Close"
@@ -403,6 +431,12 @@ msgstr "%s ডিভাইস কনফিগার করুন"
 #, fuzzy
 msgid "Configure network"
 msgstr "সঞ্চয়স্থান সজ্জা সংশোধন করুন (_M)"
+
+#: src/components/storage/installation-method/SpecializedDisksSelect.jsx:35
+#, fuzzy
+#| msgid "Specialized & Network Disks"
+msgid "Configure specialized & network disks"
+msgstr "বিশেষ & নেটওয়ার্ক ডিস্ক"
 
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:117
 #, fuzzy
@@ -478,11 +512,11 @@ msgstr "সাধারণ পার্টিশন"
 msgid "Create account"
 msgstr ""
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:66
+#: src/components/storage/installation-method/InstallationDestination.jsx:61
 msgid "Currently installed: $0"
 msgstr ""
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:225
 msgid "Custom"
 msgstr ""
 
@@ -511,7 +545,7 @@ msgstr ""
 msgid "Description"
 msgstr "বিবরণ"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:265
+#: src/components/storage/installation-method/InstallationDestination.jsx:253
 #, fuzzy
 msgid "Destination"
 msgstr "বিবরণ"
@@ -533,7 +567,7 @@ msgid "Detected valid storage layout:"
 msgstr ""
 
 #: src/components/storage/StorageReview.jsx:246
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:620
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:614
 msgid "Device"
 msgstr "ডিভাইস"
 
@@ -542,12 +576,19 @@ msgstr "ডিভাইস"
 msgid "Disabled"
 msgstr "সক্রিয়"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:388
+#: src/components/storage/installation-method/ISCSITarget.jsx:117
+#, fuzzy
+#| msgctxt "GUI|Refresh Dialog|Rescan"
+#| msgid "_Rescan Disks"
+msgid "Discover iSCSI targets"
+msgstr "ডিস্ক পুনঃস্ক্যান করুন (_R)"
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:382
 #, fuzzy
 msgid "Duplicate device."
 msgstr "মাল্টি-পাথ ডিভাইস (_M)"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:237
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
 #, fuzzy
 msgid "Duplicate mount point."
 msgstr "নতুন মাউন্ট-পয়েন্ট যোগ করুন।"
@@ -768,6 +809,13 @@ msgstr "প্রগতি"
 msgid "Initializing..."
 msgstr ""
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:121
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|iSCSI|Configure"
+#| msgid "iSCSI _Initiator Name:"
+msgid "Initiator name"
+msgstr "iSCSI সূচনাকারীর নাম (_I):"
+
 #: src/components/storage/scenarios/use-free-space/index.js:27
 #: src/components/storage/scenarios/use-configured-storage/index.js:25
 #: src/components/storage/scenarios/use-configured-storage/index.js:39
@@ -815,7 +863,7 @@ msgstr "ইনস্টলেশন"
 msgid "Installing"
 msgstr "%s ইনস্টল করা হচ্ছে"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:311
+#: src/components/storage/installation-method/InstallationDestination.jsx:303
 msgid "Insufficient disk space"
 msgstr ""
 
@@ -897,6 +945,8 @@ msgstr "কাজ"
 msgid "Locked devices"
 msgstr "%s ডিভাইস কনফিগার করুন"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:184
+#: src/components/storage/installation-method/ISCSITarget.jsx:304
 #: src/components/login/LoginPage.jsx:118
 #, fuzzy
 #| msgctxt "GUI|Advanced Storage|iSCSI|Login|Login"
@@ -904,20 +954,14 @@ msgstr "%s ডিভাইস কনফিগার করুন"
 msgid "Log in"
 msgstr "লগ ইন করুন (_L)"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:266
+msgid "Log in to iSCSI target $0"
+msgstr ""
+
 #: src/components/localization/Keyboard.jsx:124
 #: src/components/localization/Keyboard.jsx:128
 msgid "Make current"
 msgstr ""
-
-#: src/components/storage/mount-point-mapping/index.js:19
-#, fuzzy
-msgid "Manual disk configuration"
-msgstr "ডিভাইস কনফিগারেশন"
-
-#: src/components/storage/mount-point-mapping/index.js:20
-#, fuzzy
-msgid "Manual disk configuration: Mount point mapping"
-msgstr "ডিভাইস কনফিগারেশন"
 
 #: src/components/review/Hostname.jsx:111
 msgid "May contain letters, numbers, and dashes."
@@ -936,7 +980,7 @@ msgstr ""
 msgid "Metalink"
 msgstr ""
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:314
+#: src/components/storage/installation-method/InstallationDestination.jsx:306
 msgid "Minimum of $0 required"
 msgstr ""
 
@@ -944,7 +988,7 @@ msgstr ""
 msgid "Mirrorlist"
 msgstr ""
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:137
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:131
 msgid "Mismatch between parent device and child device reformat selection."
 msgstr ""
 
@@ -955,12 +999,12 @@ msgstr "সঞ্চয়স্থান সজ্জা সংশোধন ক
 
 #: src/components/storage/StorageReview.jsx:250
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:222
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:619
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:613
 msgid "Mount point"
 msgstr "মাউন্ট পয়েন্ট"
 
 #: src/components/storage/scenarios/mount-point-mapping/index.js:23
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:617
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:611
 #, fuzzy
 msgid "Mount point assignment"
 msgstr "মাউন্ট পয়েন্ট"
@@ -1036,19 +1080,19 @@ msgstr "নোড লগইন ব্যর্থ হয়েছে।"
 msgid "Next"
 msgstr ""
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:624
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:618
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:162
 #, fuzzy
 msgid "No devices"
 msgstr "ডিভাইস যোগ করুন"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:125
+#: src/components/storage/installation-method/InstallationDestination.jsx:120
 #, fuzzy
 #| msgid "Unavailable"
 msgid "No disks available"
 msgstr "উপলব্ধ নয়"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:323
+#: src/components/storage/installation-method/InstallationDestination.jsx:315
 msgid "No disks selected"
 msgstr "কোনো ডিস্ক নির্বাচন করা হয়নি"
 
@@ -1149,6 +1193,11 @@ msgstr ""
 msgid "Passphrases must match"
 msgstr "পাসফ্রেজ মেলে না।"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:152
+#: src/components/storage/installation-method/ISCSITarget.jsx:285
+msgid "Password"
+msgstr "পাসওয়ার্ড"
+
 #: src/components/installation/InstallationProgress.jsx:277
 msgid "Pending"
 msgstr ""
@@ -1167,7 +1216,7 @@ msgstr "দয়া করে একটি বৈধ নাম দিন।"
 msgid "Please report this issue at $0."
 msgstr ""
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:326
+#: src/components/storage/installation-method/InstallationDestination.jsx:318
 #, fuzzy
 #| msgid "No disks selected; please select at least one disk to install to."
 msgid "Please select at least one disk to continue"
@@ -1298,7 +1347,7 @@ msgstr "জায়গা পুনঃদাবি করুন (_R)"
 msgid "Reclaim space (required)"
 msgstr "জায়গা পুনঃদাবি করুন (_R)"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:230
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:224
 msgid "Recommended"
 msgstr ""
 
@@ -1306,8 +1355,8 @@ msgstr ""
 msgid "Recommended partitions:"
 msgstr ""
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:408
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:621
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:402
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:615
 msgid "Reformat"
 msgstr ""
 
@@ -1324,8 +1373,8 @@ msgstr "সংযোগ বিফল"
 msgid "Reinstall Fedora"
 msgstr "ইনস্টল করুন"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:435
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:622
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:429
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:616
 #: src/components/localization/Keyboard.jsx:157
 #: src/components/localization/Keyboard.jsx:161
 #, fuzzy
@@ -1392,7 +1441,7 @@ msgstr "পরীক্ষার স্থিতি..."
 msgid "Repository URL"
 msgstr "Repo URL"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:229
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:223
 #, fuzzy
 msgid "Required"
 msgstr "পুনঃমাপযোগ্য নয়"
@@ -1402,13 +1451,13 @@ msgstr "পুনঃমাপযোগ্য নয়"
 msgid "Requirements"
 msgstr "পুনঃমাপযোগ্য নয়"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:116
+#: src/components/storage/installation-method/InstallationDestination.jsx:111
 #, fuzzy
 #| msgid "Configure device %s"
 msgid "Rescan devices"
 msgstr "%s ডিভাইস কনফিগার করুন"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:97
+#: src/components/storage/installation-method/InstallationDestination.jsx:92
 #, fuzzy
 msgid "Rescanning of the disks failed."
 msgstr "পুনরায় ডিস্ক স্ক্যান করার কাজ শেষ হয়েছে।"
@@ -1528,15 +1577,15 @@ msgid ""
 "Secure your data using disk-based encryption. Only applies to new partitions"
 msgstr ""
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:376
+#: src/components/storage/installation-method/InstallationDestination.jsx:368
 #, fuzzy
 #| msgctxt "GUI|Custom Partitioning|Configure Dialog"
 #| msgid "_Select"
 msgid "Select"
 msgstr "নির্বাচন করুন (_S)"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:304
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:338
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:298
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:332
 #, fuzzy
 msgid "Select a device"
 msgstr "নির্বাচিত ডিভাইস"
@@ -1548,7 +1597,7 @@ msgstr "নির্বাচিত ডিভাইস"
 msgid "Select city"
 msgstr "নির্বাচন করুন (_S)"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:359
+#: src/components/storage/installation-method/InstallationDestination.jsx:351
 #, fuzzy
 msgid "Select destination"
 msgstr "বিবরণ"
@@ -1566,7 +1615,7 @@ msgstr "নেটওয়ার্কে (_O):"
 msgid "Selected (top = current)"
 msgstr "নির্বাচিত সজ্জা"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:120
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:114
 msgid "Selected device's format '$0' cannot be reformatted."
 msgstr ""
 
@@ -1696,14 +1745,20 @@ msgstr ""
 msgid "Standard partitions"
 msgstr "সাধারণ পার্টিশন"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:200
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|DASD|Configure"
+#| msgid "_Start Discovery"
+msgid "Start discovery"
+msgstr "ডিসকভারি শুরু করুন (_S)"
+
 #: src/components/review/ReviewConfiguration.jsx:303
 #, fuzzy
 msgid "Storage"
 msgstr "স্টোরেজ বিকল্প"
 
+#: src/components/storage/storage-configuration/index.js:20
 #: src/components/storage/storage-configuration/index.js:21
-#: src/components/storage/storage-configuration/index.js:22
-#: src/components/steps.js:39
 #: src/components/installation/InstallationProgress.jsx:232
 #, fuzzy
 msgid "Storage configuration"
@@ -1806,6 +1861,13 @@ msgid ""
 "System configuration: Software installation complete. The system is now "
 "being configured."
 msgstr ""
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:129
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|iSCSI|Configure"
+#| msgid "_Target IP Address:"
+msgid "Target IP address"
+msgstr "টার্গেট IP ঠিকানা (_T):"
 
 #: src/components/app.jsx:177
 #, fuzzy
@@ -2011,6 +2073,8 @@ msgstr ""
 msgid "User creation"
 msgstr "ব্যবহারকারী প্রস্তুতি"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:144
+#: src/components/storage/installation-method/ISCSITarget.jsx:277
 #: src/components/users/Accounts.jsx:289
 #, fuzzy
 #| msgctxt "GUI|User"
@@ -2188,6 +2252,14 @@ msgstr ""
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:393
 msgid "undo"
 msgstr ""
+
+#, fuzzy
+#~ msgid "Manual disk configuration"
+#~ msgstr "ডিভাইস কনফিগারেশন"
+
+#, fuzzy
+#~ msgid "Manual disk configuration: Mount point mapping"
+#~ msgstr "ডিভাইস কনফিগারেশন"
 
 #, fuzzy
 #~| msgid "/boot file system"
@@ -2658,10 +2730,6 @@ msgstr ""
 #~ msgid "Add Specialized Disk"
 #~ msgstr "বিশেষ ডিস্ক যোগ করুন"
 
-#~ msgctxt "GUI|Installation Destination|Filter"
-#~ msgid "Add _iSCSI Target..."
-#~ msgstr "_iSCSI টার্গেট যোগ করুন..."
-
 #~ msgid "Add a new mount point."
 #~ msgstr "নতুন মাউন্ট-পয়েন্ট যোগ করুন।"
 
@@ -2807,9 +2875,6 @@ msgstr ""
 
 #~ msgid "Automatic partitioning selected"
 #~ msgstr "স্বয়ংক্রিয় বিভাজন নির্বাচিত"
-
-#~ msgid "Available locales"
-#~ msgstr "উপলব্ধ লোকাল"
 
 #~ msgid "Available regions"
 #~ msgstr "উপলব্ধ অঞ্চলগুলি"
@@ -3776,9 +3841,6 @@ msgstr ""
 #~ msgid "No *.iso files found in device root folder"
 #~ msgstr "ডিভাইস রুট ফোল্ডারে কোনো *.iso ফাইল খুঁজে পাওয়া যায়নি"
 
-#~ msgid "No credentials (discovery authentication disabled)"
-#~ msgstr "পরিচিতি অনুপস্থিত (সনাক্ত করে অনুমোদনের পদ্ধতি নিষ্ক্রিয় রয়েছে)"
-
 #~ msgctxt "GUI|Advanced Storage|NVDIM"
 #~ msgid "No device to be reconfigured selected."
 #~ msgstr "পুনরায় কনফিগার করার জন্য কোনও ডিভাইস নির্বাচন করা হয়নি।"
@@ -3928,9 +3990,6 @@ msgstr ""
 #~ msgctxt "GUI|Software Source|Proxy Dialog"
 #~ msgid "Pass_word:"
 #~ msgstr "পাসওয়ার্ড (_w):"
-
-#~ msgid "Password"
-#~ msgstr "পাসওয়ার্ড"
 
 #~ msgid "Password (confirm): "
 #~ msgstr "পাসওয়ার্ড (নিশ্চিত করুন): "
@@ -4477,9 +4536,6 @@ msgstr ""
 
 #~ msgid "Source changed - please verify"
 #~ msgstr "সোর্স পরিবর্তিত হয়েছে - দয়া করে যাচাই করুন"
-
-#~ msgid "Specialized & Network Disks"
-#~ msgstr "বিশেষ & নেটওয়ার্ক ডিস্ক"
 
 #~ msgid "Specify Repo Options"
 #~ msgstr "Repo বিকল্প নির্দিষ্ট করুন"
@@ -5707,10 +5763,6 @@ msgstr ""
 #~ msgid "_Discard All Changes"
 #~ msgstr "পরিবর্তন সংরক্ষণ করুন (_S)"
 
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "_Discovery Authentication Type:"
-#~ msgstr "উন্মোচন প্রমাণীকরণ ধরন (_D):"
-
 #~ msgctxt "GUI|Selected Disks Dialog"
 #~ msgid "_Do not install boot loader"
 #~ msgstr "বুট লোডার ইনস্টল করবেন না (_D)"
@@ -5978,10 +6030,6 @@ msgstr ""
 #~ msgid "_Socks Host"
 #~ msgstr "সকস হোস্ট (_S)"
 
-#~ msgctxt "GUI|Advanced Storage|DASD|Configure"
-#~ msgid "_Start Discovery"
-#~ msgstr "ডিসকভারি শুরু করুন (_S)"
-
 #~ msgctxt "GUI|Advanced Storage|iSCSI|Configure|Start"
 #~ msgid "_Start Discovery"
 #~ msgstr "ডিসকভারি শুরু করুন (_S)"
@@ -5989,10 +6037,6 @@ msgstr ""
 #~ msgctxt "GUI|Network|Wireless"
 #~ msgid "_Stop Hotspot..."
 #~ msgstr "হটস্পট থামান (_S)..."
-
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "_Target IP Address:"
-#~ msgstr "টার্গেট IP ঠিকানা (_T):"
 
 #~ msgctxt "GUI|Installation Destination|Filter|Search|Port Target LUN"
 #~ msgid "_Target:"
@@ -6070,10 +6114,6 @@ msgstr ""
 #~| msgid "Set host name"
 #~ msgid "hostname:port"
 #~ msgstr "হোস্ট নাম সেট করুন"
-
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "iSCSI _Initiator Name:"
-#~ msgstr "iSCSI সূচনাকারীর নাম (_I):"
 
 #~ msgid ""
 #~ "iscsi --iface must be specified (binding used) either for all targets or "
@@ -6317,12 +6357,6 @@ msgstr ""
 #~| msgid "_Begin Installation"
 #~ msgid "Boot loader installation"
 #~ msgstr "ইনস্টলেশান শুরু করুন (_B)"
-
-#, fuzzy
-#~| msgctxt "GUI|Refresh Dialog|Rescan"
-#~| msgid "_Rescan Disks"
-#~ msgid "Discover disks"
-#~ msgstr "ডিস্ক পুনঃস্ক্যান করুন (_R)"
 
 #, fuzzy
 #~| msgid "No disks selected"

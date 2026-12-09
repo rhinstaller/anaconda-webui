@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anaconda 32.22\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 19:56+0000\n"
+"POT-Creation-Date: 2026-12-08 13:41+0000\n"
 "PO-Revision-Date: 2026-11-30 12:20+0000\n"
 "Last-Translator: Aefgh Threenine <aefgh39622@gmail.com>\n"
 "Language-Team: Thai <https://translate.fedoraproject.org/projects/anaconda-"
@@ -28,14 +28,14 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 2026.11.2\n"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:143
-#: src/components/storage/installation-method/InstallationDestination.jsx:280
+#: src/components/storage/installation-method/InstallationDestination.jsx:138
+#: src/components/storage/installation-method/InstallationDestination.jsx:272
 msgid "$0 $1"
 msgstr "$0 $1"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:349
-#: src/components/storage/installation-method/InstallationDestination.jsx:163
-#: src/components/storage/installation-method/InstallationDestination.jsx:273
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:343
+#: src/components/storage/installation-method/InstallationDestination.jsx:158
+#: src/components/storage/installation-method/InstallationDestination.jsx:265
 msgid "$0 ($1)"
 msgstr "$0 ($1)"
 
@@ -75,19 +75,19 @@ msgstr[0] "คำเตือน $0 รายการ"
 msgid "$0 will be deleted"
 msgstr "$0 จะถูกลบ"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:190
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:184
 msgid "'$0' filesystem cannot be on an encrypted block device"
 msgstr "ระบบไฟล์ '$0' ไม่สามารถอยู่บนอุปกรณ์บล็อกที่เข้ารหัสลับได้"
 
-#: src/helpers/storage.js:267
+#: src/helpers/storage.js:302
 msgid "'$0' must be assigned to $1"
 msgstr "ต้องกำหนด '$0' ให้กับ $1"
 
-#: src/helpers/storage.js:270
+#: src/helpers/storage.js:305
 msgid "'$0' must be on a device formatted to '$1'"
 msgstr "'$0' จะต้องอยู่บนอุปกรณ์ที่ถูกฟอร์แมตเป็น '$1'"
 
-#: src/helpers/storage.js:261
+#: src/helpers/storage.js:296
 msgid ""
 "'$0' must be on an EFI System Partition. The selected partition uses a FAT "
 "filesystem, but is not marked as an ESP. Set the partition type to EFI "
@@ -130,7 +130,11 @@ msgstr "การดำเนินการ"
 msgid "Add another server..."
 msgstr "เพิ่มเซิร์ฟเวอร์อื่น..."
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:644
+#: src/components/storage/installation-method/ISCSITarget.jsx:52
+msgid "Add iSCSI target"
+msgstr ""
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:638
 msgid "Add mount"
 msgstr "เพิ่มการเมานต์"
 
@@ -204,6 +208,12 @@ msgstr "ตั้งค่าเขตเวลาโดยอัตโนมั
 msgid "Available free space: $0. Installation requires: $1."
 msgstr "พื้นที่ว่างที่ใช้งานได้: $0 จำเป็นต้องใช้สำหรับการติดตั้ง: $1"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:166
+#, fuzzy
+#| msgid "Available regions"
+msgid "Available targets"
+msgstr "ภูมิภาค"
+
 #: src/components/error/BugzillaReport.jsx:599
 #: src/components/error/BugzillaReport.jsx:624
 #: src/components/AnacondaWizardFooter.jsx:62
@@ -247,9 +257,21 @@ msgstr ""
 "โดยคุณมีจุดประสงค์ที่จะใช้งานซอฟต์แวร์นี้เพื่อการทดสอบและการพัฒนาเท่านั้น "
 "และยินดีที่จะรายงานบั๊กหรือปัญหาต่าง ๆ เพื่อช่วยปรับปรุงผลงานชิ้นนี้ให้ดีขึ้น"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:273
+msgid "CHAP credentials for initiator authentication by target"
+msgstr ""
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:140
+#, fuzzy
+#| msgid "Authentication"
+msgid "CHAP discovery authentication"
+msgstr "การยืนยันตัวตน"
+
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:382
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:72
-#: src/components/storage/installation-method/InstallationDestination.jsx:379
+#: src/components/storage/installation-method/InstallationDestination.jsx:371
+#: src/components/storage/installation-method/ISCSITarget.jsx:208
+#: src/components/storage/installation-method/ISCSITarget.jsx:312
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:229
 #: src/components/localization/Keyboard.jsx:282
 #: src/components/error/Error.jsx:163 src/components/review/Hostname.jsx:127
@@ -270,7 +292,7 @@ msgstr "ไม่สามารถสร้างโครงสร้างน
 msgid "Change"
 msgstr "เปลี่ยน"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:351
+#: src/components/storage/installation-method/InstallationDestination.jsx:343
 msgid "Change destination"
 msgstr "เปลี่ยนปลายทาง"
 
@@ -311,7 +333,7 @@ msgstr "ล้างการค้นหา"
 msgid "Click 'Next' again to proceed despite these warnings."
 msgstr "คลิก 'ถัดไป' อีกครั้งเพื่อดำเนินการต่อแม้จะมีคำเตือนเหล่านี้"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:384
+#: src/components/storage/installation-method/InstallationDestination.jsx:376
 #: src/components/storage/installation-method/EncryptedDevices.jsx:181
 #: src/components/network/CockpitNetworkConfiguration.jsx:64
 msgid "Close"
@@ -353,6 +375,12 @@ msgstr "กำหนดค่าเซิร์ฟเวอร์ NTP แบบ�
 
 #: src/components/network/CockpitNetworkConfiguration.jsx:40
 msgid "Configure network"
+msgstr "กำหนดค่าเครือข่าย"
+
+#: src/components/storage/installation-method/SpecializedDisksSelect.jsx:35
+#, fuzzy
+#| msgid "Configure network"
+msgid "Configure specialized & network disks"
 msgstr "กำหนดค่าเครือข่าย"
 
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:117
@@ -413,11 +441,11 @@ msgstr "สร้างพาร์ทิชันสวอป"
 msgid "Create account"
 msgstr "สร้างบัญชี"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:66
+#: src/components/storage/installation-method/InstallationDestination.jsx:61
 msgid "Currently installed: $0"
 msgstr "ติดตั้งอยู่: $0"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:225
 msgid "Custom"
 msgstr "กำหนดเอง"
 
@@ -442,7 +470,7 @@ msgstr "การลบบางพาร์ทิชันอาจทำให
 msgid "Description"
 msgstr "คำอธิบาย"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:265
+#: src/components/storage/installation-method/InstallationDestination.jsx:253
 msgid "Destination"
 msgstr "ปลายทาง"
 
@@ -459,7 +487,7 @@ msgid "Detected valid storage layout:"
 msgstr "ตรวจพบโครงสร้างการจัดเก็บข้อมูลที่ถูกต้อง:"
 
 #: src/components/storage/StorageReview.jsx:246
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:620
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:614
 msgid "Device"
 msgstr "อุปกรณ์"
 
@@ -467,11 +495,15 @@ msgstr "อุปกรณ์"
 msgid "Disabled"
 msgstr "ปิดใช้"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:388
+#: src/components/storage/installation-method/ISCSITarget.jsx:117
+msgid "Discover iSCSI targets"
+msgstr ""
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:382
 msgid "Duplicate device."
 msgstr "อุปกรณ์ซ้ำกัน"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:237
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
 msgid "Duplicate mount point."
 msgstr "จุดเมานต์ซ้ำกัน"
 
@@ -672,6 +704,10 @@ msgstr "กำลังดำเนินการ"
 msgid "Initializing..."
 msgstr "กำลังเริ่มต้น..."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:121
+msgid "Initiator name"
+msgstr ""
+
 #: src/components/storage/scenarios/use-free-space/index.js:27
 #: src/components/storage/scenarios/use-configured-storage/index.js:25
 #: src/components/storage/scenarios/use-configured-storage/index.js:39
@@ -712,7 +748,7 @@ msgstr "ประเภทการติดตั้ง"
 msgid "Installing"
 msgstr "กำลังติดตั้ง"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:311
+#: src/components/storage/installation-method/InstallationDestination.jsx:303
 msgid "Insufficient disk space"
 msgstr "พื้นที่ดิสก์ไม่เพียงพอ"
 
@@ -788,22 +824,20 @@ msgstr "ตำแหน่ง"
 msgid "Locked devices"
 msgstr "อุปกรณ์ที่ถูกล็อก"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:184
+#: src/components/storage/installation-method/ISCSITarget.jsx:304
 #: src/components/login/LoginPage.jsx:118
 msgid "Log in"
 msgstr "เข้าสู่ระบบ"
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:266
+msgid "Log in to iSCSI target $0"
+msgstr ""
 
 #: src/components/localization/Keyboard.jsx:124
 #: src/components/localization/Keyboard.jsx:128
 msgid "Make current"
 msgstr "ทำให้เป็นปัจจุบัน"
-
-#: src/components/storage/mount-point-mapping/index.js:19
-msgid "Manual disk configuration"
-msgstr "การกำหนดค่าดิสก์ด้วยตนเอง"
-
-#: src/components/storage/mount-point-mapping/index.js:20
-msgid "Manual disk configuration: Mount point mapping"
-msgstr "การกำหนดค่าดิสก์ด้วยตนเอง: การจับคู่จุดเมานต์"
 
 #: src/components/review/Hostname.jsx:111
 msgid "May contain letters, numbers, and dashes."
@@ -821,7 +855,7 @@ msgstr "ปานกลาง"
 msgid "Metalink"
 msgstr "เมตาลิงก์"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:314
+#: src/components/storage/installation-method/InstallationDestination.jsx:306
 msgid "Minimum of $0 required"
 msgstr "ต้องการขั้นต่ำ $0"
 
@@ -829,7 +863,7 @@ msgstr "ต้องการขั้นต่ำ $0"
 msgid "Mirrorlist"
 msgstr "รายชื่อแหล่ง"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:137
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:131
 msgid "Mismatch between parent device and child device reformat selection."
 msgstr "การเลือกรูปแบบการฟอร์แมตระหว่างอุปกรณ์หลักและอุปกรณ์รองไม่ตรงกัน"
 
@@ -839,12 +873,12 @@ msgstr "การรวมกลุ่มจัดเก็บข้อมูล
 
 #: src/components/storage/StorageReview.jsx:250
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:222
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:619
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:613
 msgid "Mount point"
 msgstr "จุดเมานต์"
 
 #: src/components/storage/scenarios/mount-point-mapping/index.js:23
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:617
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:611
 msgid "Mount point assignment"
 msgstr "การกำหนดจุดเมานต์"
 
@@ -910,16 +944,16 @@ msgstr "ปลั๊กอินเครือข่ายล้มเหลว
 msgid "Next"
 msgstr "ถัดไป"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:624
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:618
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:162
 msgid "No devices"
 msgstr "ไม่มีอุปกรณ์"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:125
+#: src/components/storage/installation-method/InstallationDestination.jsx:120
 msgid "No disks available"
 msgstr "ไม่มีดิสก์ที่ใช้ได้"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:323
+#: src/components/storage/installation-method/InstallationDestination.jsx:315
 msgid "No disks selected"
 msgstr "ไม่ได้เลือกดิสก์"
 
@@ -1005,6 +1039,14 @@ msgstr "วลีรหัสผ่านไม่ตรงกับอุปก
 msgid "Passphrases must match"
 msgstr "วลีรหัสผ่านต้องตรงกัน"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:152
+#: src/components/storage/installation-method/ISCSITarget.jsx:285
+#, fuzzy
+#| msgctxt "GUI|Network|Secrets Dialog"
+#| msgid "_Password:"
+msgid "Password"
+msgstr "รหัสผ่าน (_P):"
+
 #: src/components/installation/InstallationProgress.jsx:277
 msgid "Pending"
 msgstr "รอค้างอยู่"
@@ -1021,7 +1063,7 @@ msgstr "โปรดป้อน PIN"
 msgid "Please report this issue at $0."
 msgstr "โปรดรายงานปัญหานี้ที่ $0"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:326
+#: src/components/storage/installation-method/InstallationDestination.jsx:318
 msgid "Please select at least one disk to continue"
 msgstr "โปรดเลือกดิสก์อย่างน้อยหนึ่งอันเพื่อดำเนินการต่อ"
 
@@ -1128,7 +1170,7 @@ msgstr "กู้คืนพื้นที่"
 msgid "Reclaim space (required)"
 msgstr "กู้คืนพื้นที่ (ต้องการ)"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:230
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:224
 msgid "Recommended"
 msgstr "แนะนำ"
 
@@ -1136,8 +1178,8 @@ msgstr "แนะนำ"
 msgid "Recommended partitions:"
 msgstr "พาร์ทิชันที่แนะนำ:"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:408
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:621
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:402
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:615
 msgid "Reformat"
 msgstr "ฟอร์แมตใหม่"
 
@@ -1150,8 +1192,8 @@ msgstr "ลงทะเบียนแล้ว"
 msgid "Reinstall Fedora"
 msgstr "ติดตั้ง Fedora ใหม่"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:435
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:622
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:429
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:616
 #: src/components/localization/Keyboard.jsx:157
 #: src/components/localization/Keyboard.jsx:161
 msgid "Remove"
@@ -1213,7 +1255,7 @@ msgstr "กำลังรายงานปัญหา..."
 msgid "Repository URL"
 msgstr "URL คลังเก็บ"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:229
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:223
 msgid "Required"
 msgstr "ต้องการ"
 
@@ -1221,11 +1263,11 @@ msgstr "ต้องการ"
 msgid "Requirements"
 msgstr "ความต้องการ"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:116
+#: src/components/storage/installation-method/InstallationDestination.jsx:111
 msgid "Rescan devices"
 msgstr "สแกนอุปกรณ์ใหม่"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:97
+#: src/components/storage/installation-method/InstallationDestination.jsx:92
 msgid "Rescanning of the disks failed."
 msgstr "การสแกนดิสก์ใหม่ล้มเหลว"
 
@@ -1325,12 +1367,12 @@ msgid ""
 "Secure your data using disk-based encryption. Only applies to new partitions"
 msgstr "ปกป้องข้อมูลของคุณโดยใช้การเข้ารหัสบนดิสก์ ใช้ได้เฉพาะกับพาร์ติชั่นใหม่เท่านั้น"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:376
+#: src/components/storage/installation-method/InstallationDestination.jsx:368
 msgid "Select"
 msgstr "เลือก"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:304
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:338
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:298
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:332
 msgid "Select a device"
 msgstr "เลือกอุปกรณ์"
 
@@ -1338,7 +1380,7 @@ msgstr "เลือกอุปกรณ์"
 msgid "Select city"
 msgstr "เลือกเมือง"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:359
+#: src/components/storage/installation-method/InstallationDestination.jsx:351
 msgid "Select destination"
 msgstr "เลือกปลายทาง"
 
@@ -1350,7 +1392,7 @@ msgstr "เลือกภูมิภาค"
 msgid "Selected (top = current)"
 msgstr "เลือกแล้ว (ด้านบน = ปัจจุบัน)"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:120
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:114
 msgid "Selected device's format '$0' cannot be reformatted."
 msgstr "รูปแบบ '$0' ของอุปกรณ์ที่เลือกไม่สามารถฟอร์แมตใหม่ได้"
 
@@ -1461,13 +1503,18 @@ msgstr "Stacktrace"
 msgid "Standard partitions"
 msgstr "พาร์ทิชันมาตรฐาน"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:200
+#, fuzzy
+#| msgid "Start VNC"
+msgid "Start discovery"
+msgstr "เริ่มโปรแกรม VNC"
+
 #: src/components/review/ReviewConfiguration.jsx:303
 msgid "Storage"
 msgstr "พื้นที่จัดเก็บข้อมูล"
 
+#: src/components/storage/storage-configuration/index.js:20
 #: src/components/storage/storage-configuration/index.js:21
-#: src/components/storage/storage-configuration/index.js:22
-#: src/components/steps.js:39
 #: src/components/installation/InstallationProgress.jsx:232
 msgid "Storage configuration"
 msgstr "การกำหนดค่าพื้นที่จัดเก็บข้อมูล"
@@ -1554,6 +1601,12 @@ msgid ""
 "System configuration: Software installation complete. The system is now "
 "being configured."
 msgstr "การกำหนดค่าระบบ: การติดตั้งซอฟต์แวร์เสร็จสมบูรณ์ ขณะนี้ระบบกำลังอยู่ระหว่างกำหนดค่า"
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:129
+#, fuzzy
+#| msgid "IP Address"
+msgid "Target IP address"
+msgstr "IP Address"
 
 #: src/components/app.jsx:177
 msgid "The Anaconda installation has stopped unexpectedly."
@@ -1733,6 +1786,8 @@ msgstr "ใช้อุปกรณ์ RAID สำหรับการแบ่
 msgid "User creation"
 msgstr "การสร้างผู้ใช้"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:144
+#: src/components/storage/installation-method/ISCSITarget.jsx:277
 #: src/components/users/Accounts.jsx:289
 msgid "User name"
 msgstr "ชื่อผู้ใช้"
@@ -1892,6 +1947,12 @@ msgstr "เป็นแบบชั่วคราว จะใช้ DHCP"
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:393
 msgid "undo"
 msgstr "เลิกทำ"
+
+#~ msgid "Manual disk configuration"
+#~ msgstr "การกำหนดค่าดิสก์ด้วยตนเอง"
+
+#~ msgid "Manual disk configuration: Mount point mapping"
+#~ msgstr "การกำหนดค่าดิสก์ด้วยตนเอง: การจับคู่จุดเมานต์"
 
 #, fuzzy
 #~| msgid "/boot file system"
@@ -2070,9 +2131,6 @@ msgstr "เลิกทำ"
 #~ msgid "Attempting to connect to vnc client on host %s..."
 #~ msgstr "กำลังพยายามเชื่อมต่อไคลเอ็นต์ VNC ที่โฮสต์ %s..."
 
-#~ msgid "Authentication"
-#~ msgstr "การยืนยันตัวตน"
-
 #~ msgid "Authentication required by wireless network"
 #~ msgstr "เครือข่ายไร้สายบังคับให้คุณระบุตัวตน"
 
@@ -2081,9 +2139,6 @@ msgstr "เลิกทำ"
 #~ msgctxt "GUI|Software Source"
 #~ msgid "Auto-detected installation _source"
 #~ msgstr "แหล่งที่มาสำหรับการติดตั้ง"
-
-#~ msgid "Available regions"
-#~ msgstr "ภูมิภาค"
 
 #, python-format
 #~ msgid "Available timezones in region %s"
@@ -2220,9 +2275,6 @@ msgstr "เลิกทำ"
 
 #~ msgid "INSTALLATION SOURCE"
 #~ msgstr "แหล่งที่มาสำหรับการติดตั้ง"
-
-#~ msgid "IP Address"
-#~ msgstr "IP Address"
 
 #~ msgid "IPv4 Address"
 #~ msgstr "ที่อยู่ IPv4"
@@ -2388,11 +2440,6 @@ msgstr "เลิกทำ"
 #~ msgstr "ความเร็ว"
 
 #~ msgid "Start VNC"
-#~ msgstr "เริ่มโปรแกรม VNC"
-
-#, fuzzy
-#~| msgid "Start VNC"
-#~ msgid "Start date"
 #~ msgstr "เริ่มโปรแกรม VNC"
 
 #~ msgid "Starting VNC..."
@@ -2584,10 +2631,6 @@ msgstr "เลิกทำ"
 #~ msgctxt "GUI|Summary|Warning Dialog"
 #~ msgid "_OK"
 #~ msgstr "ตกลง (_O)"
-
-#~ msgctxt "GUI|Network|Secrets Dialog"
-#~ msgid "_Password:"
-#~ msgstr "รหัสผ่าน (_P):"
 
 #~ msgctxt "GUI|Password"
 #~ msgid "_Root Password:"

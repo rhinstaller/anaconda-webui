@@ -28,9 +28,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anaconda 32.22\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 19:56+0000\n"
-"PO-Revision-Date: 2026-11-04 11:18+0000\n"
-"Last-Translator: David Medina <dmedinacpnl@gmail.com>\n"
+"POT-Creation-Date: 2026-12-08 13:41+0000\n"
+"PO-Revision-Date: 2026-12-07 12:06+0000\n"
+"Last-Translator: naly zzwd <xeanhort007@gmail.com>\n"
 "Language-Team: Catalan <https://translate.fedoraproject.org/projects/"
 "anaconda-webui/anaconda-webui/ca/>\n"
 "Language: ca\n"
@@ -38,16 +38,16 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11\n"
+"X-Generator: Weblate 2026.12.1\n"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:143
-#: src/components/storage/installation-method/InstallationDestination.jsx:280
+#: src/components/storage/installation-method/InstallationDestination.jsx:138
+#: src/components/storage/installation-method/InstallationDestination.jsx:272
 msgid "$0 $1"
 msgstr "$0 $1"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:349
-#: src/components/storage/installation-method/InstallationDestination.jsx:163
-#: src/components/storage/installation-method/InstallationDestination.jsx:273
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:343
+#: src/components/storage/installation-method/InstallationDestination.jsx:158
+#: src/components/storage/installation-method/InstallationDestination.jsx:265
 msgid "$0 ($1)"
 msgstr "$0 ($1)"
 
@@ -89,20 +89,20 @@ msgstr[1] "$0 avisos"
 msgid "$0 will be deleted"
 msgstr "$0 se suprimirà"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:190
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:184
 msgid "'$0' filesystem cannot be on an encrypted block device"
 msgstr ""
 "El sistema de fitxers '$0' no pot estar en un dispositiu de bloc xifrat"
 
-#: src/helpers/storage.js:267
+#: src/helpers/storage.js:302
 msgid "'$0' must be assigned to $1"
 msgstr "'$0' ha d'estar en un dispositiu amb el format '$1'"
 
-#: src/helpers/storage.js:270
+#: src/helpers/storage.js:305
 msgid "'$0' must be on a device formatted to '$1'"
 msgstr "'$0' ha d'estar en un dispositiu amb el format '$1'"
 
-#: src/helpers/storage.js:261
+#: src/helpers/storage.js:296
 msgid ""
 "'$0' must be on an EFI System Partition. The selected partition uses a FAT "
 "filesystem, but is not marked as an ESP. Set the partition type to EFI "
@@ -148,7 +148,11 @@ msgstr "Accions"
 msgid "Add another server..."
 msgstr "Afegeix un altre servidor..."
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:644
+#: src/components/storage/installation-method/ISCSITarget.jsx:52
+msgid "Add iSCSI target"
+msgstr "Afegeix una destinació iSCSI"
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:638
 msgid "Add mount"
 msgstr "Afegeix muntatge"
 
@@ -169,10 +173,8 @@ msgid "Additional software for the selected environment"
 msgstr "Programari addicional per a l'entorn seleccionat"
 
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:53
-#, fuzzy
-#| msgid "LVM Thin Provisioning"
 msgid "Advanced LVM with thin provisioning"
-msgstr "Abastament de disgregats de LVM"
+msgstr "LVM avançat amb aprovisionament fi"
 
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:55
 msgid "All changes made in the storage editor take effect immediately."
@@ -229,6 +231,10 @@ msgstr "Estableix la zona horària automàticament"
 msgid "Available free space: $0. Installation requires: $1."
 msgstr "Espai lliure disponible: $0. La instal·lació requereix: $1."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:166
+msgid "Available targets"
+msgstr "Destinacions disponibles"
+
 #: src/components/error/BugzillaReport.jsx:599
 #: src/components/error/BugzillaReport.jsx:624
 #: src/components/AnacondaWizardFooter.jsx:62
@@ -272,9 +278,19 @@ msgstr ""
 "d'utilitzar-lo només amb finalitats de prova i desenvolupament i que esteu "
 "disposat a informar qualsevol error o problema per millorar aquest treball."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:273
+msgid "CHAP credentials for initiator authentication by target"
+msgstr "Credencials CHAP perquè la destinació autentiqui l'iniciador"
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:140
+msgid "CHAP discovery authentication"
+msgstr "Autenticació CHAP per al descobriment"
+
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:382
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:72
-#: src/components/storage/installation-method/InstallationDestination.jsx:379
+#: src/components/storage/installation-method/InstallationDestination.jsx:371
+#: src/components/storage/installation-method/ISCSITarget.jsx:208
+#: src/components/storage/installation-method/ISCSITarget.jsx:312
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:229
 #: src/components/localization/Keyboard.jsx:282
 #: src/components/error/Error.jsx:163 src/components/review/Hostname.jsx:127
@@ -283,23 +299,19 @@ msgid "Cancel"
 msgstr "Cancel·la"
 
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:359
-#, fuzzy
-#| msgid "Detected valid storage layout:"
 msgid "Cannot apply this storage layout"
-msgstr "S'ha detectat una disposició d'emmagatzematge vàlida:"
+msgstr "No es pot aplicar aquesta disposició d'emmagatzematge"
 
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:199
-#, fuzzy
-#| msgid "Not enough free space on the selected disks."
 msgid "Cannot create this layout on the selected disks"
-msgstr "No hi ha prou espai lliure als discs seleccionats."
+msgstr "No es pot crear aquesta disposició als discs seleccionats"
 
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:427
 #: src/components/review/Hostname.jsx:125
 msgid "Change"
 msgstr "Canvia"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:351
+#: src/components/storage/installation-method/InstallationDestination.jsx:343
 msgid "Change destination"
 msgstr "Canvia destinació"
 
@@ -341,7 +353,7 @@ msgstr "Esborrar la cerca"
 msgid "Click 'Next' again to proceed despite these warnings."
 msgstr "Torneu a fer clic a 'Següent' per continuar malgrat aquests avisos."
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:384
+#: src/components/storage/installation-method/InstallationDestination.jsx:376
 #: src/components/storage/installation-method/EncryptedDevices.jsx:181
 #: src/components/network/CockpitNetworkConfiguration.jsx:64
 msgid "Close"
@@ -386,6 +398,10 @@ msgstr "Configurar els servidors NTP personalitzats"
 #: src/components/network/CockpitNetworkConfiguration.jsx:40
 msgid "Configure network"
 msgstr "Configura la xarxa"
+
+#: src/components/storage/installation-method/SpecializedDisksSelect.jsx:35
+msgid "Configure specialized & network disks"
+msgstr "Configura discs especialitzats i de xarxa"
 
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:117
 msgid "Configure storage"
@@ -434,26 +450,22 @@ msgid "Create Account"
 msgstr "Crea Compte"
 
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:83
-#, fuzzy
-#| msgid "%s must be on a primary partition."
 msgid "Create a separate $0 partition"
-msgstr "%s ha d'estar en una partició primària."
+msgstr "Crea una partició $0 separada"
 
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:82
-#, fuzzy
-#| msgid "Delete partition"
 msgid "Create a swap partition"
-msgstr "Esborrar la partició"
+msgstr "Crea una partició d'intercanvi"
 
 #: src/components/users/Accounts.jsx:318
 msgid "Create account"
 msgstr "Crea un compte"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:66
+#: src/components/storage/installation-method/InstallationDestination.jsx:61
 msgid "Currently installed: $0"
 msgstr "Instal·lat actualment: $0"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:225
 msgid "Custom"
 msgstr "Personalitzat"
 
@@ -478,7 +490,7 @@ msgstr "La supressió de certes particions pot impedir que $0 arrenqui: $1"
 msgid "Description"
 msgstr "Descripció"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:265
+#: src/components/storage/installation-method/InstallationDestination.jsx:253
 msgid "Destination"
 msgstr "Destinació"
 
@@ -495,7 +507,7 @@ msgid "Detected valid storage layout:"
 msgstr "S'ha detectat una disposició d'emmagatzematge vàlida:"
 
 #: src/components/storage/StorageReview.jsx:246
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:620
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:614
 msgid "Device"
 msgstr "Dispositiu"
 
@@ -503,11 +515,15 @@ msgstr "Dispositiu"
 msgid "Disabled"
 msgstr "Habilitat"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:388
+#: src/components/storage/installation-method/ISCSITarget.jsx:117
+msgid "Discover iSCSI targets"
+msgstr "Descobreix destinacions iSCSI"
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:382
 msgid "Duplicate device."
 msgstr "Dispositiu duplicat."
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:237
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
 msgid "Duplicate mount point."
 msgstr "Punt de muntatge duplicat."
 
@@ -581,11 +597,8 @@ msgid "Fedora linux requires at least $0 of disk space."
 msgstr "Fedora linux requereix almenys $0 d'espai de disc."
 
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:320
-#, fuzzy
-#| msgctxt "GUI|Custom Partitioning|Configure"
-#| msgid "File S_ystem:"
 msgid "File system"
-msgstr "Sis_tema de fitxers:"
+msgstr "Sistema de fitxers"
 
 #: src/components/installation/InstallationProgress.jsx:247
 msgid "Finalization"
@@ -716,6 +729,10 @@ msgstr "En progrés"
 msgid "Initializing..."
 msgstr "Inicialitzant..."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:121
+msgid "Initiator name"
+msgstr "Nom de l'iniciador"
+
 #: src/components/storage/scenarios/use-free-space/index.js:27
 #: src/components/storage/scenarios/use-configured-storage/index.js:25
 #: src/components/storage/scenarios/use-configured-storage/index.js:39
@@ -756,7 +773,7 @@ msgstr "Tipus d'instal·lació"
 msgid "Installing"
 msgstr "S'instal·la"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:311
+#: src/components/storage/installation-method/InstallationDestination.jsx:303
 msgid "Insufficient disk space"
 msgstr "Espai en disc insuficient"
 
@@ -807,10 +824,8 @@ msgid "LVM"
 msgstr "LVM"
 
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:54
-#, fuzzy
-#| msgid "LVM Thin Provisioning"
 msgid "LVM thin provisioning"
-msgstr "Abastament de disgregats de LVM"
+msgstr "Aprovisionament fi d'LVM"
 
 #: src/components/localization/InstallationLanguage.jsx:240
 #: src/components/review/ReviewConfiguration.jsx:246
@@ -839,22 +854,20 @@ msgstr "Ubicació"
 msgid "Locked devices"
 msgstr "Dispositius bloquejats"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:184
+#: src/components/storage/installation-method/ISCSITarget.jsx:304
 #: src/components/login/LoginPage.jsx:118
 msgid "Log in"
 msgstr "Inicia _la sessió"
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:266
+msgid "Log in to iSCSI target $0"
+msgstr "Inicia la sessió a la destinació iSCSI $0"
 
 #: src/components/localization/Keyboard.jsx:124
 #: src/components/localization/Keyboard.jsx:128
 msgid "Make current"
 msgstr "Estableix com a actual"
-
-#: src/components/storage/mount-point-mapping/index.js:19
-msgid "Manual disk configuration"
-msgstr "Configuració manual del disc"
-
-#: src/components/storage/mount-point-mapping/index.js:20
-msgid "Manual disk configuration: Mount point mapping"
-msgstr "Configuració manual del disc: mapatge de punts de muntatge"
 
 #: src/components/review/Hostname.jsx:111
 msgid "May contain letters, numbers, and dashes."
@@ -872,7 +885,7 @@ msgstr "Mitjà"
 msgid "Metalink"
 msgstr "metalink"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:314
+#: src/components/storage/installation-method/InstallationDestination.jsx:306
 msgid "Minimum of $0 required"
 msgstr "Cal un mínim de $0"
 
@@ -880,25 +893,24 @@ msgstr "Cal un mínim de $0"
 msgid "Mirrorlist"
 msgstr "mirrorlist"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:137
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:131
 msgid "Mismatch between parent device and child device reformat selection."
 msgstr ""
 "No coincideix el dispositiu pare i la selecció del reformat del dispositiu "
 "fill."
 
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:61
-#, fuzzy
 msgid "Modern storage pooling"
-msgstr "_Modifica la disposició de l'emmagatzematge"
+msgstr "Agrupament modern d'emmagatzematge"
 
 #: src/components/storage/StorageReview.jsx:250
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:222
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:619
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:613
 msgid "Mount point"
 msgstr "Punt de muntatge"
 
 #: src/components/storage/scenarios/mount-point-mapping/index.js:23
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:617
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:611
 msgid "Mount point assignment"
 msgstr "Assignació del punt de muntatge"
 
@@ -967,16 +979,16 @@ msgstr "El connector de xarxa ha fallat"
 msgid "Next"
 msgstr "Següent"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:624
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:618
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:162
 msgid "No devices"
 msgstr "Sense dispositius"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:125
+#: src/components/storage/installation-method/InstallationDestination.jsx:120
 msgid "No disks available"
 msgstr "No hi ha discs disponibles"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:323
+#: src/components/storage/installation-method/InstallationDestination.jsx:315
 msgid "No disks selected"
 msgstr "No s'ha seleccionat cap disc"
 
@@ -1014,10 +1026,8 @@ msgid "Not enough space on selected disks."
 msgstr "No hi ha prou espai als discs seleccionats."
 
 #: src/components/subscription/SubscriptionEmbed.jsx:26
-#, fuzzy
-#| msgid "Not resizeable"
 msgid "Not registered"
-msgstr "No es pot canviar la mida"
+msgstr "No registrat"
 
 #: src/components/AnacondaHeader.jsx:70
 msgid ""
@@ -1046,10 +1056,8 @@ msgid "Other keyboards"
 msgstr "Altres teclats"
 
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:312
-#, fuzzy
-#| msgid "Partitioning Options"
 msgid "Partitioning scheme"
-msgstr "Opcions del particionatge"
+msgstr "Esquema de particions"
 
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegrationSidebar.jsx:88
 msgid "Partitions (advanced)"
@@ -1070,6 +1078,11 @@ msgstr "La contrasenya no coincideix amb cap dispositiu bloquejat"
 msgid "Passphrases must match"
 msgstr "Les contrasenyes han de coincidir"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:152
+#: src/components/storage/installation-method/ISCSITarget.jsx:285
+msgid "Password"
+msgstr "Contrasenya"
+
 #: src/components/installation/InstallationProgress.jsx:277
 msgid "Pending"
 msgstr "Pendent"
@@ -1086,7 +1099,7 @@ msgstr "Introduïu un nom vàlid."
 msgid "Please report this issue at $0."
 msgstr "informar manualment del problema"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:326
+#: src/components/storage/installation-method/InstallationDestination.jsx:318
 msgid "Please select at least one disk to continue"
 msgstr "Seleccioneu almenys un disc per continuar"
 
@@ -1111,11 +1124,8 @@ msgid "Prefer to report manually? $0"
 msgstr "Prefereixes informar manualment? $0"
 
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:350
-#, fuzzy
-#| msgctxt "GUI|Keyboard Layout"
-#| msgid "_Preview layout"
 msgid "Preview"
-msgstr "_Previsualitza la disposició"
+msgstr "Previsualització"
 
 #: src/components/storage/cockpit-storage-integration/CheckStorageDialog.jsx:694
 msgid "Proceed with installation"
@@ -1197,7 +1207,7 @@ msgstr "Recuperar espai"
 msgid "Reclaim space (required)"
 msgstr "Reclama l'espai (obligatori)"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:230
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:224
 msgid "Recommended"
 msgstr "Recomanat"
 
@@ -1205,24 +1215,22 @@ msgstr "Recomanat"
 msgid "Recommended partitions:"
 msgstr "Particions recomanades:"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:408
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:621
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:402
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:615
 msgid "Reformat"
 msgstr "Torna a formatar"
 
 #: src/components/subscription/SubscriptionEmbed.jsx:24
-#, fuzzy
-#| msgid "Connection failed"
 msgid "Registered"
-msgstr "La connexió ha fallat"
+msgstr "Registrat"
 
 #: src/components/storage/scenarios/reinstall-fedora/index.js:21
 #: src/components/storage/scenarios/reinstall-fedora/index.js:23
 msgid "Reinstall Fedora"
 msgstr "Torneu a instal·lar Fedora"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:435
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:622
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:429
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:616
 #: src/components/localization/Keyboard.jsx:157
 #: src/components/localization/Keyboard.jsx:161
 msgid "Remove"
@@ -1293,7 +1301,7 @@ msgstr "Informant del problema..."
 msgid "Repository URL"
 msgstr "URL del dipòsit"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:229
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:223
 msgid "Required"
 msgstr "Obligatori"
 
@@ -1301,17 +1309,17 @@ msgstr "Obligatori"
 msgid "Requirements"
 msgstr "Requisits"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:116
+#: src/components/storage/installation-method/InstallationDestination.jsx:111
 msgid "Rescan devices"
 msgstr "Re-escaneja els dispositius"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:97
+#: src/components/storage/installation-method/InstallationDestination.jsx:92
 msgid "Rescanning of the disks failed."
 msgstr "No s'ha pogut tornar a escanejar els discs."
 
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:344
 msgid "Reset to defaults"
-msgstr ""
+msgstr "Restableix els valors per defecte"
 
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:557
 msgid "Resize"
@@ -1408,12 +1416,12 @@ msgstr ""
 "Protegiu les vostres dades mitjançant el xifratge basat en el disc. Només "
 "s'aplica a les particions noves"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:376
+#: src/components/storage/installation-method/InstallationDestination.jsx:368
 msgid "Select"
 msgstr "Selecciona"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:304
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:338
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:298
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:332
 msgid "Select a device"
 msgstr "Seleccioneu un dispositiu"
 
@@ -1421,7 +1429,7 @@ msgstr "Seleccioneu un dispositiu"
 msgid "Select city"
 msgstr "Selecciona la ciutat"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:359
+#: src/components/storage/installation-method/InstallationDestination.jsx:351
 msgid "Select destination"
 msgstr "Seleccioneu la destinació"
 
@@ -1433,7 +1441,7 @@ msgstr "Selecciona la regió"
 msgid "Selected (top = current)"
 msgstr "Seleccionat (superior = actual)"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:120
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:114
 msgid "Selected device's format '$0' cannot be reformatted."
 msgstr "El format '$0' del dispositiu seleccionat no es pot reformatejar."
 
@@ -1494,10 +1502,8 @@ msgid "Show password"
 msgstr "Mostra la contrasenya"
 
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:57
-#, fuzzy
-#| msgid "Change partition layout"
 msgid "Simple and traditional layout"
-msgstr "Canvia la disposició de la partició"
+msgstr "Disposició senzilla i tradicional"
 
 #: src/components/storage/StorageReview.jsx:247
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:223
@@ -1507,6 +1513,7 @@ msgstr "Mida"
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:45
 msgid "Snapshots and compression, with volumes sharing one pool"
 msgstr ""
+"Instantànies i compressió, amb volums que comparteixen un mateix agrupament"
 
 #: src/components/installation/InstallationProgress.jsx:237
 msgid "Software installation"
@@ -1544,18 +1551,19 @@ msgid "Stacktrace"
 msgstr "Traça d'errors (Stacktrace)"
 
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:58
-#, fuzzy
-#| msgid "Standard Partition"
 msgid "Standard partitions"
-msgstr "Partició estàndard"
+msgstr "Particions estàndard"
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:200
+msgid "Start discovery"
+msgstr "Inicia el descobriment"
 
 #: src/components/review/ReviewConfiguration.jsx:303
 msgid "Storage"
 msgstr "Emmagatzematge"
 
+#: src/components/storage/storage-configuration/index.js:20
 #: src/components/storage/storage-configuration/index.js:21
-#: src/components/storage/storage-configuration/index.js:22
-#: src/components/steps.js:39
 #: src/components/installation/InstallationProgress.jsx:232
 msgid "Storage configuration"
 msgstr "Configuració d'emmagatzematge"
@@ -1576,11 +1584,8 @@ msgstr ""
 "L'emmagatzematge es basa en la configuració de 'Modifica l'emmagatzematge'."
 
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:415
-#, fuzzy
-#| msgctxt "GUI|Storage|Error Dialog"
-#| msgid "_Modify Storage Layout"
 msgid "Storage layout"
-msgstr "_Modifica la disposició de l'emmagatzematge"
+msgstr "Disposició de l'emmagatzematge"
 
 #: src/components/storage/scenarios/use-configured-storage/index.js:40
 msgid ""
@@ -1591,10 +1596,8 @@ msgstr ""
 "revisar la disposició de particions planificada en el pas de resum."
 
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:220
-#, fuzzy
-#| msgid "Storage plugin failed"
 msgid "Storage layout preview"
-msgstr "El connector d'emmagatzematge ha fallat"
+msgstr "Previsualització de la disposició de l'emmagatzematge"
 
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:94
 msgid "Storage plugin failed"
@@ -1606,11 +1609,11 @@ msgstr "No s'han complert els requisits d'emmagatzematge"
 
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:419
 msgid "Storage will be automatically configured using $0."
-msgstr ""
+msgstr "L'emmagatzematge es configurarà automàticament amb $0."
 
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:62
 msgid "Stratis"
-msgstr ""
+msgstr "Stratis"
 
 #: src/components/Password.jsx:67
 msgid "Strong"
@@ -1618,10 +1621,8 @@ msgstr "Forta"
 
 #: src/components/subscription/index.js:21
 #: src/components/review/ReviewConfiguration.jsx:261
-#, fuzzy
-#| msgid "Description"
 msgid "Subscription"
-msgstr "Descripció"
+msgstr "Subscripció"
 
 #: src/components/installation/InstallationProgress.jsx:220
 msgid "Successfully installed"
@@ -1654,6 +1655,10 @@ msgid ""
 msgstr ""
 "Configuració del sistema: Instal·lació del programari completada. Ara s'està "
 "configurant el sistema."
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:129
+msgid "Target IP address"
+msgstr "Adreça IP de la destinació"
 
 #: src/components/app.jsx:177
 msgid "The Anaconda installation has stopped unexpectedly."
@@ -1847,6 +1852,8 @@ msgstr "Usa el dispositiu RAID per a les particions automàtiques"
 msgid "User creation"
 msgstr "Creació d'usuari"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:144
+#: src/components/storage/installation-method/ISCSITarget.jsx:277
 #: src/components/users/Accounts.jsx:289
 msgid "User name"
 msgstr "Nom d'usuari"
@@ -1872,13 +1879,8 @@ msgid "Validating..."
 msgstr "Validant..."
 
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:49
-#, fuzzy
-#| msgid ""
-#| "You need to configure the network to use a network installation source."
 msgid "Volumes that can be resized after installation"
-msgstr ""
-"Necessiteu configurar la xarxa per a utilitzar un origen d'instal·lació per "
-"xarxa."
+msgstr "Volums que es poden redimensionar després de la instal·lació"
 
 #: src/components/Password.jsx:45
 msgid "Weak"
@@ -2017,6 +2019,12 @@ msgstr "transitori, utilitzarà DHCP"
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:393
 msgid "undo"
 msgstr "desfer"
+
+#~ msgid "Manual disk configuration"
+#~ msgstr "Configuració manual del disc"
+
+#~ msgid "Manual disk configuration: Mount point mapping"
+#~ msgstr "Configuració manual del disc: mapatge de punts de muntatge"
 
 #~ msgid "Storage editor is available only in the `Installation method` step."
 #~ msgstr ""
@@ -2748,10 +2756,6 @@ msgstr "desfer"
 #~ msgid "Add Specialized Disk"
 #~ msgstr "Afegeix disc especialitzat"
 
-#~ msgctxt "GUI|Installation Destination|Filter"
-#~ msgid "Add _iSCSI Target..."
-#~ msgstr "Afegeix destinació _iSCSI..."
-
 #~ msgid "Add a new mount point."
 #~ msgstr "Afegeix un nou punt de muntatge."
 
@@ -2919,9 +2923,6 @@ msgstr "desfer"
 
 #~ msgid "Automatic partitioning selected"
 #~ msgstr "S'ha seleccionat particionatge automàtic"
-
-#~ msgid "Available locales"
-#~ msgstr "Configuracions regionals disponibles"
 
 #~ msgid "Available regions"
 #~ msgstr "Regions disponibles"
@@ -4343,9 +4344,6 @@ msgstr "desfer"
 #~ msgstr ""
 #~ "No s'ha trobat cap fitxer *.iso en la carpeta de l'arrel del dispositiu"
 
-#~ msgid "No credentials (discovery authentication disabled)"
-#~ msgstr "Sense credencials (autentificació inhabilitada per al descobriment)"
-
 #~ msgctxt "GUI|Advanced Storage|NVDIM"
 #~ msgid "No device to be reconfigured selected."
 #~ msgstr "No hi ha cap dispositiu seleccionat per ser reconfigurat."
@@ -4567,9 +4565,6 @@ msgstr "desfer"
 #~ msgctxt "GUI|Software Source|Proxy Dialog"
 #~ msgid "Pass_word:"
 #~ msgstr "_Contrasenya:"
-
-#~ msgid "Password"
-#~ msgstr "Contrasenya"
 
 #~ msgid "Password (confirm): "
 #~ msgstr "Contrasenya (confirmació): "
@@ -5295,9 +5290,6 @@ msgstr "desfer"
 
 #~ msgid "Source changed - please verify"
 #~ msgstr "S'ha canviat l'origen de la instal·lació - si us plau, verifica"
-
-#~ msgid "Specialized & Network Disks"
-#~ msgstr "Discs de xarxa i especialitzats"
 
 #~ msgid "Specify Repo Options"
 #~ msgstr "Especifica les opcions del dipòsit"
@@ -6950,10 +6942,6 @@ msgstr "desfer"
 #~ msgid "_Discard All Changes"
 #~ msgstr "De_sa els canvis"
 
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "_Discovery Authentication Type:"
-#~ msgstr "Tips d'autentificació per al _descobriment:"
-
 #~ msgctxt "GUI|Selected Disks Dialog"
 #~ msgid "_Do not install boot loader"
 #~ msgstr "_No instal·lis el gestor d'arrencada"
@@ -7343,10 +7331,6 @@ msgstr "desfer"
 #~ msgid "_Software Selection"
 #~ msgstr "_Selecció de programari"
 
-#~ msgctxt "GUI|Advanced Storage|DASD|Configure"
-#~ msgid "_Start Discovery"
-#~ msgstr "_Inicia el descobriment"
-
 #~ msgctxt "GUI|Advanced Storage|iSCSI|Configure|Start"
 #~ msgid "_Start Discovery"
 #~ msgstr "_Inicia el descobriment"
@@ -7358,10 +7342,6 @@ msgstr "desfer"
 #~ msgctxt "GUI|Network|Wireless"
 #~ msgid "_Stop Hotspot..."
 #~ msgstr "Atura el punt d'accé_s..."
-
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "_Target IP Address:"
-#~ msgstr "Adreça IP de la des_tinació:"
 
 #~ msgctxt "GUI|Installation Destination|Filter|Search|Port Target LUN"
 #~ msgid "_Target:"
@@ -7480,10 +7460,6 @@ msgstr "desfer"
 #~| msgid "Set host name"
 #~ msgid "hostname:port"
 #~ msgstr "Estableix el nom d'amfitrió"
-
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "iSCSI _Initiator Name:"
-#~ msgstr "Nom de l'iniciador iSCSI:"
 
 #~ msgid ""
 #~ "iscsi --iface must be specified (binding used) either for all targets or "
@@ -7836,12 +7812,6 @@ msgstr "desfer"
 #~| msgid "to begin installation"
 #~ msgid "Boot loader installation"
 #~ msgstr "per començar la instal·lació"
-
-#, fuzzy
-#~| msgctxt "GUI|Refresh Dialog|Rescan"
-#~| msgid "_Rescan Disks"
-#~ msgid "Discover disks"
-#~ msgstr "_Reescaneja els discs"
 
 #, fuzzy
 #~| msgid "No disks selected"

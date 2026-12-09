@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anaconda 32.22\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 19:56+0000\n"
+"POT-Creation-Date: 2026-12-08 13:41+0000\n"
 "PO-Revision-Date: 2026-10-05 02:42+0000\n"
 "Last-Translator: Priit Jõerüüt "
 "<jrtkbfdr@users.noreply.translate.fedoraproject.org>\n"
@@ -30,14 +30,14 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2026.10\n"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:143
-#: src/components/storage/installation-method/InstallationDestination.jsx:280
+#: src/components/storage/installation-method/InstallationDestination.jsx:138
+#: src/components/storage/installation-method/InstallationDestination.jsx:272
 msgid "$0 $1"
 msgstr "$0 $1"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:349
-#: src/components/storage/installation-method/InstallationDestination.jsx:163
-#: src/components/storage/installation-method/InstallationDestination.jsx:273
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:343
+#: src/components/storage/installation-method/InstallationDestination.jsx:158
+#: src/components/storage/installation-method/InstallationDestination.jsx:265
 msgid "$0 ($1)"
 msgstr "$0 ($1)"
 
@@ -80,19 +80,19 @@ msgstr[1] "$0 hoiatust"
 msgid "$0 will be deleted"
 msgstr "$0 kustutatakse"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:190
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:184
 msgid "'$0' filesystem cannot be on an encrypted block device"
 msgstr "„$0“ failisüsteem ei saa asuda krüptitud blokkseadmes"
 
-#: src/helpers/storage.js:267
+#: src/helpers/storage.js:302
 msgid "'$0' must be assigned to $1"
 msgstr "„$0“ peab olema määratud „$1“ seadmele"
 
-#: src/helpers/storage.js:270
+#: src/helpers/storage.js:305
 msgid "'$0' must be on a device formatted to '$1'"
 msgstr "„$0“ peab asuma „$1“ vorminduses seadmel"
 
-#: src/helpers/storage.js:261
+#: src/helpers/storage.js:296
 msgid ""
 "'$0' must be on an EFI System Partition. The selected partition uses a FAT "
 "filesystem, but is not marked as an ESP. Set the partition type to EFI "
@@ -138,7 +138,11 @@ msgstr "Tegevused"
 msgid "Add another server..."
 msgstr "Lisa veel üks server..."
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:644
+#: src/components/storage/installation-method/ISCSITarget.jsx:52
+msgid "Add iSCSI target"
+msgstr ""
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:638
 msgid "Add mount"
 msgstr "Lisa haakepunkt"
 
@@ -214,6 +218,10 @@ msgstr "Seadista ajavöönd automaatselt"
 msgid "Available free space: $0. Installation requires: $1."
 msgstr "Vaba andmeruumi saadaval: $0. Paigaldus vajab: $1."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:166
+msgid "Available targets"
+msgstr ""
+
 #: src/components/error/BugzillaReport.jsx:599
 #: src/components/error/BugzillaReport.jsx:624
 #: src/components/AnacondaWizardFooter.jsx:62
@@ -257,9 +265,19 @@ msgstr ""
 "testimiseks ja arenduseks ning toote edaspidise parandamise nimel oled nõus "
 "arendajatele teada andma leitud vigadest ja probleemidest."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:273
+msgid "CHAP credentials for initiator authentication by target"
+msgstr ""
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:140
+msgid "CHAP discovery authentication"
+msgstr ""
+
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:382
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:72
-#: src/components/storage/installation-method/InstallationDestination.jsx:379
+#: src/components/storage/installation-method/InstallationDestination.jsx:371
+#: src/components/storage/installation-method/ISCSITarget.jsx:208
+#: src/components/storage/installation-method/ISCSITarget.jsx:312
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:229
 #: src/components/localization/Keyboard.jsx:282
 #: src/components/error/Error.jsx:163 src/components/review/Hostname.jsx:127
@@ -284,7 +302,7 @@ msgstr "Valitud ketastel pole piisavalt vaba ruumi."
 msgid "Change"
 msgstr "Muuda"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:351
+#: src/components/storage/installation-method/InstallationDestination.jsx:343
 msgid "Change destination"
 msgstr "Muuda sihtandmekandjat"
 
@@ -329,7 +347,7 @@ msgstr ""
 "Kui tahad jätkata neile hoiatustele vaatamata, siis klõpsa uuesti nuppu "
 "„Edasi“."
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:384
+#: src/components/storage/installation-method/InstallationDestination.jsx:376
 #: src/components/storage/installation-method/EncryptedDevices.jsx:181
 #: src/components/network/CockpitNetworkConfiguration.jsx:64
 msgid "Close"
@@ -374,6 +392,12 @@ msgstr "Seadista enda eelistatud NTP-servereid"
 
 #: src/components/network/CockpitNetworkConfiguration.jsx:40
 msgid "Configure network"
+msgstr "Seadista võrku"
+
+#: src/components/storage/installation-method/SpecializedDisksSelect.jsx:35
+#, fuzzy
+#| msgid "Configure network"
+msgid "Configure specialized & network disks"
 msgstr "Seadista võrku"
 
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:117
@@ -442,11 +466,11 @@ msgstr "Kustuta partitsioon"
 msgid "Create account"
 msgstr "Lisa kasutajakonto"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:66
+#: src/components/storage/installation-method/InstallationDestination.jsx:61
 msgid "Currently installed: $0"
 msgstr "Hetkel paigaldatud: $0"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:225
 msgid "Custom"
 msgstr "Kohandatud"
 
@@ -471,7 +495,7 @@ msgstr "Mõnede partitsioonide kustutamine takistaks $0 käivitumist: $1"
 msgid "Description"
 msgstr "Kirjeldus"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:265
+#: src/components/storage/installation-method/InstallationDestination.jsx:253
 msgid "Destination"
 msgstr "Sihtkoht"
 
@@ -488,7 +512,7 @@ msgid "Detected valid storage layout:"
 msgstr "Tuvastasin korrektse andmeruumi jaotuse:"
 
 #: src/components/storage/StorageReview.jsx:246
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:620
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:614
 msgid "Device"
 msgstr "Seade"
 
@@ -496,11 +520,17 @@ msgstr "Seade"
 msgid "Disabled"
 msgstr ""
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:388
+#: src/components/storage/installation-method/ISCSITarget.jsx:117
+#, fuzzy
+#| msgid "Selected Device"
+msgid "Discover iSCSI targets"
+msgstr "Valitud seade"
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:382
 msgid "Duplicate device."
 msgstr "Klooni seade."
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:237
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
 msgid "Duplicate mount point."
 msgstr "Klooni haakepunkt."
 
@@ -711,6 +741,10 @@ msgstr "Töös"
 msgid "Initializing..."
 msgstr "Valmendan..."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:121
+msgid "Initiator name"
+msgstr ""
+
 #: src/components/storage/scenarios/use-free-space/index.js:27
 #: src/components/storage/scenarios/use-configured-storage/index.js:25
 #: src/components/storage/scenarios/use-configured-storage/index.js:39
@@ -753,7 +787,7 @@ msgstr "Paigalduse tüüp"
 msgid "Installing"
 msgstr "Paigaldan"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:311
+#: src/components/storage/installation-method/InstallationDestination.jsx:303
 msgid "Insufficient disk space"
 msgstr "Pole piisavalt kettaruumi"
 
@@ -833,22 +867,20 @@ msgstr "Asukoht"
 msgid "Locked devices"
 msgstr "Lukustatud seadmed"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:184
+#: src/components/storage/installation-method/ISCSITarget.jsx:304
 #: src/components/login/LoginPage.jsx:118
 msgid "Log in"
 msgstr "Logi sisse"
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:266
+msgid "Log in to iSCSI target $0"
+msgstr ""
 
 #: src/components/localization/Keyboard.jsx:124
 #: src/components/localization/Keyboard.jsx:128
 msgid "Make current"
 msgstr "Muuda praeguseks"
-
-#: src/components/storage/mount-point-mapping/index.js:19
-msgid "Manual disk configuration"
-msgstr "Ketta käsitsi seadistamine"
-
-#: src/components/storage/mount-point-mapping/index.js:20
-msgid "Manual disk configuration: Mount point mapping"
-msgstr "Ketta käsitsi seadistamine: haakepunktide vastendamine"
 
 #: src/components/review/Hostname.jsx:111
 msgid "May contain letters, numbers, and dashes."
@@ -866,7 +898,7 @@ msgstr "Keskmine"
 msgid "Metalink"
 msgstr ""
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:314
+#: src/components/storage/installation-method/InstallationDestination.jsx:306
 msgid "Minimum of $0 required"
 msgstr "Vajalik on vähemalt $0"
 
@@ -874,7 +906,7 @@ msgstr "Vajalik on vähemalt $0"
 msgid "Mirrorlist"
 msgstr ""
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:137
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:131
 msgid "Mismatch between parent device and child device reformat selection."
 msgstr "Ülemseadme ja alamseadme ümbervorminduse valik ei ole vastavuses."
 
@@ -884,12 +916,12 @@ msgstr ""
 
 #: src/components/storage/StorageReview.jsx:250
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:222
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:619
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:613
 msgid "Mount point"
 msgstr "Haakepunkt"
 
 #: src/components/storage/scenarios/mount-point-mapping/index.js:23
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:617
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:611
 msgid "Mount point assignment"
 msgstr "Määra haakepunkt"
 
@@ -958,16 +990,16 @@ msgstr "Võrgu lisamooduli töö ebaõnnestus"
 msgid "Next"
 msgstr "Edasi"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:624
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:618
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:162
 msgid "No devices"
 msgstr "Seadmeid pole"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:125
+#: src/components/storage/installation-method/InstallationDestination.jsx:120
 msgid "No disks available"
 msgstr "Kettaid pole saadaval"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:323
+#: src/components/storage/installation-method/InstallationDestination.jsx:315
 msgid "No disks selected"
 msgstr "Ühtegi ketast pole valitud"
 
@@ -1060,6 +1092,13 @@ msgstr "Sellele salasõnale ei vasta mitte ükski lukustatud seade"
 msgid "Passphrases must match"
 msgstr "Salasõnad peavad klappima"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:152
+#: src/components/storage/installation-method/ISCSITarget.jsx:285
+#, fuzzy
+#| msgid "Password: "
+msgid "Password"
+msgstr "Parool: "
+
 #: src/components/installation/InstallationProgress.jsx:277
 msgid "Pending"
 msgstr "Ootel"
@@ -1078,7 +1117,7 @@ msgstr "Palun sisesta PIN-kood"
 msgid "Please report this issue at $0."
 msgstr "teata veast käsitsi"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:326
+#: src/components/storage/installation-method/InstallationDestination.jsx:318
 msgid "Please select at least one disk to continue"
 msgstr "Jätkamiseks palun vali vähemalt üks ketas"
 
@@ -1185,7 +1224,7 @@ msgstr "Vabasta andmeruumi"
 msgid "Reclaim space (required)"
 msgstr "Vabasta andmeruumi (see on nõutav)"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:230
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:224
 msgid "Recommended"
 msgstr "Soovitatav"
 
@@ -1193,8 +1232,8 @@ msgstr "Soovitatav"
 msgid "Recommended partitions:"
 msgstr "Soovituslikud partitsioonid:"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:408
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:621
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:402
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:615
 msgid "Reformat"
 msgstr "Vorminda uuesti"
 
@@ -1209,8 +1248,8 @@ msgstr "Ühendus nurjus"
 msgid "Reinstall Fedora"
 msgstr "Paigalda Fedora uuesti"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:435
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:622
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:429
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:616
 #: src/components/localization/Keyboard.jsx:157
 #: src/components/localization/Keyboard.jsx:161
 msgid "Remove"
@@ -1281,7 +1320,7 @@ msgstr "Teatan veast või probleemist…"
 msgid "Repository URL"
 msgstr ""
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:229
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:223
 msgid "Required"
 msgstr "Vajalik"
 
@@ -1289,11 +1328,11 @@ msgstr "Vajalik"
 msgid "Requirements"
 msgstr "Nõuded"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:116
+#: src/components/storage/installation-method/InstallationDestination.jsx:111
 msgid "Rescan devices"
 msgstr "Skaneeri uuesti seadmeid"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:97
+#: src/components/storage/installation-method/InstallationDestination.jsx:92
 msgid "Rescanning of the disks failed."
 msgstr "Ketaste kordusskaneerimine ei õnnestunud."
 
@@ -1397,12 +1436,12 @@ msgstr ""
 "Taga oma andmete turvalisus kettapõhise krüptimisega. See kehtiks vaid uute "
 "partitsioonide puhul"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:376
+#: src/components/storage/installation-method/InstallationDestination.jsx:368
 msgid "Select"
 msgstr "Vali"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:304
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:338
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:298
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:332
 msgid "Select a device"
 msgstr "Vali seade"
 
@@ -1410,7 +1449,7 @@ msgstr "Vali seade"
 msgid "Select city"
 msgstr "Vali linn"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:359
+#: src/components/storage/installation-method/InstallationDestination.jsx:351
 msgid "Select destination"
 msgstr "Vali sihtobjekt"
 
@@ -1422,7 +1461,7 @@ msgstr "Vali piirkond"
 msgid "Selected (top = current)"
 msgstr "Valitud (ülal = praegune)"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:120
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:114
 msgid "Selected device's format '$0' cannot be reformatted."
 msgstr "Valitud seadme vorming „$0“ on selline, mida ei saa ümbervormindada."
 
@@ -1535,13 +1574,18 @@ msgstr "Pinujälg"
 msgid "Standard partitions"
 msgstr "Laiendatud partitsioon"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:200
+#, fuzzy
+#| msgid "Start VNC"
+msgid "Start discovery"
+msgstr "Käivita VNC"
+
 #: src/components/review/ReviewConfiguration.jsx:303
 msgid "Storage"
 msgstr "Andmeruum"
 
+#: src/components/storage/storage-configuration/index.js:20
 #: src/components/storage/storage-configuration/index.js:21
-#: src/components/storage/storage-configuration/index.js:22
-#: src/components/steps.js:39
 #: src/components/installation/InstallationProgress.jsx:232
 msgid "Storage configuration"
 msgstr "Andmeruumi seadistus"
@@ -1637,6 +1681,12 @@ msgid ""
 msgstr ""
 "Tarkvara paigaldus: tarkvara paigaldamine on lõppenud. Kogus süsteem on nüüd "
 "seadistatud."
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:129
+#, fuzzy
+#| msgid "IP Address"
+msgid "Target IP address"
+msgstr "IP aadress"
 
 #: src/components/app.jsx:177
 msgid "The Anaconda installation has stopped unexpectedly."
@@ -1832,6 +1882,8 @@ msgstr "Kasuta automaatse partitsioneerimise jaoks RAID-seadet"
 msgid "User creation"
 msgstr "Kasutaja lisamine"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:144
+#: src/components/storage/installation-method/ISCSITarget.jsx:277
 #: src/components/users/Accounts.jsx:289
 msgid "User name"
 msgstr "Kasutajanimi"
@@ -1996,6 +2048,12 @@ msgstr "ajutine, kasutab DHCP-d"
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:393
 msgid "undo"
 msgstr "võta tegevus tagasi"
+
+#~ msgid "Manual disk configuration"
+#~ msgstr "Ketta käsitsi seadistamine"
+
+#~ msgid "Manual disk configuration: Mount point mapping"
+#~ msgstr "Ketta käsitsi seadistamine: haakepunktide vastendamine"
 
 #~ msgid "Storage editor is available only in the `Installation method` step."
 #~ msgstr "Andmeruumi haldur on saadaval vaid sammus „Paigaldusmeetod“."
@@ -2359,9 +2417,6 @@ msgstr "võta tegevus tagasi"
 #~ msgid "INSTALLATION SUMMARY"
 #~ msgstr "PAIGALDUSE KOKKUVÕTE"
 
-#~ msgid "IP Address"
-#~ msgstr "IP aadress"
-
 #~ msgid "IPv4 Address"
 #~ msgstr "IPv4 aadress"
 
@@ -2511,9 +2566,6 @@ msgstr "võta tegevus tagasi"
 #~ msgid "Password (confirm): "
 #~ msgstr "Parool (kinnitus): "
 
-#~ msgid "Password: "
-#~ msgstr "Parool: "
-
 #~ msgid "Passwords do not match!"
 #~ msgstr "Paroolid ei klapi!"
 
@@ -2620,11 +2672,6 @@ msgstr "võta tegevus tagasi"
 #~ msgstr "Kiirus"
 
 #~ msgid "Start VNC"
-#~ msgstr "Käivita VNC"
-
-#, fuzzy
-#~| msgid "Start VNC"
-#~ msgid "Start date"
 #~ msgstr "Käivita VNC"
 
 #~ msgid "Starting VNC..."
@@ -2863,11 +2910,6 @@ msgstr "võta tegevus tagasi"
 #~| msgid "Use text mode"
 #~ msgid "Use the "
 #~ msgstr "Kasuta tekstiolekut"
-
-#, fuzzy
-#~| msgid "Selected Device"
-#~ msgid "Discover disks"
-#~ msgstr "Valitud seade"
 
 #, fuzzy
 #~| msgid "No disks selected"
