@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anaconda 35.18\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 19:56+0000\n"
+"POT-Creation-Date: 2026-12-08 13:41+0000\n"
 "PO-Revision-Date: 2023-11-06 12:17+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Frisian <https://translate.fedoraproject.org/projects/"
@@ -20,14 +20,14 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.1.1\n"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:143
-#: src/components/storage/installation-method/InstallationDestination.jsx:280
+#: src/components/storage/installation-method/InstallationDestination.jsx:138
+#: src/components/storage/installation-method/InstallationDestination.jsx:272
 msgid "$0 $1"
 msgstr ""
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:349
-#: src/components/storage/installation-method/InstallationDestination.jsx:163
-#: src/components/storage/installation-method/InstallationDestination.jsx:273
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:343
+#: src/components/storage/installation-method/InstallationDestination.jsx:158
+#: src/components/storage/installation-method/InstallationDestination.jsx:265
 msgid "$0 ($1)"
 msgstr ""
 
@@ -71,21 +71,21 @@ msgstr[1] ""
 msgid "$0 will be deleted"
 msgstr "Der sil gjin brûker oanmakke wurde"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:190
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:184
 msgid "'$0' filesystem cannot be on an encrypted block device"
 msgstr ""
 
-#: src/helpers/storage.js:267
+#: src/helpers/storage.js:302
 #, fuzzy
 msgid "'$0' must be assigned to $1"
 msgstr "{fs} moat op in apparaat stean fan it type {type}"
 
-#: src/helpers/storage.js:270
+#: src/helpers/storage.js:305
 #, fuzzy
 msgid "'$0' must be on a device formatted to '$1'"
 msgstr "{fs} moat op in apparaat stean fan it type {type}"
 
-#: src/helpers/storage.js:261
+#: src/helpers/storage.js:296
 msgid ""
 "'$0' must be on an EFI System Partition. The selected partition uses a FAT "
 "filesystem, but is not marked as an ESP. Set the partition type to EFI "
@@ -131,7 +131,11 @@ msgstr "_Opsjes"
 msgid "Add another server..."
 msgstr "NTP tsjinner tafoegje"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:644
+#: src/components/storage/installation-method/ISCSITarget.jsx:52
+msgid "Add iSCSI target"
+msgstr ""
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:638
 #, fuzzy
 msgid "Add mount"
 msgstr "Yndieling tafoegje"
@@ -213,6 +217,12 @@ msgstr ""
 msgid "Available free space: $0. Installation requires: $1."
 msgstr ""
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:166
+#, fuzzy
+#| msgid "Available regions"
+msgid "Available targets"
+msgstr "Beskikbere regio's"
+
 #: src/components/error/BugzillaReport.jsx:599
 #: src/components/error/BugzillaReport.jsx:624
 #: src/components/AnacondaWizardFooter.jsx:62
@@ -252,9 +262,19 @@ msgid ""
 "issues in order to enhance this work."
 msgstr ""
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:273
+msgid "CHAP credentials for initiator authentication by target"
+msgstr ""
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:140
+msgid "CHAP discovery authentication"
+msgstr ""
+
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:382
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:72
-#: src/components/storage/installation-method/InstallationDestination.jsx:379
+#: src/components/storage/installation-method/InstallationDestination.jsx:371
+#: src/components/storage/installation-method/ISCSITarget.jsx:208
+#: src/components/storage/installation-method/ISCSITarget.jsx:312
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:229
 #: src/components/localization/Keyboard.jsx:282
 #: src/components/error/Error.jsx:163 src/components/review/Hostname.jsx:127
@@ -277,7 +297,7 @@ msgstr "Net genôch frije romte op selektearre skiven."
 msgid "Change"
 msgstr ""
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:351
+#: src/components/storage/installation-method/InstallationDestination.jsx:343
 #, fuzzy
 msgid "Change destination"
 msgstr "om mei de ynstallaasje útein te setten"
@@ -324,7 +344,7 @@ msgstr ""
 msgid "Click 'Next' again to proceed despite these warnings."
 msgstr ""
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:384
+#: src/components/storage/installation-method/InstallationDestination.jsx:376
 #: src/components/storage/installation-method/EncryptedDevices.jsx:181
 #: src/components/network/CockpitNetworkConfiguration.jsx:64
 msgid "Close"
@@ -376,6 +396,12 @@ msgstr "NTP tsjinners ynstelle"
 #| msgid "Configuring storage"
 msgid "Configure network"
 msgstr "Opslach oan it ynstellen"
+
+#: src/components/storage/installation-method/SpecializedDisksSelect.jsx:35
+#, fuzzy
+#| msgid "Specialized & Network Disks"
+msgid "Configure specialized & network disks"
+msgstr "Spesjale & Netwurk Skiven"
 
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:117
 #, fuzzy
@@ -454,13 +480,13 @@ msgstr "Standert Partysje"
 msgid "Create account"
 msgstr "Brûker oanmeitsje"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:66
+#: src/components/storage/installation-method/InstallationDestination.jsx:61
 #, fuzzy
 #| msgid "Current host name: %s\n"
 msgid "Currently installed: $0"
 msgstr "Hjoeddeistige host namme: %s\n"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:225
 msgid "Custom"
 msgstr ""
 
@@ -488,7 +514,7 @@ msgstr ""
 msgid "Description"
 msgstr "om mei de ynstallaasje útein te setten"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:265
+#: src/components/storage/installation-method/InstallationDestination.jsx:253
 #, fuzzy
 msgid "Destination"
 msgstr "om mei de ynstallaasje útein te setten"
@@ -508,7 +534,7 @@ msgid "Detected valid storage layout:"
 msgstr ""
 
 #: src/components/storage/StorageReview.jsx:246
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:620
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:614
 msgid "Device"
 msgstr ""
 
@@ -516,12 +542,16 @@ msgstr ""
 msgid "Disabled"
 msgstr ""
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:388
+#: src/components/storage/installation-method/ISCSITarget.jsx:117
+msgid "Discover iSCSI targets"
+msgstr ""
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:382
 #, fuzzy
 msgid "Duplicate device."
 msgstr "Lokale bewarplakken"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:237
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
 #, fuzzy
 msgid "Duplicate mount point."
 msgstr "Graach in jildich keppelpunt ynfiere."
@@ -740,6 +770,10 @@ msgstr "Avesaasje"
 msgid "Initializing..."
 msgstr "Oan it ynstallearren."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:121
+msgid "Initiator name"
+msgstr ""
+
 #: src/components/storage/scenarios/use-free-space/index.js:27
 #: src/components/storage/scenarios/use-configured-storage/index.js:25
 #: src/components/storage/scenarios/use-configured-storage/index.js:39
@@ -787,7 +821,7 @@ msgstr "Ynstallaasje"
 msgid "Installing"
 msgstr "Oan it ynstallearren."
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:311
+#: src/components/storage/installation-method/InstallationDestination.jsx:303
 msgid "Insufficient disk space"
 msgstr ""
 
@@ -872,24 +906,20 @@ msgstr "_Opsjes"
 msgid "Locked devices"
 msgstr "Nij Apparaat"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:184
+#: src/components/storage/installation-method/ISCSITarget.jsx:304
 #: src/components/login/LoginPage.jsx:118
 msgid "Log in"
+msgstr ""
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:266
+msgid "Log in to iSCSI target $0"
 msgstr ""
 
 #: src/components/localization/Keyboard.jsx:124
 #: src/components/localization/Keyboard.jsx:128
 msgid "Make current"
 msgstr ""
-
-#: src/components/storage/mount-point-mapping/index.js:19
-#, fuzzy
-msgid "Manual disk configuration"
-msgstr "Apparaat konfiguraasje"
-
-#: src/components/storage/mount-point-mapping/index.js:20
-#, fuzzy
-msgid "Manual disk configuration: Mount point mapping"
-msgstr "Apparaat konfiguraasje"
 
 #: src/components/review/Hostname.jsx:111
 msgid "May contain letters, numbers, and dashes."
@@ -908,7 +938,7 @@ msgstr ""
 msgid "Metalink"
 msgstr ""
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:314
+#: src/components/storage/installation-method/InstallationDestination.jsx:306
 msgid "Minimum of $0 required"
 msgstr ""
 
@@ -916,7 +946,7 @@ msgstr ""
 msgid "Mirrorlist"
 msgstr ""
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:137
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:131
 msgid "Mismatch between parent device and child device reformat selection."
 msgstr ""
 
@@ -927,12 +957,12 @@ msgstr "Opslach oan it kontrolearjen..."
 
 #: src/components/storage/StorageReview.jsx:250
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:222
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:619
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:613
 msgid "Mount point"
 msgstr ""
 
 #: src/components/storage/scenarios/mount-point-mapping/index.js:23
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:617
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:611
 msgid "Mount point assignment"
 msgstr ""
 
@@ -1006,19 +1036,19 @@ msgstr "Ynstallaasje"
 msgid "Next"
 msgstr ""
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:624
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:618
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:162
 #, fuzzy
 msgid "No devices"
 msgstr "Nij Apparaat"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:125
+#: src/components/storage/installation-method/InstallationDestination.jsx:120
 #, fuzzy
 #| msgid "not available"
 msgid "No disks available"
 msgstr "net beskikber"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:323
+#: src/components/storage/installation-method/InstallationDestination.jsx:315
 msgid "No disks selected"
 msgstr "Gjin skiven selektearre"
 
@@ -1120,6 +1150,11 @@ msgstr ""
 msgid "Passphrases must match"
 msgstr "De wachtwurdsrigels binne net gelyk."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:152
+#: src/components/storage/installation-method/ISCSITarget.jsx:285
+msgid "Password"
+msgstr "Wachtwurd"
+
 #: src/components/installation/InstallationProgress.jsx:277
 msgid "Pending"
 msgstr ""
@@ -1136,7 +1171,7 @@ msgstr ""
 msgid "Please report this issue at $0."
 msgstr ""
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:326
+#: src/components/storage/installation-method/InstallationDestination.jsx:318
 #, fuzzy
 #| msgid "No disks selected; please select at least one disk to install to."
 msgid "Please select at least one disk to continue"
@@ -1259,7 +1294,7 @@ msgstr "Frije rômte"
 msgid "Reclaim space (required)"
 msgstr ""
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:230
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:224
 msgid "Recommended"
 msgstr ""
 
@@ -1267,8 +1302,8 @@ msgstr ""
 msgid "Recommended partitions:"
 msgstr ""
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:408
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:621
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:402
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:615
 msgid "Reformat"
 msgstr ""
 
@@ -1285,8 +1320,8 @@ msgstr "Registrearre."
 msgid "Reinstall Fedora"
 msgstr "Ynstallearje"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:435
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:622
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:429
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:616
 #: src/components/localization/Keyboard.jsx:157
 #: src/components/localization/Keyboard.jsx:161
 msgid "Remove"
@@ -1352,7 +1387,7 @@ msgstr "status oan it testen..."
 msgid "Repository URL"
 msgstr "Leech"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:229
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:223
 #, fuzzy
 msgid "Required"
 msgstr "Net registrearre."
@@ -1362,12 +1397,12 @@ msgstr "Net registrearre."
 msgid "Requirements"
 msgstr "Net registrearre."
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:116
+#: src/components/storage/installation-method/InstallationDestination.jsx:111
 #, fuzzy
 msgid "Rescan devices"
 msgstr "Tafoegen fan apparaat mislearre."
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:97
+#: src/components/storage/installation-method/InstallationDestination.jsx:92
 msgid "Rescanning of the disks failed."
 msgstr ""
 
@@ -1481,13 +1516,13 @@ msgid ""
 "Secure your data using disk-based encryption. Only applies to new partitions"
 msgstr ""
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:376
+#: src/components/storage/installation-method/InstallationDestination.jsx:368
 #, fuzzy
 msgid "Select"
 msgstr "Tafoegen fan apparaat mislearre."
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:304
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:338
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:298
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:332
 #, fuzzy
 msgid "Select a device"
 msgstr "Tafoegen fan apparaat mislearre."
@@ -1497,7 +1532,7 @@ msgstr "Tafoegen fan apparaat mislearre."
 msgid "Select city"
 msgstr "Tafoegen fan apparaat mislearre."
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:359
+#: src/components/storage/installation-method/InstallationDestination.jsx:351
 #, fuzzy
 msgid "Select destination"
 msgstr "om mei de ynstallaasje útein te setten"
@@ -1511,7 +1546,7 @@ msgstr "om mei de ynstallaasje útein te setten"
 msgid "Selected (top = current)"
 msgstr ""
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:120
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:114
 msgid "Selected device's format '$0' cannot be reformatted."
 msgstr ""
 
@@ -1631,13 +1666,18 @@ msgstr ""
 msgid "Standard partitions"
 msgstr "Standert Partysje"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:200
+#, fuzzy
+#| msgid "Start date"
+msgid "Start discovery"
+msgstr "Start datum"
+
 #: src/components/review/ReviewConfiguration.jsx:303
 msgid "Storage"
 msgstr ""
 
+#: src/components/storage/storage-configuration/index.js:20
 #: src/components/storage/storage-configuration/index.js:21
-#: src/components/storage/storage-configuration/index.js:22
-#: src/components/steps.js:39
 #: src/components/installation/InstallationProgress.jsx:232
 #, fuzzy
 msgid "Storage configuration"
@@ -1731,6 +1771,12 @@ msgid ""
 "System configuration: Software installation complete. The system is now "
 "being configured."
 msgstr ""
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:129
+#, fuzzy
+#| msgid "IP Address"
+msgid "Target IP address"
+msgstr "IP Adres"
 
 #: src/components/app.jsx:177
 msgid "The Anaconda installation has stopped unexpectedly."
@@ -1931,6 +1977,8 @@ msgstr ""
 msgid "User creation"
 msgstr "Oanmeitsjen fan brûker"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:144
+#: src/components/storage/installation-method/ISCSITarget.jsx:277
 #: src/components/users/Accounts.jsx:289
 msgid "User name"
 msgstr "Brûkersnamme"
@@ -2103,6 +2151,14 @@ msgstr ""
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:393
 msgid "undo"
 msgstr ""
+
+#, fuzzy
+#~ msgid "Manual disk configuration"
+#~ msgstr "Apparaat konfiguraasje"
+
+#, fuzzy
+#~ msgid "Manual disk configuration: Mount point mapping"
+#~ msgstr "Apparaat konfiguraasje"
 
 #, fuzzy
 #~| msgid "Configuring installed system"
@@ -2439,9 +2495,6 @@ msgstr ""
 #~ msgid "Auto-detected installation _source"
 #~ msgstr "Ynstallaasje boarne"
 
-#~ msgid "Available regions"
-#~ msgstr "Beskikbere regio's"
-
 #, python-format
 #~ msgid "Available timezones in region %s"
 #~ msgstr "Beskikbere tiidsônen yn regio %s"
@@ -2768,9 +2821,6 @@ msgstr ""
 #~ msgid "INSTALLATION SUMMARY"
 #~ msgstr "YNSTALLAASJE OERSJOCH"
 
-#~ msgid "IP Address"
-#~ msgstr "IP Adres"
-
 #~ msgid "IPv4 Address"
 #~ msgstr "IPv4 Adres"
 
@@ -3032,9 +3082,6 @@ msgstr ""
 #~ msgid "PReP Boot Partition"
 #~ msgstr "PReP Opstart Partysje"
 
-#~ msgid "Password"
-#~ msgstr "Wachtwurd"
-
 #~ msgid "Password (confirm): "
 #~ msgstr "Wachtwurd (befêstigje): "
 
@@ -3264,14 +3311,8 @@ msgstr ""
 #~ msgid "Some packages, groups or modules are missing."
 #~ msgstr "Guon pakketten, groepen as modulen binne net te finen."
 
-#~ msgid "Specialized & Network Disks"
-#~ msgstr "Spesjale & Netwurk Skiven"
-
 #~ msgid "Start VNC"
 #~ msgstr "VNC Starte"
-
-#~ msgid "Start date"
-#~ msgstr "Start datum"
 
 #~ msgid "Starting VNC..."
 #~ msgstr "VNC oan it starten..."

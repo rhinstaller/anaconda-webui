@@ -29,9 +29,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anaconda 32.22\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 19:56+0000\n"
-"PO-Revision-Date: 2026-11-28 10:54+0000\n"
-"Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
+"POT-Creation-Date: 2026-12-08 13:41+0000\n"
+"PO-Revision-Date: 2026-12-04 11:20+0000\n"
+"Last-Translator: Luna Jernberg <droidbittin@gmail.com>\n"
 "Language-Team: Swedish <https://translate.fedoraproject.org/projects/"
 "anaconda-webui/anaconda-webui/sv/>\n"
 "Language: sv\n"
@@ -39,16 +39,16 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.2\n"
+"X-Generator: Weblate 2026.12\n"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:143
-#: src/components/storage/installation-method/InstallationDestination.jsx:280
+#: src/components/storage/installation-method/InstallationDestination.jsx:138
+#: src/components/storage/installation-method/InstallationDestination.jsx:272
 msgid "$0 $1"
 msgstr "$0 $1"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:349
-#: src/components/storage/installation-method/InstallationDestination.jsx:163
-#: src/components/storage/installation-method/InstallationDestination.jsx:273
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:343
+#: src/components/storage/installation-method/InstallationDestination.jsx:158
+#: src/components/storage/installation-method/InstallationDestination.jsx:265
 msgid "$0 ($1)"
 msgstr "$0 ($1)"
 
@@ -91,19 +91,19 @@ msgstr[1] "$0 varningar"
 msgid "$0 will be deleted"
 msgstr "$0 kommer att raderas"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:190
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:184
 msgid "'$0' filesystem cannot be on an encrypted block device"
 msgstr "'$0' filsystem kan inte vara på en krypterad block-enhet"
 
-#: src/helpers/storage.js:267
+#: src/helpers/storage.js:302
 msgid "'$0' must be assigned to $1"
 msgstr "\"$0\" måste vara tilldelad till \"$1\""
 
-#: src/helpers/storage.js:270
+#: src/helpers/storage.js:305
 msgid "'$0' must be on a device formatted to '$1'"
 msgstr "\"$0\" måste vara på en enhet som är formaterad till \"$1\""
 
-#: src/helpers/storage.js:261
+#: src/helpers/storage.js:296
 msgid ""
 "'$0' must be on an EFI System Partition. The selected partition uses a FAT "
 "filesystem, but is not marked as an ESP. Set the partition type to EFI "
@@ -149,7 +149,11 @@ msgstr "Åtgärder"
 msgid "Add another server..."
 msgstr "Lägg en annan server..."
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:644
+#: src/components/storage/installation-method/ISCSITarget.jsx:52
+msgid "Add iSCSI target"
+msgstr "Lägg till iSCSI-mål"
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:638
 msgid "Add mount"
 msgstr "Lägg till montering"
 
@@ -226,6 +230,10 @@ msgstr "Ställ in tidszon automatiskt"
 msgid "Available free space: $0. Installation requires: $1."
 msgstr "Tillgängligt fritt utrymme: $0. Installationen behöver: $1."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:166
+msgid "Available targets"
+msgstr "Tillgängliga mål"
+
 #: src/components/error/BugzillaReport.jsx:599
 #: src/components/error/BugzillaReport.jsx:624
 #: src/components/AnacondaWizardFooter.jsx:62
@@ -269,9 +277,19 @@ msgstr ""
 "för test- och utvecklingssyften och är villig att rapportera eventuella "
 "buggar eller problem för att förbättra detta arbete."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:273
+msgid "CHAP credentials for initiator authentication by target"
+msgstr "CHAP-autentiseringsuppgifter för initierareautentisering per mål"
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:140
+msgid "CHAP discovery authentication"
+msgstr "CHAP-identifieringsautentisering"
+
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:382
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:72
-#: src/components/storage/installation-method/InstallationDestination.jsx:379
+#: src/components/storage/installation-method/InstallationDestination.jsx:371
+#: src/components/storage/installation-method/ISCSITarget.jsx:208
+#: src/components/storage/installation-method/ISCSITarget.jsx:312
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:229
 #: src/components/localization/Keyboard.jsx:282
 #: src/components/error/Error.jsx:163 src/components/review/Hostname.jsx:127
@@ -292,7 +310,7 @@ msgstr "Det går inte att skapa denna layout på de valda diskarna"
 msgid "Change"
 msgstr "Ändra"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:351
+#: src/components/storage/installation-method/InstallationDestination.jsx:343
 msgid "Change destination"
 msgstr "Ändra destination"
 
@@ -335,7 +353,7 @@ msgstr "Rensa sökning"
 msgid "Click 'Next' again to proceed despite these warnings."
 msgstr "Klicka på 'Nästa' igen för att fortsätta oavsett dessa varningar."
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:384
+#: src/components/storage/installation-method/InstallationDestination.jsx:376
 #: src/components/storage/installation-method/EncryptedDevices.jsx:181
 #: src/components/network/CockpitNetworkConfiguration.jsx:64
 msgid "Close"
@@ -378,6 +396,10 @@ msgstr "Konfigurera anpassade NTP-servrar"
 #: src/components/network/CockpitNetworkConfiguration.jsx:40
 msgid "Configure network"
 msgstr "Konfigurera nätverk"
+
+#: src/components/storage/installation-method/SpecializedDisksSelect.jsx:35
+msgid "Configure specialized & network disks"
+msgstr "Konfigurera specialiserade & nätverksdiskar"
 
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:117
 msgid "Configure storage"
@@ -437,11 +459,11 @@ msgstr "Skapa en växlingspartition"
 msgid "Create account"
 msgstr "Skapa konto"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:66
+#: src/components/storage/installation-method/InstallationDestination.jsx:61
 msgid "Currently installed: $0"
 msgstr "Nuvarande installerat: $0"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:225
 msgid "Custom"
 msgstr "Anpassad"
 
@@ -466,7 +488,7 @@ msgstr "Att radera vissa partitioner kan hindra $0 från att starta: $1"
 msgid "Description"
 msgstr "Beskrivning"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:265
+#: src/components/storage/installation-method/InstallationDestination.jsx:253
 msgid "Destination"
 msgstr "Destination"
 
@@ -483,7 +505,7 @@ msgid "Detected valid storage layout:"
 msgstr "Upptäckt giltig lagringslayout:"
 
 #: src/components/storage/StorageReview.jsx:246
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:620
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:614
 msgid "Device"
 msgstr "Enhet"
 
@@ -491,11 +513,15 @@ msgstr "Enhet"
 msgid "Disabled"
 msgstr "Avaktiverad"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:388
+#: src/components/storage/installation-method/ISCSITarget.jsx:117
+msgid "Discover iSCSI targets"
+msgstr "Upptäck iSCSI mål"
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:382
 msgid "Duplicate device."
 msgstr "Duplicera enhet."
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:237
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
 msgid "Duplicate mount point."
 msgstr "Duplicera monteringspunkt."
 
@@ -702,6 +728,10 @@ msgstr "Pågående"
 msgid "Initializing..."
 msgstr "Initialiserar..."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:121
+msgid "Initiator name"
+msgstr "Initierarnamn"
+
 #: src/components/storage/scenarios/use-free-space/index.js:27
 #: src/components/storage/scenarios/use-configured-storage/index.js:25
 #: src/components/storage/scenarios/use-configured-storage/index.js:39
@@ -742,7 +772,7 @@ msgstr "Installationstyp"
 msgid "Installing"
 msgstr "Installerar"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:311
+#: src/components/storage/installation-method/InstallationDestination.jsx:303
 msgid "Insufficient disk space"
 msgstr "Inte tillräckligt med diskutrymme"
 
@@ -821,22 +851,20 @@ msgstr "Plats"
 msgid "Locked devices"
 msgstr "Upplåsta enheter"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:184
+#: src/components/storage/installation-method/ISCSITarget.jsx:304
 #: src/components/login/LoginPage.jsx:118
 msgid "Log in"
 msgstr "Logga in"
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:266
+msgid "Log in to iSCSI target $0"
+msgstr "Logga in till iSCSI mål $0"
 
 #: src/components/localization/Keyboard.jsx:124
 #: src/components/localization/Keyboard.jsx:128
 msgid "Make current"
 msgstr "Gör nuvarande"
-
-#: src/components/storage/mount-point-mapping/index.js:19
-msgid "Manual disk configuration"
-msgstr "Manuell diskkonfiguration"
-
-#: src/components/storage/mount-point-mapping/index.js:20
-msgid "Manual disk configuration: Mount point mapping"
-msgstr "Manuell diskkonfiguration: Mappning av monteringspunkter"
 
 #: src/components/review/Hostname.jsx:111
 msgid "May contain letters, numbers, and dashes."
@@ -854,7 +882,7 @@ msgstr "Medium"
 msgid "Metalink"
 msgstr "Metalänk"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:314
+#: src/components/storage/installation-method/InstallationDestination.jsx:306
 msgid "Minimum of $0 required"
 msgstr "Minst $0 krävs"
 
@@ -862,7 +890,7 @@ msgstr "Minst $0 krävs"
 msgid "Mirrorlist"
 msgstr "Spegellista"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:137
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:131
 msgid "Mismatch between parent device and child device reformat selection."
 msgstr ""
 "Felaktig överensstämmelse mellan överordnad enhet och underordnad enhet vid "
@@ -874,12 +902,12 @@ msgstr "Modern lagringspoolning"
 
 #: src/components/storage/StorageReview.jsx:250
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:222
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:619
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:613
 msgid "Mount point"
 msgstr "Monteringspunkt"
 
 #: src/components/storage/scenarios/mount-point-mapping/index.js:23
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:617
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:611
 msgid "Mount point assignment"
 msgstr "Monteringspunkt tilldelning"
 
@@ -948,16 +976,16 @@ msgstr "Nätverks insticksmodul misslyckades"
 msgid "Next"
 msgstr "Nästa"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:624
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:618
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:162
 msgid "No devices"
 msgstr "Inga enheter"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:125
+#: src/components/storage/installation-method/InstallationDestination.jsx:120
 msgid "No disks available"
 msgstr "Inga diskar tillgängliga"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:323
+#: src/components/storage/installation-method/InstallationDestination.jsx:315
 msgid "No disks selected"
 msgstr "Inga diskar valda"
 
@@ -1046,6 +1074,11 @@ msgstr "Lösenfrasen matchade inte någon låst enhet"
 msgid "Passphrases must match"
 msgstr "Lösenfraserna måste matcha varandra"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:152
+#: src/components/storage/installation-method/ISCSITarget.jsx:285
+msgid "Password"
+msgstr "Lösenord"
+
 #: src/components/installation/InstallationProgress.jsx:277
 msgid "Pending"
 msgstr "Väntande"
@@ -1062,7 +1095,7 @@ msgstr "Ange en PIN-kod"
 msgid "Please report this issue at $0."
 msgstr "Vänligen rapportera detta problemet på $0."
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:326
+#: src/components/storage/installation-method/InstallationDestination.jsx:318
 msgid "Please select at least one disk to continue"
 msgstr "Välj minst en disk för att fortsätta"
 
@@ -1170,7 +1203,7 @@ msgstr "Återvinn utrymme"
 msgid "Reclaim space (required)"
 msgstr "Återvinn utrymme (nödvändigt)"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:230
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:224
 msgid "Recommended"
 msgstr "Rekommenderad"
 
@@ -1178,8 +1211,8 @@ msgstr "Rekommenderad"
 msgid "Recommended partitions:"
 msgstr "Rekommenderade partitioner:"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:408
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:621
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:402
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:615
 msgid "Reformat"
 msgstr "Formatera om"
 
@@ -1192,8 +1225,8 @@ msgstr "Registrerat"
 msgid "Reinstall Fedora"
 msgstr "Installera om Fedora"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:435
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:622
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:429
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:616
 #: src/components/localization/Keyboard.jsx:157
 #: src/components/localization/Keyboard.jsx:161
 msgid "Remove"
@@ -1262,7 +1295,7 @@ msgstr "Rapporterar problem..."
 msgid "Repository URL"
 msgstr "Förråds-URL"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:229
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:223
 msgid "Required"
 msgstr "Krävs"
 
@@ -1270,11 +1303,11 @@ msgstr "Krävs"
 msgid "Requirements"
 msgstr "Krav"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:116
+#: src/components/storage/installation-method/InstallationDestination.jsx:111
 msgid "Rescan devices"
 msgstr "Skanna enheter på nytt"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:97
+#: src/components/storage/installation-method/InstallationDestination.jsx:92
 msgid "Rescanning of the disks failed."
 msgstr "Omsökning av diskarna misslyckades."
 
@@ -1376,12 +1409,12 @@ msgstr ""
 "Säkra din data med hjälp av diskbaserad kryptering. Gäller endast nya "
 "partitioner"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:376
+#: src/components/storage/installation-method/InstallationDestination.jsx:368
 msgid "Select"
 msgstr "Välj"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:304
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:338
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:298
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:332
 msgid "Select a device"
 msgstr "Välj en enhet"
 
@@ -1389,7 +1422,7 @@ msgstr "Välj en enhet"
 msgid "Select city"
 msgstr "Välj stad"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:359
+#: src/components/storage/installation-method/InstallationDestination.jsx:351
 msgid "Select destination"
 msgstr "Välj destination"
 
@@ -1401,7 +1434,7 @@ msgstr "Välj region"
 msgid "Selected (top = current)"
 msgstr "Vald (överst = nuvarande)"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:120
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:114
 msgid "Selected device's format '$0' cannot be reformatted."
 msgstr "Den valda enhetens format '$0' kan inte formateras om."
 
@@ -1513,13 +1546,16 @@ msgstr "Stackspår"
 msgid "Standard partitions"
 msgstr "Standardpartitioner"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:200
+msgid "Start discovery"
+msgstr "Starta upptäckt"
+
 #: src/components/review/ReviewConfiguration.jsx:303
 msgid "Storage"
 msgstr "Lagring"
 
+#: src/components/storage/storage-configuration/index.js:20
 #: src/components/storage/storage-configuration/index.js:21
-#: src/components/storage/storage-configuration/index.js:22
-#: src/components/steps.js:39
 #: src/components/installation/InstallationProgress.jsx:232
 msgid "Storage configuration"
 msgstr "Lagringskonfiguration"
@@ -1608,6 +1644,10 @@ msgid ""
 msgstr ""
 "Systemkonfiguration: Programvaruinstallationen är klar. Systemet håller nu "
 "på att konfigureras."
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:129
+msgid "Target IP address"
+msgstr "Mål IP-adress"
 
 #: src/components/app.jsx:177
 msgid "The Anaconda installation has stopped unexpectedly."
@@ -1804,6 +1844,8 @@ msgstr "Använd RAID-enheten för automatisk partitionering"
 msgid "User creation"
 msgstr "Skapande av användare"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:144
+#: src/components/storage/installation-method/ISCSITarget.jsx:277
 #: src/components/users/Accounts.jsx:289
 msgid "User name"
 msgstr "Användarnamn"
@@ -1971,6 +2013,12 @@ msgstr "obeständigt, kommer att använda DHCP"
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:393
 msgid "undo"
 msgstr "ångra"
+
+#~ msgid "Manual disk configuration"
+#~ msgstr "Manuell diskkonfiguration"
+
+#~ msgid "Manual disk configuration: Mount point mapping"
+#~ msgstr "Manuell diskkonfiguration: Mappning av monteringspunkter"
 
 #~ msgid "Storage editor is available only in the `Installation method` step."
 #~ msgstr ""
@@ -2776,10 +2824,6 @@ msgstr "ångra"
 #~ msgid "Add Specialized Disk"
 #~ msgstr "Lägg till en specialiserad disk"
 
-#~ msgctxt "GUI|Installation Destination|Filter"
-#~ msgid "Add _iSCSI Target..."
-#~ msgstr "Lägg till _iSCSI-mål …"
-
 #~ msgid "Add a new mount point."
 #~ msgstr "Lägg till en ny monteringspunkt."
 
@@ -2952,9 +2996,6 @@ msgstr "ångra"
 
 #~ msgid "Automatic partitioning selected"
 #~ msgstr "Automatisk partitionering vald"
-
-#~ msgid "Available locales"
-#~ msgstr "Tillgängliga lokaler"
 
 #~ msgid "Available regions"
 #~ msgstr "Tillgängliga regioner"
@@ -4380,9 +4421,6 @@ msgstr "ångra"
 #~ msgid "No *.iso files found in device root folder"
 #~ msgstr "Inga *.iso-filer funna i enhetens rotkatalog"
 
-#~ msgid "No credentials (discovery authentication disabled)"
-#~ msgstr "Inga kreditiv (upptäcktsautentisering avaktiverat)"
-
 #~ msgctxt "GUI|Advanced Storage|NVDIM"
 #~ msgid "No device to be reconfigured selected."
 #~ msgstr "Ingen enhetet att rekonfigureras vald."
@@ -4595,9 +4633,6 @@ msgstr "ångra"
 #~ msgstr ""
 #~ "Lösenfras som angivits i kommandot {} är för kort i FIPS läge. Använd "
 #~ "minst {} tecken."
-
-#~ msgid "Password"
-#~ msgstr "Lösenord"
 
 #~ msgid "Password (confirm): "
 #~ msgstr "Lösenord (bekräfta): "
@@ -5368,9 +5403,6 @@ msgstr "ångra"
 
 #~ msgid "Source changed - please verify"
 #~ msgstr "Källan ändrad- var god bekräfta"
-
-#~ msgid "Specialized & Network Disks"
-#~ msgstr "Specialiserade & nätverksdiskar"
 
 #~ msgid "Specify Repo Options"
 #~ msgstr "Ange förrådsalternativ"
@@ -7065,10 +7097,6 @@ msgstr "ångra"
 #~ msgid "_Discard All Changes"
 #~ msgstr "_Kasta alla ändringar"
 
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "_Discovery Authentication Type:"
-#~ msgstr "_Upptäck autentiseringstyp:"
-
 #~ msgctxt "GUI|Selected Disks Dialog"
 #~ msgid "_Do not install boot loader"
 #~ msgstr "_Installera inte något startprogram"
@@ -7462,10 +7490,6 @@ msgstr "ångra"
 #~ msgid "_Source:"
 #~ msgstr "_Källa:"
 
-#~ msgctxt "GUI|Advanced Storage|DASD|Configure"
-#~ msgid "_Start Discovery"
-#~ msgstr "_Starta sökandet"
-
 #~ msgctxt "GUI|Advanced Storage|iSCSI|Configure|Start"
 #~ msgid "_Start Discovery"
 #~ msgstr "_Starta sökandet"
@@ -7477,10 +7501,6 @@ msgstr "ångra"
 #~ msgctxt "GUI|Network|Wireless"
 #~ msgid "_Stop Hotspot..."
 #~ msgstr "_Stoppa hotspot …"
-
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "_Target IP Address:"
-#~ msgstr "_Mål-IP-adress:"
 
 #~ msgctxt "GUI|Installation Destination|Filter|Search|Port Target LUN"
 #~ msgid "_Target:"
@@ -7609,10 +7629,6 @@ msgstr "ångra"
 
 #~ msgid "http:// or https:// or ftp://"
 #~ msgstr "http:// eller https:// eller ftp://"
-
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "iSCSI _Initiator Name:"
-#~ msgstr "iSCSI-_initierarnamn:"
 
 #~ msgid ""
 #~ "iscsi --iface must be specified (binding used) either for all targets or "
@@ -8083,9 +8099,6 @@ msgstr "ångra"
 
 #~ msgid "Boot loader installation"
 #~ msgstr "Installation av startladdare"
-
-#~ msgid "Discover disks"
-#~ msgstr "Upptäck diskar"
 
 #~ msgid ""
 #~ "Select the language you would like to use. This language will also be "

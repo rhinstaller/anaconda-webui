@@ -63,7 +63,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anaconda 32.22\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 19:56+0000\n"
+"POT-Creation-Date: 2026-12-08 13:41+0000\n"
 "PO-Revision-Date: 2026-02-03 04:28+0000\n"
 "Last-Translator: Yoshiaki Ishii "
 "<zouforestyoppy@users.noreply.translate.fedoraproject.org>\n"
@@ -76,14 +76,14 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 5.15.2\n"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:143
-#: src/components/storage/installation-method/InstallationDestination.jsx:280
+#: src/components/storage/installation-method/InstallationDestination.jsx:138
+#: src/components/storage/installation-method/InstallationDestination.jsx:272
 msgid "$0 $1"
 msgstr "$0 $1"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:349
-#: src/components/storage/installation-method/InstallationDestination.jsx:163
-#: src/components/storage/installation-method/InstallationDestination.jsx:273
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:343
+#: src/components/storage/installation-method/InstallationDestination.jsx:158
+#: src/components/storage/installation-method/InstallationDestination.jsx:265
 msgid "$0 ($1)"
 msgstr "$0 ($1)"
 
@@ -125,22 +125,22 @@ msgstr[0] ""
 msgid "$0 will be deleted"
 msgstr "$0 は削除されます"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:190
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:184
 msgid "'$0' filesystem cannot be on an encrypted block device"
 msgstr ""
 "ファイルシステム '$0' は、暗号化ブロックデバイス上に置くことができません"
 
-#: src/helpers/storage.js:267
+#: src/helpers/storage.js:302
 #, fuzzy
 #| msgid "'$0' must be on a device formatted to '$1'"
 msgid "'$0' must be assigned to $1"
 msgstr "'$0' は、'$1' にフォーマットされたデバイス上でなければなりません"
 
-#: src/helpers/storage.js:270
+#: src/helpers/storage.js:305
 msgid "'$0' must be on a device formatted to '$1'"
 msgstr "'$0' は、'$1' にフォーマットされたデバイス上でなければなりません"
 
-#: src/helpers/storage.js:261
+#: src/helpers/storage.js:296
 msgid ""
 "'$0' must be on an EFI System Partition. The selected partition uses a FAT "
 "filesystem, but is not marked as an ESP. Set the partition type to EFI "
@@ -181,7 +181,14 @@ msgstr "アクション"
 msgid "Add another server..."
 msgstr "他のサーバーの追加..."
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:644
+#: src/components/storage/installation-method/ISCSITarget.jsx:52
+#, fuzzy
+#| msgctxt "GUI|Installation Destination|Filter"
+#| msgid "Add _iSCSI Target..."
+msgid "Add iSCSI target"
+msgstr "iSCSI ターゲットを追加(_I)..."
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:638
 msgid "Add mount"
 msgstr "マウントの追加"
 
@@ -269,6 +276,12 @@ msgstr "タイムゾーンの自動設定"
 msgid "Available free space: $0. Installation requires: $1."
 msgstr "利用可能な空き領域: $0。 インストールに必要な領域: $1。"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:166
+#, fuzzy
+#| msgid "Available locales"
+msgid "Available targets"
+msgstr "使用可能なロケール"
+
 #: src/components/error/BugzillaReport.jsx:599
 #: src/components/error/BugzillaReport.jsx:624
 #: src/components/AnacondaWizardFooter.jsx:62
@@ -312,9 +325,24 @@ msgstr ""
 "用して、このソフトウェアを強化するためにバグや問題を率先して報告するものとし"
 "ます。"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:273
+#, fuzzy
+#| msgid "No credentials (discovery authentication disabled)"
+msgid "CHAP credentials for initiator authentication by target"
+msgstr "証明書なし (検索認証が無効)"
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:140
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|iSCSI|Configure"
+#| msgid "_Discovery Authentication Type:"
+msgid "CHAP discovery authentication"
+msgstr "検索認証のタイプ(_D):"
+
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:382
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:72
-#: src/components/storage/installation-method/InstallationDestination.jsx:379
+#: src/components/storage/installation-method/InstallationDestination.jsx:371
+#: src/components/storage/installation-method/ISCSITarget.jsx:208
+#: src/components/storage/installation-method/ISCSITarget.jsx:312
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:229
 #: src/components/localization/Keyboard.jsx:282
 #: src/components/error/Error.jsx:163 src/components/review/Hostname.jsx:127
@@ -339,7 +367,7 @@ msgstr "選択したディスクには十分な空き領域がありません。
 msgid "Change"
 msgstr "変更"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:351
+#: src/components/storage/installation-method/InstallationDestination.jsx:343
 msgid "Change destination"
 msgstr "インストール先を変更"
 
@@ -386,7 +414,7 @@ msgstr "入力した値をクリアします"
 msgid "Click 'Next' again to proceed despite these warnings."
 msgstr "'Next' を再度押し、警告を無視して実行する。"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:384
+#: src/components/storage/installation-method/InstallationDestination.jsx:376
 #: src/components/storage/installation-method/EncryptedDevices.jsx:181
 #: src/components/network/CockpitNetworkConfiguration.jsx:64
 msgid "Close"
@@ -436,6 +464,12 @@ msgstr "カスタム NTP サーバーの設定"
 #| msgid "Configure storage"
 msgid "Configure network"
 msgstr "ストレージの設定"
+
+#: src/components/storage/installation-method/SpecializedDisksSelect.jsx:35
+#, fuzzy
+#| msgid "Specialized & Network Disks"
+msgid "Configure specialized & network disks"
+msgstr "特殊なディスクおよびネットワークディスク"
 
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:117
 msgid "Configure storage"
@@ -507,11 +541,11 @@ msgstr "推奨されるパーティション:"
 msgid "Create account"
 msgstr "アカウントを作成"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:66
+#: src/components/storage/installation-method/InstallationDestination.jsx:61
 msgid "Currently installed: $0"
 msgstr "インストール済み: $0"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:225
 msgid "Custom"
 msgstr "カスタム"
 
@@ -538,7 +572,7 @@ msgstr ""
 msgid "Description"
 msgstr "説明"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:265
+#: src/components/storage/installation-method/InstallationDestination.jsx:253
 msgid "Destination"
 msgstr "インストール先"
 
@@ -557,7 +591,7 @@ msgid "Detected valid storage layout:"
 msgstr "有効なストレージ構成が見つかりました:"
 
 #: src/components/storage/StorageReview.jsx:246
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:620
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:614
 msgid "Device"
 msgstr "デバイス"
 
@@ -565,11 +599,17 @@ msgstr "デバイス"
 msgid "Disabled"
 msgstr "無効"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:388
+#: src/components/storage/installation-method/ISCSITarget.jsx:117
+#, fuzzy
+#| msgid "Discover disks"
+msgid "Discover iSCSI targets"
+msgstr "ディスクの検出"
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:382
 msgid "Duplicate device."
 msgstr "重複されたデバイスです。"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:237
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
 msgid "Duplicate mount point."
 msgstr "重複されたマウントポイントです。"
 
@@ -773,6 +813,13 @@ msgstr "進行中"
 msgid "Initializing..."
 msgstr "初期化中..."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:121
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|iSCSI|Configure"
+#| msgid "iSCSI _Initiator Name:"
+msgid "Initiator name"
+msgstr "iSCSIイニシエーター名(_I):"
+
 #: src/components/storage/scenarios/use-free-space/index.js:27
 #: src/components/storage/scenarios/use-configured-storage/index.js:25
 #: src/components/storage/scenarios/use-configured-storage/index.js:39
@@ -815,7 +862,7 @@ msgstr "インストールタイプ"
 msgid "Installing"
 msgstr "インストール中"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:311
+#: src/components/storage/installation-method/InstallationDestination.jsx:303
 msgid "Insufficient disk space"
 msgstr ""
 
@@ -895,6 +942,8 @@ msgstr "場所"
 msgid "Locked devices"
 msgstr "ロックされたデバイス"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:184
+#: src/components/storage/installation-method/ISCSITarget.jsx:304
 #: src/components/login/LoginPage.jsx:118
 #, fuzzy
 #| msgctxt "GUI|Advanced Storage|iSCSI|Login|Login"
@@ -902,18 +951,14 @@ msgstr "ロックされたデバイス"
 msgid "Log in"
 msgstr "ログイン(_L)"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:266
+msgid "Log in to iSCSI target $0"
+msgstr ""
+
 #: src/components/localization/Keyboard.jsx:124
 #: src/components/localization/Keyboard.jsx:128
 msgid "Make current"
 msgstr ""
-
-#: src/components/storage/mount-point-mapping/index.js:19
-msgid "Manual disk configuration"
-msgstr "手動のディスク構成"
-
-#: src/components/storage/mount-point-mapping/index.js:20
-msgid "Manual disk configuration: Mount point mapping"
-msgstr "手動のディスク構成: マウントポイントの割り当て"
 
 #: src/components/review/Hostname.jsx:111
 msgid "May contain letters, numbers, and dashes."
@@ -931,7 +976,7 @@ msgstr "まあまあ"
 msgid "Metalink"
 msgstr "メタリンク"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:314
+#: src/components/storage/installation-method/InstallationDestination.jsx:306
 msgid "Minimum of $0 required"
 msgstr ""
 
@@ -939,7 +984,7 @@ msgstr ""
 msgid "Mirrorlist"
 msgstr "mirrorlist"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:137
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:131
 msgid "Mismatch between parent device and child device reformat selection."
 msgstr "親デバイスと子デバイスの再フォーマットの選択が一致していません。"
 
@@ -951,12 +996,12 @@ msgstr "変更されたストレージ"
 
 #: src/components/storage/StorageReview.jsx:250
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:222
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:619
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:613
 msgid "Mount point"
 msgstr "マウントポイント"
 
 #: src/components/storage/scenarios/mount-point-mapping/index.js:23
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:617
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:611
 msgid "Mount point assignment"
 msgstr "マウントポイントの割り当て"
 
@@ -1030,16 +1075,16 @@ msgstr "ストレージプラグインが失敗しました"
 msgid "Next"
 msgstr "次へ"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:624
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:618
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:162
 msgid "No devices"
 msgstr "デバイスがありません"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:125
+#: src/components/storage/installation-method/InstallationDestination.jsx:120
 msgid "No disks available"
 msgstr "利用可能なディスクがありません"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:323
+#: src/components/storage/installation-method/InstallationDestination.jsx:315
 msgid "No disks selected"
 msgstr "ディスクが選択されていません"
 
@@ -1131,6 +1176,11 @@ msgstr "パスフレーズがロックされたデバイスのどれとも一致
 msgid "Passphrases must match"
 msgstr "パスワードは一致する必要があります"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:152
+#: src/components/storage/installation-method/ISCSITarget.jsx:285
+msgid "Password"
+msgstr "パスワード"
+
 #: src/components/installation/InstallationProgress.jsx:277
 msgid "Pending"
 msgstr "保留中"
@@ -1149,7 +1199,7 @@ msgstr "有効な名前を入力してください。"
 msgid "Please report this issue at $0."
 msgstr ""
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:326
+#: src/components/storage/installation-method/InstallationDestination.jsx:318
 msgid "Please select at least one disk to continue"
 msgstr "続行するには少なくともディスクを 1 つ選択してください"
 
@@ -1264,7 +1314,7 @@ msgstr "領域の再利用"
 msgid "Reclaim space (required)"
 msgstr "領域の再利用 (必須)"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:230
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:224
 msgid "Recommended"
 msgstr "推奨"
 
@@ -1272,8 +1322,8 @@ msgstr "推奨"
 msgid "Recommended partitions:"
 msgstr "推奨されるパーティション:"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:408
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:621
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:402
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:615
 msgid "Reformat"
 msgstr "再フォーマット"
 
@@ -1288,8 +1338,8 @@ msgstr "登録済み。"
 msgid "Reinstall Fedora"
 msgstr "Fedora を再インストールする"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:435
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:622
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:429
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:616
 #: src/components/localization/Keyboard.jsx:157
 #: src/components/localization/Keyboard.jsx:161
 msgid "Remove"
@@ -1355,7 +1405,7 @@ msgstr "Issueを報告中..."
 msgid "Repository URL"
 msgstr "リポジトリーURL"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:229
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:223
 msgid "Required"
 msgstr "必要です"
 
@@ -1363,11 +1413,11 @@ msgstr "必要です"
 msgid "Requirements"
 msgstr "必要条件"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:116
+#: src/components/storage/installation-method/InstallationDestination.jsx:111
 msgid "Rescan devices"
 msgstr "デバイスの再スキャン"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:97
+#: src/components/storage/installation-method/InstallationDestination.jsx:92
 msgid "Rescanning of the disks failed."
 msgstr "ディスクの再スキャンに失敗しました。"
 
@@ -1477,12 +1527,12 @@ msgstr ""
 "ディスクベースの暗号化でデータを保護します。新規パーティションにのみ適用され"
 "ます"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:376
+#: src/components/storage/installation-method/InstallationDestination.jsx:368
 msgid "Select"
 msgstr "選択"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:304
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:338
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:298
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:332
 msgid "Select a device"
 msgstr "デバイスを選択する"
 
@@ -1492,7 +1542,7 @@ msgstr "デバイスを選択する"
 msgid "Select city"
 msgstr "選択"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:359
+#: src/components/storage/installation-method/InstallationDestination.jsx:351
 msgid "Select destination"
 msgstr "インストール先を選択"
 
@@ -1506,7 +1556,7 @@ msgstr "地域の選択"
 msgid "Selected (top = current)"
 msgstr "選択されたレイアウト"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:120
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:114
 msgid "Selected device's format '$0' cannot be reformatted."
 msgstr "選択したデバイスのフォーマット '$0' は再フォーマットできません。"
 
@@ -1628,13 +1678,19 @@ msgstr ""
 msgid "Standard partitions"
 msgstr "標準パーティション"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:200
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|DASD|Configure"
+#| msgid "_Start Discovery"
+msgid "Start discovery"
+msgstr "検索を開始(_S)"
+
 #: src/components/review/ReviewConfiguration.jsx:303
 msgid "Storage"
 msgstr "ストレージ"
 
+#: src/components/storage/storage-configuration/index.js:20
 #: src/components/storage/storage-configuration/index.js:21
-#: src/components/storage/storage-configuration/index.js:22
-#: src/components/steps.js:39
 #: src/components/installation/InstallationProgress.jsx:232
 msgid "Storage configuration"
 msgstr "ストレージの設定"
@@ -1730,6 +1786,13 @@ msgid ""
 msgstr ""
 "システムの構成: ソフトウェアのインストールが完了しました。 現在システムを構成"
 "中です。"
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:129
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|iSCSI|Configure"
+#| msgid "_Target IP Address:"
+msgid "Target IP address"
+msgstr "ターゲットIP アドレス(_T):"
 
 #: src/components/app.jsx:177
 #, fuzzy
@@ -1934,6 +1997,8 @@ msgstr "自動パーティション設定に十分に大きな空き領域がデ
 msgid "User creation"
 msgstr "ユーザー作成"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:144
+#: src/components/storage/installation-method/ISCSITarget.jsx:277
 #: src/components/users/Accounts.jsx:289
 msgid "User name"
 msgstr "ユーザー名"
@@ -2108,6 +2173,12 @@ msgstr ""
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:393
 msgid "undo"
 msgstr ""
+
+#~ msgid "Manual disk configuration"
+#~ msgstr "手動のディスク構成"
+
+#~ msgid "Manual disk configuration: Mount point mapping"
+#~ msgstr "手動のディスク構成: マウントポイントの割り当て"
 
 #~ msgid "Storage editor is available only in the `Installation method` step."
 #~ msgstr ""
@@ -2877,10 +2948,6 @@ msgstr ""
 #~ msgid "Add Specialized Disk"
 #~ msgstr "特殊なディスクの追加"
 
-#~ msgctxt "GUI|Installation Destination|Filter"
-#~ msgid "Add _iSCSI Target..."
-#~ msgstr "iSCSI ターゲットを追加(_I)..."
-
 #~ msgid "Add a new mount point."
 #~ msgstr "マウントポイントを追加します。"
 
@@ -3051,9 +3118,6 @@ msgstr ""
 
 #~ msgid "Automatic partitioning selected"
 #~ msgstr "自動パーティション設定が選択されました"
-
-#~ msgid "Available locales"
-#~ msgstr "使用可能なロケール"
 
 #~ msgid "Available regions"
 #~ msgstr "使用できる地域"
@@ -4487,9 +4551,6 @@ msgstr ""
 #~ msgid "No *.iso files found in device root folder"
 #~ msgstr "拡張子 *.iso のファイルがデバイスのルートフォルダーで見つかりません"
 
-#~ msgid "No credentials (discovery authentication disabled)"
-#~ msgstr "証明書なし (検索認証が無効)"
-
 #~ msgctxt "GUI|Advanced Storage|NVDIM"
 #~ msgid "No device to be reconfigured selected."
 #~ msgstr "再構成するデバイスが選択されていません。"
@@ -4699,9 +4760,6 @@ msgstr ""
 #~ msgstr ""
 #~ "FIPS モードでは、{} コマンドで指定したパスフレーズは短すぎます。{} 文字以"
 #~ "上、使用する必要があります。"
-
-#~ msgid "Password"
-#~ msgstr "パスワード"
 
 #~ msgid "Password (confirm): "
 #~ msgstr "パスワード(確定): "
@@ -5483,9 +5541,6 @@ msgstr ""
 
 #~ msgid "Source changed - please verify"
 #~ msgstr "ソースが変更されました。検証してください"
-
-#~ msgid "Specialized & Network Disks"
-#~ msgstr "特殊なディスクおよびネットワークディスク"
 
 #~ msgid "Specify Repo Options"
 #~ msgstr "リポジトリーオプションを指定"
@@ -7172,10 +7227,6 @@ msgstr ""
 #~ msgid "_Discard All Changes"
 #~ msgstr "すべての変更を破棄(_D)"
 
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "_Discovery Authentication Type:"
-#~ msgstr "検索認証のタイプ(_D):"
-
 #~ msgctxt "GUI|Selected Disks Dialog"
 #~ msgid "_Do not install boot loader"
 #~ msgstr "ブートローダーをインストールしない(D)"
@@ -7569,10 +7620,6 @@ msgstr ""
 #~ msgid "_Source:"
 #~ msgstr "ソース(_S):"
 
-#~ msgctxt "GUI|Advanced Storage|DASD|Configure"
-#~ msgid "_Start Discovery"
-#~ msgstr "検索を開始(_S)"
-
 #~ msgctxt "GUI|Advanced Storage|iSCSI|Configure|Start"
 #~ msgid "_Start Discovery"
 #~ msgstr "検索を開始(_S)"
@@ -7584,10 +7631,6 @@ msgstr ""
 #~ msgctxt "GUI|Network|Wireless"
 #~ msgid "_Stop Hotspot..."
 #~ msgstr "ホットスポットを停止(_S)..."
-
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "_Target IP Address:"
-#~ msgstr "ターゲットIP アドレス(_T):"
 
 #~ msgctxt "GUI|Installation Destination|Filter|Search|Port Target LUN"
 #~ msgid "_Target:"
@@ -7718,10 +7761,6 @@ msgstr ""
 
 #~ msgid "http:// or https:// or ftp://"
 #~ msgstr "http:// または https:// か ftp://"
-
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "iSCSI _Initiator Name:"
-#~ msgstr "iSCSIイニシエーター名(_I):"
 
 #~ msgid ""
 #~ "iscsi --iface must be specified (binding used) either for all targets or "
@@ -8175,9 +8214,6 @@ msgstr ""
 
 #~ msgid "Boot loader installation"
 #~ msgstr "ブートローダーのインストール"
-
-#~ msgid "Discover disks"
-#~ msgstr "ディスクの検出"
 
 #~ msgid ""
 #~ "Select the language you would like to use. This language will also be "

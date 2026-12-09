@@ -34,7 +34,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anaconda 32.22\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 19:56+0000\n"
+"POT-Creation-Date: 2026-12-08 13:41+0000\n"
 "PO-Revision-Date: 2026-12-01 20:56+0000\n"
 "Last-Translator: Arif Budiman <arifpedia@gmail.com>\n"
 "Language-Team: Indonesian <https://translate.fedoraproject.org/projects/"
@@ -46,14 +46,14 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 2026.12\n"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:143
-#: src/components/storage/installation-method/InstallationDestination.jsx:280
+#: src/components/storage/installation-method/InstallationDestination.jsx:138
+#: src/components/storage/installation-method/InstallationDestination.jsx:272
 msgid "$0 $1"
 msgstr "$0 $1"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:349
-#: src/components/storage/installation-method/InstallationDestination.jsx:163
-#: src/components/storage/installation-method/InstallationDestination.jsx:273
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:343
+#: src/components/storage/installation-method/InstallationDestination.jsx:158
+#: src/components/storage/installation-method/InstallationDestination.jsx:265
 msgid "$0 ($1)"
 msgstr "$0 ($1)"
 
@@ -94,20 +94,20 @@ msgstr[0] "$0 peringatan"
 msgid "$0 will be deleted"
 msgstr "$0 akan dihapus"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:190
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:184
 msgid "'$0' filesystem cannot be on an encrypted block device"
 msgstr ""
 "Sistem berkas '$0' tidak dapat berada di perangkat blok yang dienkripsi"
 
-#: src/helpers/storage.js:267
+#: src/helpers/storage.js:302
 msgid "'$0' must be assigned to $1"
 msgstr "'$0' harus di alokasikan ke $1"
 
-#: src/helpers/storage.js:270
+#: src/helpers/storage.js:305
 msgid "'$0' must be on a device formatted to '$1'"
 msgstr "'$0' harus berada pada peranti yang diformat ke '$1'"
 
-#: src/helpers/storage.js:261
+#: src/helpers/storage.js:296
 msgid ""
 "'$0' must be on an EFI System Partition. The selected partition uses a FAT "
 "filesystem, but is not marked as an ESP. Set the partition type to EFI "
@@ -153,7 +153,14 @@ msgstr "Aksi"
 msgid "Add another server..."
 msgstr "Tambahkan server lain..."
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:644
+#: src/components/storage/installation-method/ISCSITarget.jsx:52
+#, fuzzy
+#| msgctxt "GUI|Installation Destination|Filter"
+#| msgid "Add _iSCSI Target..."
+msgid "Add iSCSI target"
+msgstr "Tambah Target _iSCSI..."
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:638
 msgid "Add mount"
 msgstr "Tambah kait"
 
@@ -230,6 +237,12 @@ msgstr "Atur zona waktu secara otomatis"
 msgid "Available free space: $0. Installation requires: $1."
 msgstr "Ruang kosong yang tersedia: $0. Instalasi membutuhkan: $1."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:166
+#, fuzzy
+#| msgid "Available locales"
+msgid "Available targets"
+msgstr "Locale yang tersedia"
+
 #: src/components/error/BugzillaReport.jsx:599
 #: src/components/error/BugzillaReport.jsx:624
 #: src/components/AnacondaWizardFooter.jsx:62
@@ -273,9 +286,24 @@ msgstr ""
 "hanya untuk tujuan pengujian dan pengembangan dan Anda bersedia melaporkan "
 "sebarang kutu atau masalah untuk memajukan karya ini."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:273
+#, fuzzy
+#| msgid "No credentials (discovery authentication disabled)"
+msgid "CHAP credentials for initiator authentication by target"
+msgstr "Tidak ada kredensial (otentikasi penemuan dinonaktifkan)"
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:140
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|iSCSI|Configure"
+#| msgid "_Discovery Authentication Type:"
+msgid "CHAP discovery authentication"
+msgstr "Tipe Otentikasi _Penemuan:"
+
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:382
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:72
-#: src/components/storage/installation-method/InstallationDestination.jsx:379
+#: src/components/storage/installation-method/InstallationDestination.jsx:371
+#: src/components/storage/installation-method/ISCSITarget.jsx:208
+#: src/components/storage/installation-method/ISCSITarget.jsx:312
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:229
 #: src/components/localization/Keyboard.jsx:282
 #: src/components/error/Error.jsx:163 src/components/review/Hostname.jsx:127
@@ -296,7 +324,7 @@ msgstr "Tidak dapat membuat tata letak ini pada disk yang dipilih"
 msgid "Change"
 msgstr "Ubah"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:351
+#: src/components/storage/installation-method/InstallationDestination.jsx:343
 msgid "Change destination"
 msgstr "Ubah tujuan"
 
@@ -339,7 +367,7 @@ msgstr "Bersihkan pencarian"
 msgid "Click 'Next' again to proceed despite these warnings."
 msgstr "Klik 'Berikutnya' lagi untuk melanjutkan meskipun ada peringatan ini."
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:384
+#: src/components/storage/installation-method/InstallationDestination.jsx:376
 #: src/components/storage/installation-method/EncryptedDevices.jsx:181
 #: src/components/network/CockpitNetworkConfiguration.jsx:64
 msgid "Close"
@@ -384,6 +412,12 @@ msgstr "Konfigurasikan server NTP kustom"
 #: src/components/network/CockpitNetworkConfiguration.jsx:40
 msgid "Configure network"
 msgstr "Konfigurasi jaringan"
+
+#: src/components/storage/installation-method/SpecializedDisksSelect.jsx:35
+#, fuzzy
+#| msgid "Specialized & Network Disks"
+msgid "Configure specialized & network disks"
+msgstr "Disk Khusus & Jaringan"
 
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:117
 msgid "Configure storage"
@@ -443,11 +477,11 @@ msgstr "Buat partisi swap"
 msgid "Create account"
 msgstr "Buat akun"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:66
+#: src/components/storage/installation-method/InstallationDestination.jsx:61
 msgid "Currently installed: $0"
 msgstr "Saat ini terinstal: $0"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:225
 msgid "Custom"
 msgstr "Ubahan"
 
@@ -472,7 +506,7 @@ msgstr "Penghapusan partisi tertentu dapat mencegah $0 melakukan booting: $1"
 msgid "Description"
 msgstr "Deskripsi"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:265
+#: src/components/storage/installation-method/InstallationDestination.jsx:253
 msgid "Destination"
 msgstr "Tujuan"
 
@@ -489,7 +523,7 @@ msgid "Detected valid storage layout:"
 msgstr "Tata letak penyimpanan valid yang terdeteksi:"
 
 #: src/components/storage/StorageReview.jsx:246
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:620
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:614
 msgid "Device"
 msgstr "Peranti"
 
@@ -497,11 +531,18 @@ msgstr "Peranti"
 msgid "Disabled"
 msgstr "Dinonaktifkan"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:388
+#: src/components/storage/installation-method/ISCSITarget.jsx:117
+#, fuzzy
+#| msgctxt "GUI|Refresh Dialog|Rescan"
+#| msgid "_Rescan Disks"
+msgid "Discover iSCSI targets"
+msgstr "Pindai _Ulang Disk"
+
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:382
 msgid "Duplicate device."
 msgstr "Peranti duplikat."
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:237
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:231
 msgid "Duplicate mount point."
 msgstr "Titik kait duplikat."
 
@@ -708,6 +749,13 @@ msgstr "Dalam progres"
 msgid "Initializing..."
 msgstr "Menginisialisasi..."
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:121
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|iSCSI|Configure"
+#| msgid "iSCSI _Initiator Name:"
+msgid "Initiator name"
+msgstr "Nama _Inisiator iSCSI:"
+
 #: src/components/storage/scenarios/use-free-space/index.js:27
 #: src/components/storage/scenarios/use-configured-storage/index.js:25
 #: src/components/storage/scenarios/use-configured-storage/index.js:39
@@ -748,7 +796,7 @@ msgstr "Tipe instalasi"
 msgid "Installing"
 msgstr "Memasang"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:311
+#: src/components/storage/installation-method/InstallationDestination.jsx:303
 msgid "Insufficient disk space"
 msgstr "Ruang disk tidak mencukupi"
 
@@ -828,22 +876,20 @@ msgstr "Lokasi"
 msgid "Locked devices"
 msgstr "Perangkat yang terkunci"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:184
+#: src/components/storage/installation-method/ISCSITarget.jsx:304
 #: src/components/login/LoginPage.jsx:118
 msgid "Log in"
 msgstr "Masuk"
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:266
+msgid "Log in to iSCSI target $0"
+msgstr ""
 
 #: src/components/localization/Keyboard.jsx:124
 #: src/components/localization/Keyboard.jsx:128
 msgid "Make current"
 msgstr "Jadikan saat ini"
-
-#: src/components/storage/mount-point-mapping/index.js:19
-msgid "Manual disk configuration"
-msgstr "Konfigurasi disk manual"
-
-#: src/components/storage/mount-point-mapping/index.js:20
-msgid "Manual disk configuration: Mount point mapping"
-msgstr "Konfigurasi disk manual: Pemetaan titik kait"
 
 #: src/components/review/Hostname.jsx:111
 msgid "May contain letters, numbers, and dashes."
@@ -861,7 +907,7 @@ msgstr "Medium"
 msgid "Metalink"
 msgstr "Metalink"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:314
+#: src/components/storage/installation-method/InstallationDestination.jsx:306
 msgid "Minimum of $0 required"
 msgstr "Minimum $0 diperlukan"
 
@@ -869,7 +915,7 @@ msgstr "Minimum $0 diperlukan"
 msgid "Mirrorlist"
 msgstr "Mirrorlist"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:137
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:131
 msgid "Mismatch between parent device and child device reformat selection."
 msgstr ""
 "Tidak cocok antara pilihan format ulang perangkat induk dan perangkat anak."
@@ -880,12 +926,12 @@ msgstr "Pengumpulan penyimpanan modern"
 
 #: src/components/storage/StorageReview.jsx:250
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:222
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:619
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:613
 msgid "Mount point"
 msgstr "Titik kait"
 
 #: src/components/storage/scenarios/mount-point-mapping/index.js:23
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:617
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:611
 msgid "Mount point assignment"
 msgstr "Penugasan titik kait"
 
@@ -954,16 +1000,16 @@ msgstr "Plugin jaringan gagal"
 msgid "Next"
 msgstr "Berikutnya"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:624
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:618
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:162
 msgid "No devices"
 msgstr "Tidak ada perangkat"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:125
+#: src/components/storage/installation-method/InstallationDestination.jsx:120
 msgid "No disks available"
 msgstr "Tidak tersedia disk"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:323
+#: src/components/storage/installation-method/InstallationDestination.jsx:315
 msgid "No disks selected"
 msgstr "Tidak ada disk yang dipilih"
 
@@ -1052,6 +1098,11 @@ msgstr "Frasa sandi tidak cocok dengan perangkat yang terkunci"
 msgid "Passphrases must match"
 msgstr "Frasa sandi tidak cocok"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:152
+#: src/components/storage/installation-method/ISCSITarget.jsx:285
+msgid "Password"
+msgstr "Sandi"
+
 #: src/components/installation/InstallationProgress.jsx:277
 msgid "Pending"
 msgstr "Tertunda"
@@ -1068,7 +1119,7 @@ msgstr "Harap masukkan PIN"
 msgid "Please report this issue at $0."
 msgstr "Silakan laporkan masalah ini di $0."
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:326
+#: src/components/storage/installation-method/InstallationDestination.jsx:318
 msgid "Please select at least one disk to continue"
 msgstr "Silakan pilih setidaknya satu disk untuk melanjutkan."
 
@@ -1175,7 +1226,7 @@ msgstr "Mengambil kembali ruang"
 msgid "Reclaim space (required)"
 msgstr "Mengambil kembali ruang (diperlukan)"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:230
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:224
 msgid "Recommended"
 msgstr "Direkomendasikan"
 
@@ -1183,8 +1234,8 @@ msgstr "Direkomendasikan"
 msgid "Recommended partitions:"
 msgstr "Partisi yang disarankan:"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:408
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:621
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:402
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:615
 msgid "Reformat"
 msgstr "Format ulang"
 
@@ -1197,8 +1248,8 @@ msgstr "Terdaftar"
 msgid "Reinstall Fedora"
 msgstr "Instal ulang Fedora"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:435
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:622
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:429
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:616
 #: src/components/localization/Keyboard.jsx:157
 #: src/components/localization/Keyboard.jsx:161
 msgid "Remove"
@@ -1267,7 +1318,7 @@ msgstr "Sedang melaporkan masalah..."
 msgid "Repository URL"
 msgstr "URL Repositori"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:229
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:223
 msgid "Required"
 msgstr "Diperlukan"
 
@@ -1275,11 +1326,11 @@ msgstr "Diperlukan"
 msgid "Requirements"
 msgstr "Persyaratan"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:116
+#: src/components/storage/installation-method/InstallationDestination.jsx:111
 msgid "Rescan devices"
 msgstr "Memindai ulang perangkat"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:97
+#: src/components/storage/installation-method/InstallationDestination.jsx:92
 msgid "Rescanning of the disks failed."
 msgstr "Pemindaian ulang disk gagal."
 
@@ -1383,12 +1434,12 @@ msgstr ""
 "Amankan data Anda menggunakan enkripsi berbasis disk. Hanya berlaku untuk "
 "partisi baru"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:376
+#: src/components/storage/installation-method/InstallationDestination.jsx:368
 msgid "Select"
 msgstr "Pilih"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:304
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:338
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:298
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:332
 msgid "Select a device"
 msgstr "Pilih suatu perangkat"
 
@@ -1396,7 +1447,7 @@ msgstr "Pilih suatu perangkat"
 msgid "Select city"
 msgstr "Pilih kota"
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:359
+#: src/components/storage/installation-method/InstallationDestination.jsx:351
 msgid "Select destination"
 msgstr "Pilih tujuan"
 
@@ -1408,7 +1459,7 @@ msgstr "Pilih wilayah"
 msgid "Selected (top = current)"
 msgstr "Terpilih (atas = saat ini)"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:120
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:114
 msgid "Selected device's format '$0' cannot be reformatted."
 msgstr "Format '$0' dari perangkat yang dipilih tidak bisa diformat ulang."
 
@@ -1521,13 +1572,19 @@ msgstr "Stacktrace"
 msgid "Standard partitions"
 msgstr "Partisi standar"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:200
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|DASD|Configure"
+#| msgid "_Start Discovery"
+msgid "Start discovery"
+msgstr "_Mulai Pencarian"
+
 #: src/components/review/ReviewConfiguration.jsx:303
 msgid "Storage"
 msgstr "Penyimpanan"
 
+#: src/components/storage/storage-configuration/index.js:20
 #: src/components/storage/storage-configuration/index.js:21
-#: src/components/storage/storage-configuration/index.js:22
-#: src/components/steps.js:39
 #: src/components/installation/InstallationProgress.jsx:232
 msgid "Storage configuration"
 msgstr "Konfigurasi penyimpanan"
@@ -1616,6 +1673,13 @@ msgid ""
 msgstr ""
 "Konfigurasi sistem: Instalasi perangkat lunak selesai. Sistem sedang "
 "dikonfigurasi."
+
+#: src/components/storage/installation-method/ISCSITarget.jsx:129
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|iSCSI|Configure"
+#| msgid "_Target IP Address:"
+msgid "Target IP address"
+msgstr "Alamat IP _Tujuan:"
 
 #: src/components/app.jsx:177
 msgid "The Anaconda installation has stopped unexpectedly."
@@ -1810,6 +1874,8 @@ msgstr "Gunakan perangkat RAID untuk partisi otomatis"
 msgid "User creation"
 msgstr "Pembuatan pengguna"
 
+#: src/components/storage/installation-method/ISCSITarget.jsx:144
+#: src/components/storage/installation-method/ISCSITarget.jsx:277
 #: src/components/users/Accounts.jsx:289
 msgid "User name"
 msgstr "Nama pengguna"
@@ -1975,6 +2041,12 @@ msgstr "sementara, akan menggunakan DHCP"
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:393
 msgid "undo"
 msgstr "undo"
+
+#~ msgid "Manual disk configuration"
+#~ msgstr "Konfigurasi disk manual"
+
+#~ msgid "Manual disk configuration: Mount point mapping"
+#~ msgstr "Konfigurasi disk manual: Pemetaan titik kait"
 
 #~ msgid "Storage editor is available only in the `Installation method` step."
 #~ msgstr "Editor penyimpanan hanya tersedia dalam langkah `Metode instalasi`."
@@ -2779,10 +2851,6 @@ msgstr "undo"
 #~ msgid "Add Specialized Disk"
 #~ msgstr "Tambah Disk Khusus"
 
-#~ msgctxt "GUI|Installation Destination|Filter"
-#~ msgid "Add _iSCSI Target..."
-#~ msgstr "Tambah Target _iSCSI..."
-
 #~ msgid "Add a new mount point."
 #~ msgstr "Tambah mount point baru."
 
@@ -2954,9 +3022,6 @@ msgstr "undo"
 
 #~ msgid "Automatic partitioning selected"
 #~ msgstr "Memilih partisi otomatis"
-
-#~ msgid "Available locales"
-#~ msgstr "Locale yang tersedia"
 
 #~ msgid "Available regions"
 #~ msgstr "Wilayah yang tersedia"
@@ -4383,9 +4448,6 @@ msgstr "undo"
 #~ msgid "No *.iso files found in device root folder"
 #~ msgstr "Tidak ditemukan berkas *.iso dalam folder root peranti"
 
-#~ msgid "No credentials (discovery authentication disabled)"
-#~ msgstr "Tidak ada kredensial (otentikasi penemuan dinonaktifkan)"
-
 #~ msgctxt "GUI|Advanced Storage|NVDIM"
 #~ msgid "No device to be reconfigured selected."
 #~ msgstr "Tidak ada perangkat yang akan dikonfigurasi ulang yang dipilih."
@@ -4598,9 +4660,6 @@ msgstr "undo"
 #~ msgstr ""
 #~ "Frasa sandi yang diberikan dalam perintah {} terlalu pendek dalam mode "
 #~ "FIPS. Harap gunakan paling tidak {} karakter."
-
-#~ msgid "Password"
-#~ msgstr "Sandi"
 
 #~ msgid "Password (confirm): "
 #~ msgstr "Sandi (konfirmasi): "
@@ -5377,9 +5436,6 @@ msgstr "undo"
 
 #~ msgid "Source changed - please verify"
 #~ msgstr "Sumber berubah - silakan periksa"
-
-#~ msgid "Specialized & Network Disks"
-#~ msgstr "Disk Khusus & Jaringan"
 
 #~ msgid "Specify Repo Options"
 #~ msgstr "Tentukan Opsi Repo"
@@ -7091,10 +7147,6 @@ msgstr "undo"
 #~ msgid "_Discard All Changes"
 #~ msgstr "_Buang Semua Perubahan"
 
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "_Discovery Authentication Type:"
-#~ msgstr "Tipe Otentikasi _Penemuan:"
-
 #~ msgctxt "GUI|Selected Disks Dialog"
 #~ msgid "_Do not install boot loader"
 #~ msgstr "Jangan pasang boot loa_der"
@@ -7488,10 +7540,6 @@ msgstr "undo"
 #~ msgid "_Source:"
 #~ msgstr "_Sumber:"
 
-#~ msgctxt "GUI|Advanced Storage|DASD|Configure"
-#~ msgid "_Start Discovery"
-#~ msgstr "_Mulai Pencarian"
-
 #~ msgctxt "GUI|Advanced Storage|iSCSI|Configure|Start"
 #~ msgid "_Start Discovery"
 #~ msgstr "_Mulai Pencarian"
@@ -7503,10 +7551,6 @@ msgstr "undo"
 #~ msgctxt "GUI|Network|Wireless"
 #~ msgid "_Stop Hotspot..."
 #~ msgstr "_Hentikan Hotspot..."
-
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "_Target IP Address:"
-#~ msgstr "Alamat IP _Tujuan:"
 
 #~ msgctxt "GUI|Installation Destination|Filter|Search|Port Target LUN"
 #~ msgid "_Target:"
@@ -7635,10 +7679,6 @@ msgstr "undo"
 
 #~ msgid "http:// or https:// or ftp://"
 #~ msgstr "http:// atau https:// atau ftp://"
-
-#~ msgctxt "GUI|Advanced Storage|iSCSI|Configure"
-#~ msgid "iSCSI _Initiator Name:"
-#~ msgstr "Nama _Inisiator iSCSI:"
 
 #~ msgid ""
 #~ "iscsi --iface must be specified (binding used) either for all targets or "
@@ -8085,12 +8125,6 @@ msgstr "undo"
 
 #~ msgid "Boot loader installation"
 #~ msgstr "Instalasi boot loader"
-
-#, fuzzy
-#~| msgctxt "GUI|Refresh Dialog|Rescan"
-#~| msgid "_Rescan Disks"
-#~ msgid "Discover disks"
-#~ msgstr "Pindai _Ulang Disk"
 
 #, fuzzy
 #~| msgid "No disks selected"
