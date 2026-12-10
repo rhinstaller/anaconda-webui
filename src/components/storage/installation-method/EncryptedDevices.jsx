@@ -149,7 +149,10 @@ const UnlockDialog = ({ dispatch, lockedEncryptedDevices, onClose }) => {
                 <Form
                   onSubmit={e => {
                       e.preventDefault();
-                      onSubmit();
+                      // Do not start another unlock attempt while one is in progress
+                      if (!inProgress) {
+                          onSubmit();
+                      }
                   }}>
                     {dialogSuccess && <InlineNotification type="info" text={dialogSuccess} />}
                     <FormGroup fieldId={idPrefix + "-locked-devices"} label={_("Locked devices")}>
@@ -160,6 +163,7 @@ const UnlockDialog = ({ dispatch, lockedEncryptedDevices, onClose }) => {
                             <InputGroupItem isFill>
                                 <TextInput
                                   isRequired
+                                  isDisabled={inProgress}
                                   id={idPrefix + "-passphrase"}
                                   type={passphraseHidden ? "password" : "text"}
                                   aria-label={_("Passphrase")}
