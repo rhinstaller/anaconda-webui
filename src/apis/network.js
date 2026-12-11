@@ -8,10 +8,14 @@ import cockpit from "cockpit";
 import { getConnectedAction, getHostnameAction } from "../actions/network-actions.js";
 
 import { debug, error } from "../helpers/log.js";
-import { _getProperty, _setProperty } from "./helpers.js";
+import { _callClient, _getProperty, _setProperty } from "./helpers.js";
 
 const OBJECT_PATH = "/org/fedoraproject/Anaconda/Modules/Network";
 const INTERFACE_NAME = "org.fedoraproject.Anaconda.Modules.Network";
+
+const callClient = (...args) => {
+    return _callClient(NetworkClient, OBJECT_PATH, INTERFACE_NAME, ...args);
+};
 
 const getProperty = (...args) => {
     return _getProperty(NetworkClient, OBJECT_PATH, INTERFACE_NAME, ...args);
@@ -83,6 +87,13 @@ export class NetworkClient {
  */
 export const getConnected = () => {
     return getProperty("Connected");
+};
+
+/**
+ * @returns {Promise}           The list of network devices supported by the module
+ */
+export const getSupportedDevices = () => {
+    return callClient("GetSupportedDevices");
 };
 
 /**
