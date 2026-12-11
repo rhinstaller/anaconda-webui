@@ -1,0 +1,86 @@
+#!/usr/bin/python3
+#
+# Copyright (C) 2026 Red Hat, Inc.
+# SPDX-License-Identifier: LGPL-2.1-or-later
+
+import platform
+import unittest
+
+import anacondalib
+from installer import Installer
+from machine_install import VirtInstallMachine
+from storage import Storage
+from storage_fcoe import (
+    FCOE_TARGET_NET_XML,
+    StorageFCoEHelpers,
+    fcoe_netdev_params,
+    fcoe_provision,
+)
+from storagelib import StorageCase  # pylint: disable=import-error
+from testlib import test_main  # pylint: disable=import-error
+
+
+class TestStorageFCoE(anacondalib.VirtInstallMachineCase, StorageCase):
+    provision = fcoe_provision()
+
+    def new_machine(self, *args, **kwargs):
+        # Machines with a dedicated FCoE NIC are marked in the provision
+        # dictionary. The installer gets the netdev on its QEMU command line,
+        # the target machine gets it as an extra interface in its domain XML.
+        # Both machines are started after this method returns.
+        fcoe = kwargs.pop("fcoe_netdev", False)
+        machine = super().new_machine(*args, **kwargs)
+
+        if fcoe:
+            if isinstance(machine, VirtInstallMachine):
+                machine.fcoe_netdev = fcoe_netdev_params(self, installer=True)
+            else:
+                machine.networking["ethernet"] += FCOE_TARGET_NET_XML.format(
+                    **fcoe_netdev_params(self, installer=False)
+                )
+
+        return machine
+
+    @unittest.skipUnless(
+        platform.machine() == "x86_64",
+        "the software FCoE target is only available on x86_64",
+    )
+    def testAttachFCoEDisk(self):
+        """
+        Description:
+            Test that it is possible to attach an FCoE disk exported by a
+            VN2VN target using the anaconda-webui FCoE dialog.
+
+        Expected results:
+            - The FCoE dialog lists the network interfaces of the installer.
+            - The target is discovered and the disk is visible in the Select
+              Destination list after the discovery triggered devices rescan.
+        """
+        b = self.browser
+        m = self.machine
+        i = Installer(b, m)
+        s = Storage(b, m)
+
+        fcoe = StorageFCoEHelpers(self.machines["fcoe-target"], m)
+
+        # The target has to be waiting before the installer starts the
+        # discovery, so prepare it first.
+        fcoe.setup_target()
+        nic = fcoe.setup_installer()
+
+        local_disk = "vda"
+
+        i.open()
+        i.reach(i.steps.INSTALLATION_METHOD)
+        s.check_disk_selected(local_disk)
+
+        fcoe.attach_disk(b, nic)
+
+        fcoe_dev = fcoe.get_device_node()
+        # The discovery already rescanned the devices, the disk should be
+        # present.
+        s.select_disks([(local_disk, True), (fcoe_dev, True)])
+
+
+if __name__ == '__main__':
+    test_main()
