@@ -40,6 +40,9 @@ INSTALLER_VM_MEMORY_MB = 4096
 class VirtInstallMachine(VirtMachine):
     http_install_server = None
     http_install_port = None
+    # Optional dedicated point-to-point NIC for the FCoE tests, set by
+    # MachineCase.new_machine() before start() is called.
+    fcoe_netdev = None
 
     def __init__(self, image, **kwargs):
         # From test ``provision`` / ``new_machine``; must not reach Machine.__init__.
@@ -228,6 +231,19 @@ class VirtInstallMachine(VirtMachine):
                     f"-device virtio-net-pci,netdev=mcast0,mac={self.networking['mac']},addr=0x0f "
                 )
 
+            # The FCoE link must not use the shared multicast NIC: QEMU loops
+            # multicast frames back to the sender, which breaks VN2VN
+            # negotiation. A socket netdev with a fixed UDP peer/local port
+            # pair gives the two machines a private L2 segment instead.
+            fcoe_netdev_args = ""
+            if self.fcoe_netdev:
+                fcoe_netdev_args = (
+                    "-netdev socket,"
+                    f"udp=127.0.0.1:{self.fcoe_netdev['peer_port']},"
+                    f"localaddr=127.0.0.1:{self.fcoe_netdev['local_port']},id=fcoe0 "
+                    f"-device virtio-net-pci,netdev=fcoe0,mac={self.fcoe_netdev['mac']},addr=0x17 "
+                )
+
             self._execute(
                 "virt-install "
                 "--wait "
@@ -251,7 +267,7 @@ class VirtInstallMachine(VirtMachine):
                 f"hostfwd=tcp:{self.ssh_address}:{self.ssh_port}-:22,"
                 f"hostfwd=tcp:{self.web_address}:{self.web_port}-:443 "
                 "-device virtio-net-pci,netdev=hostnet0,id=net0,addr=0x16 "
-                f"{mcast_netdev_args}' "
+                f"{mcast_netdev_args}{fcoe_netdev_args}' "
                 f"--extra-args '{extra_args}' "
                 f"{extra_boot_args_option}"
                 f"{disk_args}"
