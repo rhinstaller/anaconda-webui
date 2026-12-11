@@ -117,6 +117,68 @@ class TestStorageISCSI(anacondalib.VirtInstallMachineCase, StorageCase):
         # The login already rescanned the devices, the disk should be present.
         s.select_disks([(local_disk, True), (iscsi_dev, True), (iscsi_dev2, True)])
 
+    def _testStorageUpdate_partition_disk(self):
+        b = self.browser
+        m = self.machine
+        s = Storage(b, m)
+
+        disk = "/dev/vda"
+        s.partition_disk(disk, [("4GiB", "ext4")])
+        s.create_luks_partition(f"{disk}1", "einszweidrei", "encrypted-vol")
+
+    def testStorageUpdate(self):
+        """
+        Description:
+            Test that attaching an iSCSI device resets the partitioning with a
+            soft storage update: the device tree is only repopulated by finding
+            the new devices, not by a full rescan.
+
+        Expected results:
+            - Updating the storage model after the iSCSI login keeps the cached
+              LUKS passphrase, so the partition is still not offered for unlocking.
+              (This is an indicator that the storage model was softly updated
+              instead of fully rescanned.)
+        """
+        b = self.browser
+        m = self.machine
+        i = Installer(b, m)
+        s = Storage(b, m)
+
+        iscsi = StorageISCSIHelpers(self.machines['iscsi-server'], m)
+
+        initiator_iqn = iscsi.initiator_iqn
+        target_iqn = iscsi.target_iqn
+
+        iscsi.setup_iscsi_server()
+
+        i.open()
+        i.reach(i.steps.INSTALLATION_METHOD)
+
+        unlock_btn = f"#{i.steps.INSTALLATION_METHOD}-unlock-devices-btn"
+
+        # The existing encrypted partition is locked.
+        b.wait_visible(unlock_btn)
+        s.unlock_all_encrypted()
+        s.unlock_device("einszweidrei", ["vda1"], ["vda1"])
+
+        # The passphrase is cached now and the partition is unlocked.
+        b.wait_not_present(unlock_btn)
+
+        # Attach the iSCSI disk. The soft storage update only finds the new
+        # devices instead of doing a full rescan, so the cached passphrase
+        # must survive and the partition must stay unlocked.
+        iscsi.attach_disk(b,
+                          initiator_iqn,
+                          target_iqn,
+                          iscsi.user_name,
+                          iscsi.discovery_password,
+                          iscsi.auth_password,
+                          )
+
+        iscsi_dev = iscsi.get_device_node()
+        assert iscsi_dev in s.dbus_get_usable_disks()
+        b.wait_not_present(unlock_btn)
+
     def testDataPartition(self):
         """
         Description:
