@@ -6,9 +6,25 @@ ul.storage-review-device-tree {
   list-style: none;
 }
 
+.storage-review-preview-heading {
+  padding-inline-start: var(--pf-t--global--spacer--sm);
+}
+
 .storage-review-table {
   width: auto;
 
+  &.storage-review-table-preview {
+    width: 100%;
+
+    .storage-review-table-disk > td {
+      font-weight: var(--pf-t--global--font--weight--body--bold);
+    }
+  }
+}
+
+// The review uses the disk heading as the table caption, so hide its headers.
+// The preview keeps them visible to label the compact columns.
+.storage-review-table:not(.storage-review-table-preview) {
   // Remove the default border from the table header
   thead > tr:where(.pf-v6-c-table__tr):not(.pf-v6-c-table__expandable-row) {
     border-block-end: none;

@@ -41,26 +41,7 @@ const _ = cockpit.gettext;
 const idPrefix = "storage-review";
 
 export const StorageReview = ({ isReviewScreen = false }) => {
-    const { diskSelection } = useContext(StorageContext);
-    const selectedDisks = diskSelection.selectedDisks;
-
-    return (
-        <Stack hasGutter>
-            {selectedDisks.map(disk => {
-                return (
-                    <DeviceRow
-                      key={disk}
-                      disk={disk}
-                      isReviewScreen={isReviewScreen}
-                    />
-                );
-            })}
-        </Stack>
-    );
-};
-
-const DeviceRow = ({ disk, isReviewScreen }) => {
-    const { partitioning } = useContext(StorageContext);
+    const { diskSelection, partitioning } = useContext(StorageContext);
     const originalDevices = useOriginalDevices();
     const actions = usePlannedActions();
     const mountPoints = usePlannedMountPoints();
@@ -68,7 +49,113 @@ const DeviceRow = ({ disk, isReviewScreen }) => {
     const requiredSpace = useRequiredSpace();
     const freeSpace = useFreeSpaceForSystem();
 
-    const requests = partitioning.requests;
+    return (
+        <StorageReviewLayout
+          actions={actions}
+          devices={devices}
+          freeSpace={freeSpace}
+          isReviewScreen={isReviewScreen}
+          mountPoints={mountPoints}
+          originalDevices={originalDevices}
+          requiredSpace={requiredSpace}
+          requests={partitioning.requests}
+          selectedDisks={diskSelection.selectedDisks}
+        />
+    );
+};
+
+/* Presentational part of the review, so the partitioning preview can render the
+ * devices of a partitioning that has not been applied yet.
+ */
+export const StorageReviewLayout = ({
+    actions = [],
+    devices,
+    freeSpace,
+    isPreview = false,
+    isReviewScreen = false,
+    mountPoints,
+    originalDevices,
+    requests = [],
+    requiredSpace,
+    selectedDisks,
+}) => {
+    const diskProps = { actions, devices, freeSpace, isReviewScreen, mountPoints, originalDevices, requests, requiredSpace };
+
+    if (!isPreview) {
+        return (
+            <Stack hasGutter>
+                {selectedDisks.map(disk => <DeviceRow key={disk} {...diskProps} disk={disk} />)}
+            </Stack>
+        );
+    }
+
+    const contents = selectedDisks.flatMap(disk => {
+        const content = getDiskContent({ ...diskProps, disk, isPreview });
+
+        return content ? [{ disk, ...content }] : [];
+    });
+
+    if (contents.length === 0) {
+        return null;
+    }
+
+    if (contents.length === 1) {
+        const [{ deviceData, disk, rows }] = contents;
+
+        return (
+            <div>
+                <div className={idPrefix + "-preview-heading"}>{getDiskHeading(disk, deviceData)}</div>
+                <PreviewTable rows={rows} />
+            </div>
+        );
+    }
+
+    return (
+        <PreviewTable
+          rows={contents.flatMap(({ deviceData, disk, rows }) => [
+              {
+                  columns: [{ props: { colSpan: 4 }, title: getDiskHeading(disk, deviceData) }],
+                  props: { className: idPrefix + "-table-disk", key: "disk-" + disk },
+              },
+              ...rows.map(row => ({ ...row, props: { ...row.props, key: disk + "-" + row.props.key } })),
+          ])}
+        />
+    );
+};
+
+const PreviewTable = ({ rows }) => (
+    <ListingTable
+      aria-label={_("Storage layout preview")}
+      className={idPrefix + "-table " + idPrefix + "-table-preview"}
+      columns={[
+          { props: { width: 30 }, title: _("Device") },
+          { props: { width: 20 }, title: _("Size") },
+          { props: { width: 20 }, title: _("Type") },
+          { props: { width: 30 }, title: _("Mount point") },
+      ]}
+      gridBreakPoint=""
+      id={idPrefix + "-table-preview"}
+      rows={rows}
+      variant="compact"
+    />
+);
+
+const getDiskHeading = (disk, deviceData) => (
+    <span id={`disk-${disk}`}>{cockpit.format_bytes(deviceData.size.v)} {disk} {"(" + deviceData.description.v + ")"}</span>
+);
+
+const getDiskContent = ({
+    actions,
+    devices,
+    disk,
+    freeSpace,
+    isPreview,
+    isReviewScreen,
+    mountPoints,
+    originalDevices,
+    requests,
+    requiredSpace,
+}) => {
     const deviceData = devices?.[disk];
     const reusedMountPoints = requests.find(request => request["reused-mount-points"])?.["reused-mount-points"];
     const reformattedMountPoints = requests.find(request => request["reformatted-mount-points"])?.["reformatted-mount-points"];
@@ -79,7 +166,7 @@ const DeviceRow = ({ disk, isReviewScreen }) => {
     }
 
     let insufficientSizeMessage = "";
-    if (requiredSpace > freeSpace) {
+    if (isReviewScreen && requiredSpace > freeSpace) {
         if (Object.keys(plannedSystemMountPoints).length === 1) {
             insufficientSizeMessage = cockpit.format(_("Needs at least $0"), cockpit.format_bytes(requiredSpace));
         } else if (Object.keys(plannedSystemMountPoints).length > 1) {
@@ -90,7 +177,8 @@ const DeviceRow = ({ disk, isReviewScreen }) => {
     const getDeviceRow = ([mount, device]) => {
         const size = cockpit.format_bytes(devices[device].size.v);
         const request = requests.find(request => request["device-spec"] === device);
-        let format = devices[device].formatData.type.v;
+        const formatType = devices[device].formatData.type.v;
+        let format = formatType;
         const isImplicitlyReusedMountPoint = originalDevices[device] && !reformattedMountPoints?.includes(mount) && !isDeviceDeleted({ actions, device }) && !isDeviceResized({ actions, device });
         const isReformattedMountPoint = (!request && !reusedMountPoints?.includes(mount) && !isImplicitlyReusedMountPoint) || request?.reformat;
 
@@ -136,17 +224,25 @@ const DeviceRow = ({ disk, isReviewScreen }) => {
         const deviceText = cockpit.format("$0$1", parents.join(", "), showMaybeType());
         return (
             {
-                columns: [
-                    { title: deviceText, width: 17 },
-                    { title: size, width: 15 },
-                    { title: action, width: 17 },
-                    { title: encryptedText, width: 17 },
-                    { title: mount, width: 17 },
-                    ...(isReviewScreen ? [{ title: helperText, width: 17 }] : []),
-                ],
+                columns: isPreview
+                    ? [
+                        { title: deviceText },
+                        { title: size },
+                        { title: formatType },
+                        { title: mount },
+                    ]
+                    : [
+                        { title: deviceText, width: 17 },
+                        { title: size, width: 15 },
+                        { title: action, width: 17 },
+                        { title: encryptedText, width: 17 },
+                        { title: mount, width: 17 },
+                        ...(isReviewScreen ? [{ title: helperText, width: 17 }] : []),
+                    ],
                 props: {
                     "data-action": action,
                     "data-device": deviceText,
+                    "data-format": formatType,
                     "data-mount": mount,
                     "data-size": size,
                     ...(encryptedText ? { "data-encrypted": encryptedText } : {}),
@@ -222,23 +318,41 @@ const DeviceRow = ({ disk, isReviewScreen }) => {
     }
 
     // For deleted device information we need to take a look at the original device tree
-    const actionRows = actions.filter(action => {
-        // Show only delete actions for partitions to not overload the summary with deleted children
-        if (
-            !["destroy", "resize"].includes(action["action-type"].v) ||
-            action["object-description"].v !== "partition"
-        ) {
-            return false;
-        }
+    const actionRows = isPreview
+        ? []
+        : actions.filter(action => {
+            // Show only delete actions for partitions to not overload the summary with deleted children
+            if (
+                !["destroy", "resize"].includes(action["action-type"].v) ||
+                action["object-description"].v !== "partition"
+            ) {
+                return false;
+            }
 
-        const parents = getDeviceAncestors(originalDevices, action["device-id"].v);
+            const parents = getDeviceAncestors(originalDevices, action["device-id"].v);
 
-        return parents.includes(disk) || action["device-id"].v === disk;
-    });
+            return parents.includes(disk) || action["device-id"].v === disk;
+        });
+
+    return {
+        deviceData,
+        rows: [
+            ...actionRows.map(getActionRow),
+            ...newMountPointRows.map(getDeviceRow),
+        ],
+    };
+};
+
+const DeviceRow = ({ disk, isReviewScreen, ...props }) => {
+    const content = getDiskContent({ ...props, disk, isReviewScreen });
+
+    if (!content) {
+        return null;
+    }
 
     return (
         <div>
-            <span id={`disk-${disk}`}>{cockpit.format_bytes(deviceData.size.v)} {disk} {"(" + deviceData.description.v + ")"}</span>
+            {getDiskHeading(disk, content.deviceData)}
             <ListingTable
               aria-label={_("Device tree for $0", disk)}
               className={"pf-m-no-border-rows " + idPrefix + "-table"}
@@ -252,13 +366,9 @@ const DeviceRow = ({ disk, isReviewScreen }) => {
               ]}
               gridBreakPoint=""
               id={idPrefix + "-table-" + disk}
-              rows={[
-                  ...actionRows.map(getActionRow),
-                  ...newMountPointRows.map(getDeviceRow)
-              ]}
+              rows={content.rows}
               variant="compact"
             />
-
         </div>
     );
 };

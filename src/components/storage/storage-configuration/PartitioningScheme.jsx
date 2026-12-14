@@ -28,9 +28,9 @@ import {
 
 import { StorageContext } from "../../../contexts/Common.jsx";
 
-import { useMountPointConstraints } from "../../../hooks/Storage.jsx";
+import { useMountPointConstraints, useOriginalDevices } from "../../../hooks/Storage.jsx";
 
-import { ListingTable } from "cockpit-components-table.jsx";
+import { StorageReviewLayout } from "../StorageReview.jsx";
 
 import "./PartitioningScheme.scss";
 
@@ -108,7 +108,7 @@ const usePreview = ({ reclaimActions, request }) => {
         setPreview({ isLoading: true, schemeMountPoints: mountPointsCache.current[key] });
 
         const configure = toConfigure => createPartitioningFromRequest({ configure: true, reclaimActions, request: toConfigure })
-                .then(({ layout }) => layout);
+                .then(({ preview: result }) => result);
 
         const timer = setTimeout(() => {
             // One partitioning at a time, so the newest request is also the last
@@ -120,17 +120,17 @@ const usePreview = ({ reclaimActions, request }) => {
 
                 try {
                     const isCached = Object.hasOwn(mountPointsCache.current, key);
-                    let devices;
+                    let result;
                     if (!isCached) {
-                        devices = await configure({ ...request, "excluded-mount-points": cockpit.variant("as", []) });
-                        mountPointsCache.current[key] = [...new Set(devices.map(getExcludeKey))].sort();
+                        result = await configure({ ...request, "excluded-mount-points": cockpit.variant("as", []) });
+                        mountPointsCache.current[key] = [...new Set(result.layout.map(getExcludeKey))].sort();
                     }
                     // With nothing excluded, the run above already is the user's request.
                     if (isCached || excluded.length > 0) {
-                        devices = await configure(request);
+                        result = await configure(request);
                     }
                     if (!cancelled) {
-                        setPreview({ devices, isLoading: false, schemeMountPoints: mountPointsCache.current[key] });
+                        setPreview({ isLoading: false, preview: result, schemeMountPoints: mountPointsCache.current[key] });
                     }
                 } catch (error) {
                     if (!cancelled) {
@@ -189,7 +189,10 @@ const SelectField = ({ id, label, onChange, options, value }) => {
     );
 };
 
-const LayoutPreview = ({ devices, error }) => {
+const LayoutPreview = ({ error, preview }) => {
+    const { diskSelection } = useContext(StorageContext);
+    const originalDevices = useOriginalDevices();
+
     if (error) {
         return (
             <Alert
@@ -203,42 +206,20 @@ const LayoutPreview = ({ devices, error }) => {
         );
     }
 
-    if (!devices) {
+    if (!preview) {
         return null;
     }
 
-    // Mount points in path order, then devices without one such as swap.
-    const sorted = [...devices].sort((a, b) => {
-        if (!a.mountPoint || !b.mountPoint) {
-            return (a.mountPoint ? 0 : 1) - (b.mountPoint ? 0 : 1);
-        }
-        return a.mountPoint.localeCompare(b.mountPoint);
-    });
-
     return (
-        <ListingTable
-          aria-label={_("Storage layout preview")}
-          columns={[
-              { title: _("Mount point") },
-              { title: _("Size") },
-              { title: _("Type") },
-          ]}
-          id={idPrefix + "-preview"}
-          rows={sorted.map(({ deviceName, format, mountPoint, size }) => ({
-              columns: [
-                  { props: { className: idPrefix + "__mount-point" }, title: mountPoint || format },
-                  cockpit.format_bytes(size),
-                  format,
-              ],
-              props: {
-                  "data-device": deviceName,
-                  "data-format": format,
-                  "data-mount": mountPoint,
-                  key: deviceName,
-              },
-          }))}
-          variant="compact"
-        />
+        <div id={idPrefix + "-preview"}>
+            <StorageReviewLayout
+              devices={preview.devices}
+              isPreview
+              mountPoints={preview.mountPoints}
+              originalDevices={originalDevices}
+              selectedDisks={diskSelection.selectedDisks}
+            />
+        </div>
     );
 };
 
@@ -258,7 +239,7 @@ const ConfigureModal = ({ initialConfig, initialRequest, onCancel, onSave, recla
         () => getAutopartDBusRequest({ ...config, baseRequest: initialRequest, hasFileSystemType }),
         [config, hasFileSystemType, initialRequest]
     );
-    const { devices, error, isLoading, schemeMountPoints } = usePreview({ reclaimActions, request });
+    const { error, isLoading, preview, schemeMountPoints } = usePreview({ reclaimActions, request });
 
     // Mount points the platform needs to boot are not negotiable.
     const required = (constraints ?? []).map(constraint => constraint["mount-point"].v);
@@ -305,7 +286,7 @@ const ConfigureModal = ({ initialConfig, initialRequest, onCancel, onSave, recla
             <ModalHeader />
             <ModalBody>
                 <Grid hasGutter>
-                    <GridItem span={6}>
+                    <GridItem span={12} lg={5}>
                         <Form onSubmit={e => { e.preventDefault(); return false }}>
                             <SelectField
                               id={idPrefix + "-scheme"}
@@ -345,12 +326,12 @@ const ConfigureModal = ({ initialConfig, initialRequest, onCancel, onSave, recla
                             </Button>
                         </Form>
                     </GridItem>
-                    <GridItem span={6}>
+                    <GridItem span={12} lg={7}>
                         <Flex spaceItems={{ default: "spaceItemsSm" }} direction={{ default: "column" }}>
                             <Title headingLevel="h4">{_("Preview")}</Title>
                             {isLoading
                                 ? <Spinner size="xl" id={idPrefix + "-preview-spinner"} />
-                                : <LayoutPreview devices={devices} error={error} />}
+                                : <LayoutPreview error={error} preview={preview} />}
                             {submitError &&
                             <Alert
                               isInline

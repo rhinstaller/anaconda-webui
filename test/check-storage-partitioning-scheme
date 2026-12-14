@@ -58,6 +58,7 @@ class TestStoragePartitioningScheme(VirtInstallMachineCase):
         # boots the base profile, which asks for /home too.
         s.check_preview_row(mount_point="/", file_system="btrfs")
         s.check_preview_row(mount_point="/boot")
+        s.check_preview_disk("vda")
 
         # LVM lays the volumes out itself and formats them with whatever the
         # request asks for, so now there is a file system to pick.
