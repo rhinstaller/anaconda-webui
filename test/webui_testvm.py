@@ -27,19 +27,23 @@ def cmd_cli():
                         dest="remote_pin")
     parser.add_argument("--payload", help="Payload type (liveimg or dnf)", default="liveimg",
                         choices=("liveimg", "dnf"), dest="payload_type")
-    def positive_int(value):
-        value = int(value)
-        if value <= 0:
-            raise argparse.ArgumentTypeError("must be a positive integer")
-        return value
+    def disk_sizes(value):
+        try:
+            sizes = [int(size) for size in value.split(",")]
+        except ValueError:
+            sizes = []
+        if not sizes or min(sizes) <= 0:
+            raise argparse.ArgumentTypeError("must be positive sizes in GiB")
+        return sizes
 
-    parser.add_argument("--add-disk", help="Attach a virtual disk with the given size in GiB (e.g., --add-disk 15)",
-                        type=positive_int, metavar="SIZE", dest="add_disk")
+    parser.add_argument("--add-disk", help="Attach virtual disks with the given sizes in GiB, repeat the option "
+                        "or use a comma-separated list (e.g., --add-disk 10 --add-disk 15, or --add-disk 10,15)",
+                        type=disk_sizes, action="append", default=[], metavar="SIZE", dest="add_disk")
     args = parser.parse_args()
 
     if args.bios:
         os.environ["TEST_FIRMWARE"] = "bios"
-    extra_disks = [args.add_disk] if args.add_disk is not None else []
+    extra_disks = [size for sizes in args.add_disk for size in sizes]
     machine = VirtInstallMachine(image=args.image, memory_mb=INSTALLER_VM_MEMORY_MB,
                                  kickstart_file_name=args.kickstart_file_name,
                                  additional_boot_options=args.additional_boot_options,
