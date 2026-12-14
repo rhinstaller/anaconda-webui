@@ -373,34 +373,34 @@ export const getAutopartConfiguration = (request, defaultFileSystem) => ({
 });
 
 /**
- * Read the layout of a created partitioning through the existing device tree API.
+ * Read the result of configuring a partitioning through the existing device
+ * tree API.
  *
  * @param {string} partitioning DBus path to a partitioning
  *
- * @returns {Promise}           Resolves the mounted devices and swap
+ * @returns {Promise}           Resolves the device tree and the mounted devices
  */
-export const getPartitioningLayout = async ({ partitioning }) => {
+export const getPartitioningPreview = async ({ partitioning }) => {
     const deviceTree = await getDeviceTree({ partitioning });
     const [mountPoints, deviceIds] = await Promise.all([
         getMountPoints({ deviceTree }),
         getDevices({ deviceTree }),
     ]);
 
-    const devices = await Promise.all(deviceIds.map(async deviceId => {
+    const devices = Object.fromEntries(await Promise.all(deviceIds.map(async deviceId => {
         const [device, formatData] = await Promise.all([
             getDeviceData({ deviceTree, disk: deviceId }),
             getFormatData({ deviceTree, diskName: deviceId }),
         ]);
 
-        return { ...device, formatData };
-    }));
+        return [deviceId, { ...device, formatData }];
+    })));
 
     const mountPointByDevice = Object.fromEntries(
         Object.entries(mountPoints).map(([mountPoint, deviceId]) => [deviceId, mountPoint])
     );
 
-    return devices.flatMap(device => {
-        const deviceId = device["device-id"].v;
+    const layout = Object.entries(devices).flatMap(([deviceId, device]) => {
         const format = device.formatData.type.v;
         const mountPoint = mountPointByDevice[deviceId];
 
@@ -409,12 +409,13 @@ export const getPartitioningLayout = async ({ partitioning }) => {
         }
 
         return [{
-            deviceName: device.name.v,
+            deviceId,
             format,
             mountPoint: mountPoint || "",
-            size: device.size.v,
         }];
     });
+
+    return { devices, layout, mountPoints };
 };
 
 /**
@@ -454,7 +455,7 @@ export const replayReclaimActions = async ({ partitioning, reclaimActions }) => 
  * @param {boolean} configure   Whether to configure the partitioning immediately
  * @param {Array}  reclaimActions Reclaim actions to replay on the fresh device tree
  *
- * @returns {Promise}           Resolves the partitioning path and optional layout
+ * @returns {Promise}           Resolves the partitioning path and optional preview
  */
 export const createPartitioningFromRequest = async ({ configure = false, reclaimActions = [], request }) => {
     const partitioning = await createPartitioning({ method: "AUTOMATIC" });
@@ -469,8 +470,8 @@ export const createPartitioningFromRequest = async ({ configure = false, reclaim
     await runStorageTaskAsync({ task: tasks[0] });
 
     return {
-        layout: await getPartitioningLayout({ partitioning }),
         partitioning,
+        preview: await getPartitioningPreview({ partitioning }),
     };
 };
 

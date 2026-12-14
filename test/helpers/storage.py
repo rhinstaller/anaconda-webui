@@ -851,6 +851,9 @@ class StoragePartitioningScheme():
         else:
             self.browser.wait_not_present(row)
 
+    def check_preview_disk(self, disk):
+        self.browser.wait_in_text(f"#{self._PREFIX}-preview #disk-{disk}", disk)
+
     @log_step(snapshot_before=True)
     def reset_to_defaults(self):
         self.browser.click(f"#{self._PREFIX}-reset")
