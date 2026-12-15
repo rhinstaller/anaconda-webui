@@ -261,6 +261,6 @@ class FCOEDiscoverDialog():
         modal = f"#{self.idPrefix}-discover-modal"
         self.browser.click(f"{modal} #{self.idPrefix}-discover")
         # The discovery restarts the fcoe service, which waits for the lport to
-        # stabilize, and then rescans the storage devices.
+        # stabilize, and then refreshes the storage devices.
         with self.browser.wait_timeout(timeout):
             self.browser.wait_not_present(modal)

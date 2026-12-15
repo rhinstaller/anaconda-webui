@@ -49,7 +49,7 @@ class TestStorageFCoE(anacondalib.VirtInstallMachineCase, StorageCase):
         Expected results:
             - The FCoE dialog lists the network interfaces of the installer.
             - The target is discovered and the disk is visible in the Select
-              Destination list after the discovery triggered devices rescan.
+              Destination list after the discovery triggered devices refresh.
         """
         b = self.browser
         m = self.machine
@@ -73,7 +73,7 @@ class TestStorageFCoE(anacondalib.VirtInstallMachineCase, StorageCase):
         fcoe.attach_disk(b, nic)
 
         fcoe_dev = fcoe.get_device_node()
-        # The discovery already rescanned the devices, the disk should be
+        # The discovery already refreshed the device list, the disk should be
         # present.
         s.select_disks([(local_disk, True), (fcoe_dev, True)])
 
