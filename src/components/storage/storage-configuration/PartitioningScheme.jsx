@@ -395,9 +395,13 @@ export const PartitioningScheme = () => {
         partitioning.requests[0],
         partitioningOptions.defaultFileSystem
     );
+    const { defaultScheme, supportedSchemes } = partitioningOptions;
     const scheme = describeScheme(
-        partitioningOptions.supportedSchemes.find(s => s.id === config.scheme)
+        supportedSchemes.find(s => s.id === config.scheme) ??
+        supportedSchemes.find(s => s.id === defaultScheme) ??
+        supportedSchemes[0]
     );
+    const canConfigureLayout = supportedSchemes.length > 1;
 
     const openModal = async () => {
         // The store keeps requests without DBus variants, but the modal has to
@@ -418,6 +422,7 @@ export const PartitioningScheme = () => {
                     <div id={idPrefix + "-summary"}>
                         {cockpit.format(_("Storage will be automatically configured using $0."), scheme.title)}
                     </div>
+                    {canConfigureLayout &&
                     <Button
                       variant="link"
                       isInline
@@ -425,10 +430,10 @@ export const PartitioningScheme = () => {
                       onClick={openModal}
                     >
                         {_("Change")}
-                    </Button>
+                    </Button>}
                 </Flex>
             </FormGroup>
-            {modalState &&
+            {canConfigureLayout && modalState &&
             <ConfigureModal
               initialConfig={modalState.config}
               initialRequest={modalState.request}
