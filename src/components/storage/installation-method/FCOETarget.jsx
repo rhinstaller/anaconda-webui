@@ -17,7 +17,7 @@ import { getSupportedDevices } from "../../../apis/network.js";
 import { getIsSupported, runDiscover } from "../../../apis/storage_fcoe.js";
 
 import { objectsFromDbus } from "../../../apis/helpers.js";
-import { rescanDevices } from "../../../helpers/storage.js";
+import { findNewDevices } from "../../../helpers/storage.js";
 
 import { ModalError } from "cockpit-components-inline-notification.jsx";
 
@@ -122,17 +122,21 @@ export const DiscoverFCOETargetModal = ({ dispatch, onClose }) => {
                 setIsInProgress(false);
                 setError(exc);
             },
-            onSuccess: () => rescanDevices({
-                dispatch,
-                onFail: exc => {
-                    setIsInProgress(false);
-                    setError(exc);
-                },
-                onSuccess: () => {
-                    setIsInProgress(false);
-                    onClose();
-                },
-            }),
+            onSuccess: () => {
+                // Unlike doing the complete storage reset, finding the devices
+                // just updates the live storage model (as in the GTK frontend).
+                return findNewDevices({
+                    dispatch,
+                    onFail: exc => {
+                        setIsInProgress(false);
+                        setError(exc);
+                    },
+                    onSuccess: () => {
+                        setIsInProgress(false);
+                        onClose();
+                    },
+                });
+            },
         });
     };
 
