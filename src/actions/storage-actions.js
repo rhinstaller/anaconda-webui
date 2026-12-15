@@ -146,6 +146,9 @@ export const getPartitioningOptionsAction = () => {
         if (!supportedFileSystems.includes(defaultFileSystem)) {
             defaultFileSystem = supportedFileSystems[0] ?? defaultFileSystem;
         }
+        if (!supportedSchemes.some(scheme => scheme.id === defaultScheme)) {
+            defaultScheme = supportedSchemes[0]?.id ?? defaultScheme;
+        }
 
         dispatch({
             payload: { defaultFileSystem, defaultScheme, supportedFileSystems, supportedSchemes },
