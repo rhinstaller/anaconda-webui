@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anaconda 38.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 13:41+0000\n"
+"POT-Creation-Date: 2026-12-15 22:08+0000\n"
 "PO-Revision-Date: 2026-10-11 04:15+0000\n"
 "Last-Translator: Khoa Le <inctenone@gmail.com>\n"
 "Language-Team: Vietnamese <https://translate.fedoraproject.org/projects/"
@@ -24,14 +24,14 @@ msgstr ""
 msgid "$0 $1"
 msgstr "$0$1"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:343
 #: src/components/storage/installation-method/InstallationDestination.jsx:158
 #: src/components/storage/installation-method/InstallationDestination.jsx:265
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:343
 msgid "$0 ($1)"
 msgstr "$0 ($1)"
 
-#: src/components/storage/Common.jsx:58
 #: src/components/storage/cockpit-storage-integration/CheckStorageDialog.jsx:74
+#: src/components/storage/Common.jsx:58
 msgid "$0 error"
 msgid_plural "$0 errors"
 msgstr[0] "Lỗi $0"
@@ -56,8 +56,8 @@ msgstr ""
 msgid "$0 is required, but only $1 is available."
 msgstr "$0 là bắt buộc, nhưng chỉ có $1 sẵn có."
 
-#: src/components/storage/Common.jsx:74
 #: src/components/storage/cockpit-storage-integration/CheckStorageDialog.jsx:90
+#: src/components/storage/Common.jsx:74
 msgid "$0 warning"
 msgid_plural "$0 warnings"
 msgstr[0] "$0 cảnh báo"
@@ -70,15 +70,15 @@ msgstr "$0 sẽ được xoá"
 msgid "'$0' filesystem cannot be on an encrypted block device"
 msgstr "Hệ thống tập tin '$0' không thể nằm trên thiết bị khối mã hóa"
 
-#: src/helpers/storage.js:302
+#: src/helpers/storage.js:346
 msgid "'$0' must be assigned to $1"
 msgstr "$0 phải được gán cho $1"
 
-#: src/helpers/storage.js:305
+#: src/helpers/storage.js:349
 msgid "'$0' must be on a device formatted to '$1'"
 msgstr "'$0' phải được lưu vào thiết bị có định dạng '$1'"
 
-#: src/helpers/storage.js:296
+#: src/helpers/storage.js:340
 msgid ""
 "'$0' must be on an EFI System Partition. The selected partition uses a FAT "
 "filesystem, but is not marked as an ESP. Set the partition type to EFI "
@@ -115,10 +115,19 @@ msgstr "Thông tin"
 msgid "Account"
 msgstr "Tài khoản"
 
-#: src/components/storage/StorageReview.jsx:248
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:160
+#: src/components/storage/StorageReview.jsx:248
 msgid "Actions"
 msgstr "Hoạt động"
+
+#: src/components/storage/installation-method/FCOETarget.jsx:187
+msgid "Add FCoE disk(s)"
+msgstr ""
+
+#: src/components/storage/installation-method/FCOETarget.jsx:86
+#: src/components/storage/installation-method/FCOETarget.jsx:151
+msgid "Add FCoE target"
+msgstr ""
 
 #: src/components/datetime/CustomNTPModal.jsx:232
 msgid "Add another server..."
@@ -159,7 +168,7 @@ msgid "All changes made in the storage editor take effect immediately."
 msgstr ""
 "Mọi thay đổi trong trình chỉnh sửa bộ nhớ đều có hiệu lực ngay tức thì."
 
-#: src/components/storage/installation-method/EncryptedDevices.jsx:133
+#: src/components/storage/installation-method/EncryptedDevices.jsx:141
 msgid "All devices using this passphrase will be unlocked"
 msgstr "Mọi thiết bị sử dụng chuỗi mật khẩu này sẽ được mở khoá"
 
@@ -253,7 +262,7 @@ msgstr ""
 "cho mục đích thử nghiệm và phát triển, và sẵn sàng báo cáo bất kỳ lỗi hoặc "
 "sự cố nào để cải thiện phần mềm này."
 
-#: src/components/storage/installation-method/ISCSITarget.jsx:273
+#: src/components/storage/installation-method/ISCSITarget.jsx:275
 msgid "CHAP credentials for initiator authentication by target"
 msgstr ""
 
@@ -261,15 +270,16 @@ msgstr ""
 msgid "CHAP discovery authentication"
 msgstr ""
 
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:382
-#: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:72
-#: src/components/storage/installation-method/InstallationDestination.jsx:371
-#: src/components/storage/installation-method/ISCSITarget.jsx:208
-#: src/components/storage/installation-method/ISCSITarget.jsx:312
-#: src/components/storage/installation-method/ReclaimSpaceModal.jsx:229
 #: src/components/localization/Keyboard.jsx:282
 #: src/components/error/Error.jsx:163 src/components/review/Hostname.jsx:127
 #: src/components/datetime/CustomNTPModal.jsx:252
+#: src/components/storage/installation-method/ISCSITarget.jsx:208
+#: src/components/storage/installation-method/ISCSITarget.jsx:314
+#: src/components/storage/installation-method/ReclaimSpaceModal.jsx:229
+#: src/components/storage/installation-method/FCOETarget.jsx:195
+#: src/components/storage/installation-method/InstallationDestination.jsx:371
+#: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:72
+#: src/components/storage/storage-configuration/PartitioningScheme.jsx:382
 msgid "Cancel"
 msgstr "Huỷ bỏ"
 
@@ -285,8 +295,8 @@ msgstr "Đã phát hiện bố cục lưu trữ hợp lệ:"
 msgid "Cannot create this layout on the selected disks"
 msgstr "Các ổ đã chọn không đủ bộ nhớ."
 
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:427
 #: src/components/review/Hostname.jsx:125
+#: src/components/storage/storage-configuration/PartitioningScheme.jsx:427
 msgid "Change"
 msgstr "Thay đổi"
 
@@ -319,9 +329,9 @@ msgstr ""
 msgid "Checking installation configuration..."
 msgstr "Đang kiểm tra cấu hình cài đặt..."
 
-#: src/components/storage/storage-configuration/DiskEncryption.jsx:39
 #: src/components/storage/cockpit-storage-integration/CheckStorageDialog.jsx:481
 #: src/components/storage/cockpit-storage-integration/CheckStorageDialog.jsx:487
+#: src/components/storage/storage-configuration/DiskEncryption.jsx:39
 msgid "Checking storage configuration"
 msgstr "Đang kiểm tra các cài đặt bộ nhớ"
 
@@ -334,7 +344,7 @@ msgid "Click 'Next' again to proceed despite these warnings."
 msgstr "Nhấn \"Tiếp” lần nữa để tiếp tục dù có các cảnh báo này."
 
 #: src/components/storage/installation-method/InstallationDestination.jsx:376
-#: src/components/storage/installation-method/EncryptedDevices.jsx:181
+#: src/components/storage/installation-method/EncryptedDevices.jsx:193
 #: src/components/network/CockpitNetworkConfiguration.jsx:64
 msgid "Close"
 msgstr "Đóng"
@@ -343,8 +353,8 @@ msgstr "Đóng"
 msgid "Close storage editor"
 msgstr "Đóng trình chỉnh sửa lưu trữ"
 
-#: src/components/source/InstallationSource.jsx:41
 #: src/components/source/SourceReviewDescription.jsx:34
+#: src/components/source/InstallationSource.jsx:41
 #, fuzzy
 #| msgid "Close storage editor"
 msgid "Closest mirror"
@@ -380,7 +390,7 @@ msgstr "Cấu hình máy chủ NTP tùy chỉnh"
 msgid "Configure network"
 msgstr "Cấu hình mạng"
 
-#: src/components/storage/installation-method/SpecializedDisksSelect.jsx:35
+#: src/components/storage/installation-method/SpecializedDisksSelect.jsx:37
 #, fuzzy
 #| msgid "Configure network"
 msgid "Configure specialized & network disks"
@@ -406,8 +416,8 @@ msgstr "Đang thiết lập nguồn cài đặt..."
 msgid "Configuring installation source..."
 msgstr "Đang thiết lập nguồn cài đặt..."
 
-#: src/components/storage/storage-configuration/DiskEncryption.jsx:96
 #: src/components/users/Accounts.jsx:208 src/components/users/Accounts.jsx:411
+#: src/components/storage/storage-configuration/DiskEncryption.jsx:96
 msgid "Confirm passphrase"
 msgstr "Xác nhận chuỗi mật khẩu"
 
@@ -415,8 +425,8 @@ msgstr "Xác nhận chuỗi mật khẩu"
 msgid "Continue"
 msgstr "Tiếp tục"
 
-#: src/components/installation/InstallationNonCriticalErrorDialog.jsx:43
 #: src/components/AnacondaWizardFooter.jsx:126
+#: src/components/installation/InstallationNonCriticalErrorDialog.jsx:43
 msgid "Continue installation"
 msgstr "Tiếp tục cài đặt"
 
@@ -497,8 +507,8 @@ msgstr "Mô tả chi tiết về vấn đề"
 msgid "Detected valid storage layout:"
 msgstr "Đã phát hiện bố cục lưu trữ hợp lệ:"
 
-#: src/components/storage/StorageReview.jsx:246
 #: src/components/storage/mount-point-mapping/MountPointMapping.jsx:614
+#: src/components/storage/StorageReview.jsx:246
 msgid "Device"
 msgstr "Thiết bị"
 
@@ -643,7 +653,7 @@ msgstr "Ẩn mã PIN"
 msgid "Hide confirmed password"
 msgstr "Ẩn mật khẩu đã xác nhận"
 
-#: src/components/storage/installation-method/EncryptedDevices.jsx:166
+#: src/components/storage/installation-method/EncryptedDevices.jsx:178
 msgid "Hide passphrase"
 msgstr "Ẩn cụm mật khẩu"
 
@@ -729,9 +739,9 @@ msgstr "Đang khởi tạo..."
 msgid "Initiator name"
 msgstr ""
 
-#: src/components/storage/scenarios/use-free-space/index.js:27
 #: src/components/storage/scenarios/use-configured-storage/index.js:25
 #: src/components/storage/scenarios/use-configured-storage/index.js:39
+#: src/components/storage/scenarios/use-free-space/index.js:27
 msgid "Install"
 msgstr "Cài đặt"
 
@@ -847,17 +857,17 @@ msgstr "Để trống cả hai ô nhập mật khẩu để sử dụng mật kh
 msgid "Location"
 msgstr "Vị trí"
 
-#: src/components/storage/installation-method/EncryptedDevices.jsx:147
+#: src/components/storage/installation-method/EncryptedDevices.jsx:158
 msgid "Locked devices"
 msgstr "Các thiết bị đã khoá"
 
 #: src/components/storage/installation-method/ISCSITarget.jsx:184
-#: src/components/storage/installation-method/ISCSITarget.jsx:304
+#: src/components/storage/installation-method/ISCSITarget.jsx:306
 #: src/components/login/LoginPage.jsx:118
 msgid "Log in"
 msgstr "Đăng nhập"
 
-#: src/components/storage/installation-method/ISCSITarget.jsx:266
+#: src/components/storage/installation-method/ISCSITarget.jsx:268
 msgid "Log in to iSCSI target $0"
 msgstr ""
 
@@ -899,14 +909,14 @@ msgstr "Lựa chọn định dạng lại không khớp giữa thiết bị cha 
 msgid "Modern storage pooling"
 msgstr "Đang thăm dò (probe) đĩa..."
 
-#: src/components/storage/StorageReview.jsx:250
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:222
 #: src/components/storage/mount-point-mapping/MountPointMapping.jsx:613
+#: src/components/storage/storage-configuration/PartitioningScheme.jsx:222
+#: src/components/storage/StorageReview.jsx:250
 msgid "Mount point"
 msgstr "Điểm gắn kết"
 
-#: src/components/storage/scenarios/mount-point-mapping/index.js:23
 #: src/components/storage/mount-point-mapping/MountPointMapping.jsx:611
+#: src/components/storage/scenarios/mount-point-mapping/index.js:23
 msgid "Mount point assignment"
 msgstr "Phân bổ điểm gắn kết"
 
@@ -948,10 +958,16 @@ msgstr "Cần ít nhất $0"
 msgid "Network"
 msgstr "Mạng"
 
-#: src/components/network/index.js:20
 #: src/components/network/CockpitNetworkConfiguration.jsx:46
+#: src/components/network/index.js:20
 msgid "Network Configuration"
 msgstr "Cấu hình mạng"
+
+#: src/components/storage/installation-method/FCOETarget.jsx:159
+#, fuzzy
+#| msgid "Network plugin failed"
+msgid "Network interface"
+msgstr "Lỗi plugin mạng"
 
 #: src/components/error/Error.jsx:59
 msgid ""
@@ -973,8 +989,8 @@ msgstr "Lỗi plugin mạng"
 msgid "Next"
 msgstr "Tiếp tục"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:618
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:162
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:618
 msgid "No devices"
 msgstr "Không có thiết bị"
 
@@ -1058,14 +1074,14 @@ msgstr "Phân vùng (nâng cao)"
 msgid "Partitions (advanced)"
 msgstr "Phân vùng (nâng cao)"
 
-#: src/components/storage/storage-configuration/DiskEncryption.jsx:93
-#: src/components/storage/installation-method/EncryptedDevices.jsx:150
-#: src/components/storage/installation-method/EncryptedDevices.jsx:157
 #: src/components/users/Accounts.jsx:205 src/components/users/Accounts.jsx:407
+#: src/components/storage/installation-method/EncryptedDevices.jsx:161
+#: src/components/storage/installation-method/EncryptedDevices.jsx:169
+#: src/components/storage/storage-configuration/DiskEncryption.jsx:93
 msgid "Passphrase"
 msgstr "Chuỗi mật khẩu"
 
-#: src/components/storage/installation-method/EncryptedDevices.jsx:114
+#: src/components/storage/installation-method/EncryptedDevices.jsx:122
 msgid "Passphrase did not match any locked device"
 msgstr "Chuỗi mật khẩu không trùng với bất cứ thiết bị nào đang khoá"
 
@@ -1074,7 +1090,7 @@ msgid "Passphrases must match"
 msgstr "Chuỗi mật khẩu phải trùng khớp"
 
 #: src/components/storage/installation-method/ISCSITarget.jsx:152
-#: src/components/storage/installation-method/ISCSITarget.jsx:285
+#: src/components/storage/installation-method/ISCSITarget.jsx:287
 #, fuzzy
 #| msgid "Password set."
 msgid "Password"
@@ -1101,6 +1117,11 @@ msgstr "báo cáo sự cố thủ công"
 #: src/components/storage/installation-method/InstallationDestination.jsx:318
 msgid "Please select at least one disk to continue"
 msgstr "Vui lòng chọn ít nhất một đĩa để tiếp tục"
+
+#: src/components/storage/installation-method/FCOETarget.jsx:155
+msgid ""
+"Please select the network interface which is connected to your FCoE switch."
+msgstr ""
 
 #: src/components/datetime/CustomNTPModal.jsx:198
 msgid "Pool"
@@ -1173,9 +1194,9 @@ msgid "Real hostname must be 64 characters or less"
 msgstr "Tên máy (hostname) phải ngắn hơn 64 kí tự"
 
 #: src/components/error/Error.jsx:140
-#: src/components/installation/InstallationProgress.jsx:252
 #: src/components/AnacondaWizardFooter.jsx:84
 #: src/components/AnacondaWizardFooter.jsx:119
+#: src/components/installation/InstallationProgress.jsx:252
 msgid "Reboot"
 msgstr "Khởi động lại"
 
@@ -1227,10 +1248,10 @@ msgstr ""
 msgid "Reinstall Fedora"
 msgstr "Cài đặt lại Fedora"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:429
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:616
 #: src/components/localization/Keyboard.jsx:157
 #: src/components/localization/Keyboard.jsx:161
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:429
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:616
 msgid "Remove"
 msgstr "Xoá"
 
@@ -1390,10 +1411,10 @@ msgstr ""
 msgid "SSL verification"
 msgstr ""
 
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:374
 #: src/components/localization/Keyboard.jsx:279
 #: src/components/review/Hostname.jsx:125
 #: src/components/datetime/CustomNTPModal.jsx:245
+#: src/components/storage/storage-configuration/PartitioningScheme.jsx:374
 msgid "Save"
 msgstr "Lưu"
 
@@ -1499,7 +1520,7 @@ msgstr "Hiển thị khóa API"
 msgid "Show confirmed password"
 msgstr "Hiện mật khẩu xác nhận"
 
-#: src/components/storage/installation-method/EncryptedDevices.jsx:166
+#: src/components/storage/installation-method/EncryptedDevices.jsx:178
 msgid "Show passphrase"
 msgstr "Hiện mật khẩu"
 
@@ -1513,8 +1534,8 @@ msgstr "Hiện mật khẩu"
 msgid "Simple and traditional layout"
 msgstr "Thay đổi bố cục phân vùng"
 
-#: src/components/storage/StorageReview.jsx:247
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:223
+#: src/components/storage/StorageReview.jsx:247
 msgid "Size"
 msgstr "Kích thước"
 
@@ -1534,8 +1555,8 @@ msgstr ""
 "Cài đặt phần mềm: Cấu hình lưu trữ hoàn tất. Phần mềm đang được cài đặt vào "
 "thiết bị của bạn."
 
-#: src/components/software/index.js:22 src/components/software/index.js:23
 #: src/components/review/ReviewConfiguration.jsx:274
+#: src/components/software/index.js:22 src/components/software/index.js:23
 msgid "Software selection"
 msgstr "Chọn phần mềm"
 
@@ -1628,8 +1649,8 @@ msgstr ""
 msgid "Strong"
 msgstr "Mạnh"
 
-#: src/components/subscription/index.js:21
 #: src/components/review/ReviewConfiguration.jsx:261
+#: src/components/subscription/index.js:21
 #, fuzzy
 #| msgid "Description"
 msgid "Subscription"
@@ -1639,7 +1660,7 @@ msgstr "Mô tả"
 msgid "Successfully installed"
 msgstr "Cài đặt thành công"
 
-#: src/components/storage/installation-method/EncryptedDevices.jsx:109
+#: src/components/storage/installation-method/EncryptedDevices.jsx:117
 msgid "Successfully unlocked $0."
 msgstr "Đã mở khoá $0 thành công."
 
@@ -1790,8 +1811,8 @@ msgstr ""
 "Để sử dụng lựa chọn này, hãy thay đổi kích thước hoặc xoá phân vùng để làm "
 "trống ít nhất $0."
 
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:224
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:158
+#: src/components/storage/storage-configuration/PartitioningScheme.jsx:224
 msgid "Type"
 msgstr "Loại"
 
@@ -1816,11 +1837,11 @@ msgid "Undo last action"
 msgstr ""
 
 #: src/components/storage/installation-method/EncryptedDevices.jsx:58
-#: src/components/storage/installation-method/EncryptedDevices.jsx:178
+#: src/components/storage/installation-method/EncryptedDevices.jsx:190
 msgid "Unlock"
 msgstr "Mở khoá"
 
-#: src/components/storage/installation-method/EncryptedDevices.jsx:138
+#: src/components/storage/installation-method/EncryptedDevices.jsx:146
 msgid "Unlock encrypted devices"
 msgstr "Mở khoá thiết bị được mã hoá"
 
@@ -1835,6 +1856,14 @@ msgid ""
 msgstr ""
 "Mở khóa các phân vùng được mã hóa LUKS để giữ dữ liệu hiện có và hiển thị "
 "thêm phương thức cài đặt."
+
+#: src/components/storage/installation-method/FCOETarget.jsx:168
+msgid "Use DCB"
+msgstr ""
+
+#: src/components/storage/installation-method/FCOETarget.jsx:175
+msgid "Use auto VLAN"
+msgstr ""
 
 #: src/components/storage/scenarios/use-configured-storage/index.js:27
 #: src/components/storage/scenarios/use-configured-storage/index.js:41
@@ -1861,9 +1890,9 @@ msgstr "Sử dụng thiết bị RAID cho phân vùng tự động"
 msgid "User creation"
 msgstr "Tạo tài khoản"
 
-#: src/components/storage/installation-method/ISCSITarget.jsx:144
-#: src/components/storage/installation-method/ISCSITarget.jsx:277
 #: src/components/users/Accounts.jsx:289
+#: src/components/storage/installation-method/ISCSITarget.jsx:144
+#: src/components/storage/installation-method/ISCSITarget.jsx:279
 msgid "User name"
 msgstr "Tên người dùng"
 
@@ -1958,9 +1987,9 @@ msgstr "buớc đã hoàn thành"
 msgid "current step"
 msgstr "bước hiện tại"
 
-#: src/components/storage/StorageReview.jsx:168
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:401
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:415
+#: src/components/storage/StorageReview.jsx:168
 msgid "delete"
 msgstr "xóa"
 
