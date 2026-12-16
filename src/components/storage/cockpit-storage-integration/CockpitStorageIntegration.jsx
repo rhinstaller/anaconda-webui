@@ -106,6 +106,11 @@ export const CockpitStorageIntegration = ({
         setIsConfirmed(false);
     };
 
+    // Changes made in the storage editor take effect immediately, so every way
+    // of leaving it has to go through the storage check, which rescans the
+    // devices. Otherwise the installer would work with a stale device tree.
+    const handleReturnToInstallation = () => setShowDialog(true);
+
     return (
         <>
             <CockpitStorageConfirmationModal
@@ -128,7 +133,11 @@ export const CockpitStorageIntegration = ({
                             }
                         </FlexItem>
                     </Flex>
-                    <Button variant="plain" aria-label={_("Close storage editor")} onClick={() => setShowStorage(false)}>
+                    <Button
+                      aria-label={_("Close storage editor")}
+                      id={idPrefix + "-close-button"}
+                      variant="plain"
+                      onClick={handleReturnToInstallation}>
                         <TimesIcon />
                     </Button>
                 </Banner>
@@ -151,7 +160,7 @@ export const CockpitStorageIntegration = ({
                       setShowStorage={setShowStorage}
                     />}
                 <ModalFooter>
-                    <ReturnToInstallationButton onAction={() => setShowDialog(true)} />
+                    <ReturnToInstallationButton onAction={handleReturnToInstallation} />
                 </ModalFooter>
             </Modal>
         </>
