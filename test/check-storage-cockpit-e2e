@@ -224,6 +224,7 @@ class TestStorageCockpitIntegration_E2E(VirtInstallMachineCase, StorageCase):
         Expected results:
             - The install process should complete successfully and the installed system should boot as expected.
             - The expected partition layout should be created on the target device(s).
+            - The disk-based swap partition should be configured in /etc/fstab of the installed system.
             - The disk-based swap partition should be active (you can check /proc/swaps or the output of swapon --show).
         """
         b = self.browser
@@ -266,6 +267,12 @@ class TestStorageCockpitIntegration_E2E(VirtInstallMachineCase, StorageCase):
         ):
             part = next(part for part in vda["children"] if part["name"] == dev)
             self.assertEqual(part["mountpoints"], [mountpoint])
+
+        # Check that the swap partition is configured in /etc/fstab of the installed system
+        # (the swap activation check below could pass without it thanks to
+        # systemd-gpt-auto-generator, but the fstab entry is needed e.g. for swap on LVM)
+        fstab = m.execute("cat /etc/fstab")
+        self.assertIn("swap", fstab.split())
 
         # Check that the swap partition is active
         self.assertIn("/dev/vda4", m.execute("swapon --show"))
