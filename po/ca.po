@@ -28,7 +28,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anaconda 32.22\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 13:41+0000\n"
+"POT-Creation-Date: 2026-12-15 22:08+0000\n"
 "PO-Revision-Date: 2026-12-07 12:06+0000\n"
 "Last-Translator: naly zzwd <xeanhort007@gmail.com>\n"
 "Language-Team: Catalan <https://translate.fedoraproject.org/projects/"
@@ -45,14 +45,14 @@ msgstr ""
 msgid "$0 $1"
 msgstr "$0 $1"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:343
 #: src/components/storage/installation-method/InstallationDestination.jsx:158
 #: src/components/storage/installation-method/InstallationDestination.jsx:265
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:343
 msgid "$0 ($1)"
 msgstr "$0 ($1)"
 
-#: src/components/storage/Common.jsx:58
 #: src/components/storage/cockpit-storage-integration/CheckStorageDialog.jsx:74
+#: src/components/storage/Common.jsx:58
 msgid "$0 error"
 msgid_plural "$0 errors"
 msgstr[0] "$0 error"
@@ -78,8 +78,8 @@ msgstr ""
 msgid "$0 is required, but only $1 is available."
 msgstr "Es requereix $0, però només hi ha $1 disponible."
 
-#: src/components/storage/Common.jsx:74
 #: src/components/storage/cockpit-storage-integration/CheckStorageDialog.jsx:90
+#: src/components/storage/Common.jsx:74
 msgid "$0 warning"
 msgid_plural "$0 warnings"
 msgstr[0] "$0 avís"
@@ -94,15 +94,15 @@ msgid "'$0' filesystem cannot be on an encrypted block device"
 msgstr ""
 "El sistema de fitxers '$0' no pot estar en un dispositiu de bloc xifrat"
 
-#: src/helpers/storage.js:302
+#: src/helpers/storage.js:346
 msgid "'$0' must be assigned to $1"
 msgstr "'$0' ha d'estar en un dispositiu amb el format '$1'"
 
-#: src/helpers/storage.js:305
+#: src/helpers/storage.js:349
 msgid "'$0' must be on a device formatted to '$1'"
 msgstr "'$0' ha d'estar en un dispositiu amb el format '$1'"
 
-#: src/helpers/storage.js:296
+#: src/helpers/storage.js:340
 msgid ""
 "'$0' must be on an EFI System Partition. The selected partition uses a FAT "
 "filesystem, but is not marked as an ESP. Set the partition type to EFI "
@@ -139,10 +139,24 @@ msgstr "Quant a"
 msgid "Account"
 msgstr "Compte"
 
-#: src/components/storage/StorageReview.jsx:248
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:160
+#: src/components/storage/StorageReview.jsx:248
 msgid "Actions"
 msgstr "Accions"
+
+#: src/components/storage/installation-method/FCOETarget.jsx:187
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|FCoE"
+#| msgid "_Add FCoE Disk(s)"
+msgid "Add FCoE disk(s)"
+msgstr "_Afegeix disc(s) FCoE"
+
+#: src/components/storage/installation-method/FCOETarget.jsx:86
+#: src/components/storage/installation-method/FCOETarget.jsx:151
+#, fuzzy
+#| msgid "Add iSCSI target"
+msgid "Add FCoE target"
+msgstr "Afegeix una destinació iSCSI"
 
 #: src/components/datetime/CustomNTPModal.jsx:232
 msgid "Add another server..."
@@ -181,7 +195,7 @@ msgid "All changes made in the storage editor take effect immediately."
 msgstr ""
 "Tots els canvis fets a l'editor d'emmagatzematge tenen efecte immediatament."
 
-#: src/components/storage/installation-method/EncryptedDevices.jsx:133
+#: src/components/storage/installation-method/EncryptedDevices.jsx:141
 msgid "All devices using this passphrase will be unlocked"
 msgstr ""
 "Es desbloquejaran tots els dispositius que utilitzin aquesta contrasenya"
@@ -278,7 +292,7 @@ msgstr ""
 "d'utilitzar-lo només amb finalitats de prova i desenvolupament i que esteu "
 "disposat a informar qualsevol error o problema per millorar aquest treball."
 
-#: src/components/storage/installation-method/ISCSITarget.jsx:273
+#: src/components/storage/installation-method/ISCSITarget.jsx:275
 msgid "CHAP credentials for initiator authentication by target"
 msgstr "Credencials CHAP perquè la destinació autentiqui l'iniciador"
 
@@ -286,15 +300,16 @@ msgstr "Credencials CHAP perquè la destinació autentiqui l'iniciador"
 msgid "CHAP discovery authentication"
 msgstr "Autenticació CHAP per al descobriment"
 
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:382
-#: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:72
-#: src/components/storage/installation-method/InstallationDestination.jsx:371
-#: src/components/storage/installation-method/ISCSITarget.jsx:208
-#: src/components/storage/installation-method/ISCSITarget.jsx:312
-#: src/components/storage/installation-method/ReclaimSpaceModal.jsx:229
 #: src/components/localization/Keyboard.jsx:282
 #: src/components/error/Error.jsx:163 src/components/review/Hostname.jsx:127
 #: src/components/datetime/CustomNTPModal.jsx:252
+#: src/components/storage/installation-method/ISCSITarget.jsx:208
+#: src/components/storage/installation-method/ISCSITarget.jsx:314
+#: src/components/storage/installation-method/ReclaimSpaceModal.jsx:229
+#: src/components/storage/installation-method/FCOETarget.jsx:195
+#: src/components/storage/installation-method/InstallationDestination.jsx:371
+#: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:72
+#: src/components/storage/storage-configuration/PartitioningScheme.jsx:382
 msgid "Cancel"
 msgstr "Cancel·la"
 
@@ -306,8 +321,8 @@ msgstr "No es pot aplicar aquesta disposició d'emmagatzematge"
 msgid "Cannot create this layout on the selected disks"
 msgstr "No es pot crear aquesta disposició als discs seleccionats"
 
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:427
 #: src/components/review/Hostname.jsx:125
+#: src/components/storage/storage-configuration/PartitioningScheme.jsx:427
 msgid "Change"
 msgstr "Canvia"
 
@@ -339,9 +354,9 @@ msgstr ""
 msgid "Checking installation configuration..."
 msgstr "Es comprova la configuració de la instal·lació..."
 
-#: src/components/storage/storage-configuration/DiskEncryption.jsx:39
 #: src/components/storage/cockpit-storage-integration/CheckStorageDialog.jsx:481
 #: src/components/storage/cockpit-storage-integration/CheckStorageDialog.jsx:487
+#: src/components/storage/storage-configuration/DiskEncryption.jsx:39
 msgid "Checking storage configuration"
 msgstr "S'està comprovant la configuració de l'emmagatzematge"
 
@@ -354,7 +369,7 @@ msgid "Click 'Next' again to proceed despite these warnings."
 msgstr "Torneu a fer clic a 'Següent' per continuar malgrat aquests avisos."
 
 #: src/components/storage/installation-method/InstallationDestination.jsx:376
-#: src/components/storage/installation-method/EncryptedDevices.jsx:181
+#: src/components/storage/installation-method/EncryptedDevices.jsx:193
 #: src/components/network/CockpitNetworkConfiguration.jsx:64
 msgid "Close"
 msgstr "Tanca"
@@ -363,8 +378,8 @@ msgstr "Tanca"
 msgid "Close storage editor"
 msgstr "Tanca l'editor d'emmagatzematge"
 
-#: src/components/source/InstallationSource.jsx:41
 #: src/components/source/SourceReviewDescription.jsx:34
+#: src/components/source/InstallationSource.jsx:41
 msgid "Closest mirror"
 msgstr "Rèplica més propera"
 
@@ -399,7 +414,7 @@ msgstr "Configurar els servidors NTP personalitzats"
 msgid "Configure network"
 msgstr "Configura la xarxa"
 
-#: src/components/storage/installation-method/SpecializedDisksSelect.jsx:35
+#: src/components/storage/installation-method/SpecializedDisksSelect.jsx:37
 msgid "Configure specialized & network disks"
 msgstr "Configura discs especialitzats i de xarxa"
 
@@ -419,8 +434,8 @@ msgstr "S'està configurant el sistema instal·lat"
 msgid "Configuring installation source..."
 msgstr "S'està configurant l'origen de la instal·lació..."
 
-#: src/components/storage/storage-configuration/DiskEncryption.jsx:96
 #: src/components/users/Accounts.jsx:208 src/components/users/Accounts.jsx:411
+#: src/components/storage/storage-configuration/DiskEncryption.jsx:96
 msgid "Confirm passphrase"
 msgstr "Confirmeu la paraula de pas"
 
@@ -428,8 +443,8 @@ msgstr "Confirmeu la paraula de pas"
 msgid "Continue"
 msgstr "Continua"
 
-#: src/components/installation/InstallationNonCriticalErrorDialog.jsx:43
 #: src/components/AnacondaWizardFooter.jsx:126
+#: src/components/installation/InstallationNonCriticalErrorDialog.jsx:43
 msgid "Continue installation"
 msgstr "Continueu la instal·lació"
 
@@ -506,8 +521,8 @@ msgstr "Descripció detallada del problema"
 msgid "Detected valid storage layout:"
 msgstr "S'ha detectat una disposició d'emmagatzematge vàlida:"
 
-#: src/components/storage/StorageReview.jsx:246
 #: src/components/storage/mount-point-mapping/MountPointMapping.jsx:614
+#: src/components/storage/StorageReview.jsx:246
 msgid "Device"
 msgstr "Dispositiu"
 
@@ -648,7 +663,7 @@ msgstr "Amaga la clau de l'API"
 msgid "Hide confirmed password"
 msgstr "Amaga la contrasenya confirmada"
 
-#: src/components/storage/installation-method/EncryptedDevices.jsx:166
+#: src/components/storage/installation-method/EncryptedDevices.jsx:178
 msgid "Hide passphrase"
 msgstr "Amaga la paraula de pas"
 
@@ -733,9 +748,9 @@ msgstr "Inicialitzant..."
 msgid "Initiator name"
 msgstr "Nom de l'iniciador"
 
-#: src/components/storage/scenarios/use-free-space/index.js:27
 #: src/components/storage/scenarios/use-configured-storage/index.js:25
 #: src/components/storage/scenarios/use-configured-storage/index.js:39
+#: src/components/storage/scenarios/use-free-space/index.js:27
 msgid "Install"
 msgstr "_Instal·la"
 
@@ -850,17 +865,17 @@ msgstr ""
 msgid "Location"
 msgstr "Ubicació"
 
-#: src/components/storage/installation-method/EncryptedDevices.jsx:147
+#: src/components/storage/installation-method/EncryptedDevices.jsx:158
 msgid "Locked devices"
 msgstr "Dispositius bloquejats"
 
 #: src/components/storage/installation-method/ISCSITarget.jsx:184
-#: src/components/storage/installation-method/ISCSITarget.jsx:304
+#: src/components/storage/installation-method/ISCSITarget.jsx:306
 #: src/components/login/LoginPage.jsx:118
 msgid "Log in"
 msgstr "Inicia _la sessió"
 
-#: src/components/storage/installation-method/ISCSITarget.jsx:266
+#: src/components/storage/installation-method/ISCSITarget.jsx:268
 msgid "Log in to iSCSI target $0"
 msgstr "Inicia la sessió a la destinació iSCSI $0"
 
@@ -903,14 +918,14 @@ msgstr ""
 msgid "Modern storage pooling"
 msgstr "Agrupament modern d'emmagatzematge"
 
-#: src/components/storage/StorageReview.jsx:250
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:222
 #: src/components/storage/mount-point-mapping/MountPointMapping.jsx:613
+#: src/components/storage/storage-configuration/PartitioningScheme.jsx:222
+#: src/components/storage/StorageReview.jsx:250
 msgid "Mount point"
 msgstr "Punt de muntatge"
 
-#: src/components/storage/scenarios/mount-point-mapping/index.js:23
 #: src/components/storage/mount-point-mapping/MountPointMapping.jsx:611
+#: src/components/storage/scenarios/mount-point-mapping/index.js:23
 msgid "Mount point assignment"
 msgstr "Assignació del punt de muntatge"
 
@@ -952,10 +967,16 @@ msgstr "Necessita com a mínim $0"
 msgid "Network"
 msgstr "Xarxa"
 
-#: src/components/network/index.js:20
 #: src/components/network/CockpitNetworkConfiguration.jsx:46
+#: src/components/network/index.js:20
 msgid "Network Configuration"
 msgstr "Configuració de Xarxa"
+
+#: src/components/storage/installation-method/FCOETarget.jsx:159
+#, fuzzy
+#| msgid "Network Name"
+msgid "Network interface"
+msgstr "Nom de la xarxa"
 
 #: src/components/error/Error.jsx:59
 msgid ""
@@ -979,8 +1000,8 @@ msgstr "El connector de xarxa ha fallat"
 msgid "Next"
 msgstr "Següent"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:618
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:162
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:618
 msgid "No devices"
 msgstr "Sense dispositius"
 
@@ -1063,14 +1084,14 @@ msgstr "Esquema de particions"
 msgid "Partitions (advanced)"
 msgstr "Particions (avançat)"
 
-#: src/components/storage/storage-configuration/DiskEncryption.jsx:93
-#: src/components/storage/installation-method/EncryptedDevices.jsx:150
-#: src/components/storage/installation-method/EncryptedDevices.jsx:157
 #: src/components/users/Accounts.jsx:205 src/components/users/Accounts.jsx:407
+#: src/components/storage/installation-method/EncryptedDevices.jsx:161
+#: src/components/storage/installation-method/EncryptedDevices.jsx:169
+#: src/components/storage/storage-configuration/DiskEncryption.jsx:93
 msgid "Passphrase"
 msgstr "Contrasenya"
 
-#: src/components/storage/installation-method/EncryptedDevices.jsx:114
+#: src/components/storage/installation-method/EncryptedDevices.jsx:122
 msgid "Passphrase did not match any locked device"
 msgstr "La contrasenya no coincideix amb cap dispositiu bloquejat"
 
@@ -1079,7 +1100,7 @@ msgid "Passphrases must match"
 msgstr "Les contrasenyes han de coincidir"
 
 #: src/components/storage/installation-method/ISCSITarget.jsx:152
-#: src/components/storage/installation-method/ISCSITarget.jsx:285
+#: src/components/storage/installation-method/ISCSITarget.jsx:287
 msgid "Password"
 msgstr "Contrasenya"
 
@@ -1102,6 +1123,13 @@ msgstr "informar manualment del problema"
 #: src/components/storage/installation-method/InstallationDestination.jsx:318
 msgid "Please select at least one disk to continue"
 msgstr "Seleccioneu almenys un disc per continuar"
+
+#: src/components/storage/installation-method/FCOETarget.jsx:155
+msgid ""
+"Please select the network interface which is connected to your FCoE switch."
+msgstr ""
+"Seleccioneu la interfície de xarxa que estigui connectada al vostre "
+"commutador FCoE."
 
 #: src/components/datetime/CustomNTPModal.jsx:198
 msgid "Pool"
@@ -1174,9 +1202,9 @@ msgid "Real hostname must be 64 characters or less"
 msgstr "El nom d'amfitrió real ha de tenir 64 caràcters o menys"
 
 #: src/components/error/Error.jsx:140
-#: src/components/installation/InstallationProgress.jsx:252
 #: src/components/AnacondaWizardFooter.jsx:84
 #: src/components/AnacondaWizardFooter.jsx:119
+#: src/components/installation/InstallationProgress.jsx:252
 msgid "Reboot"
 msgstr "Reiniciar"
 
@@ -1229,10 +1257,10 @@ msgstr "Registrat"
 msgid "Reinstall Fedora"
 msgstr "Torneu a instal·lar Fedora"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:429
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:616
 #: src/components/localization/Keyboard.jsx:157
 #: src/components/localization/Keyboard.jsx:161
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:429
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:616
 msgid "Remove"
 msgstr "Suprimeix"
 
@@ -1382,10 +1410,10 @@ msgstr "Certificat de client SSL"
 msgid "SSL verification"
 msgstr "Verificació SSL"
 
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:374
 #: src/components/localization/Keyboard.jsx:279
 #: src/components/review/Hostname.jsx:125
 #: src/components/datetime/CustomNTPModal.jsx:245
+#: src/components/storage/storage-configuration/PartitioningScheme.jsx:374
 msgid "Save"
 msgstr "Desa"
 
@@ -1493,7 +1521,7 @@ msgstr "Mostra la clau de l'API"
 msgid "Show confirmed password"
 msgstr "Mostra la contrasenya confirmada"
 
-#: src/components/storage/installation-method/EncryptedDevices.jsx:166
+#: src/components/storage/installation-method/EncryptedDevices.jsx:178
 msgid "Show passphrase"
 msgstr "Mostra la paraula de pas"
 
@@ -1505,8 +1533,8 @@ msgstr "Mostra la contrasenya"
 msgid "Simple and traditional layout"
 msgstr "Disposició senzilla i tradicional"
 
-#: src/components/storage/StorageReview.jsx:247
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:223
+#: src/components/storage/StorageReview.jsx:247
 msgid "Size"
 msgstr "Mida"
 
@@ -1527,8 +1555,8 @@ msgstr ""
 "Instal·lació de programari: s'ha completat la configuració de "
 "l'emmagatzematge. El programari s'instal·la al dispositiu."
 
-#: src/components/software/index.js:22 src/components/software/index.js:23
 #: src/components/review/ReviewConfiguration.jsx:274
+#: src/components/software/index.js:22 src/components/software/index.js:23
 msgid "Software selection"
 msgstr "Selecció de programari"
 
@@ -1619,8 +1647,8 @@ msgstr "Stratis"
 msgid "Strong"
 msgstr "Forta"
 
-#: src/components/subscription/index.js:21
 #: src/components/review/ReviewConfiguration.jsx:261
+#: src/components/subscription/index.js:21
 msgid "Subscription"
 msgstr "Subscripció"
 
@@ -1628,7 +1656,7 @@ msgstr "Subscripció"
 msgid "Successfully installed"
 msgstr "S'ha instal·lat correctament"
 
-#: src/components/storage/installation-method/EncryptedDevices.jsx:109
+#: src/components/storage/installation-method/EncryptedDevices.jsx:117
 msgid "Successfully unlocked $0."
 msgstr "S'ha desbloquejat $0 correctament."
 
@@ -1785,8 +1813,8 @@ msgstr ""
 "Per a utilitzar aquesta opció, redimensioneu o suprimiu les particions "
 "existents per a alliberar almenys $0."
 
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:224
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:158
+#: src/components/storage/storage-configuration/PartitioningScheme.jsx:224
 msgid "Type"
 msgstr "Tipus"
 
@@ -1811,11 +1839,11 @@ msgid "Undo last action"
 msgstr "Desfés l'última acció"
 
 #: src/components/storage/installation-method/EncryptedDevices.jsx:58
-#: src/components/storage/installation-method/EncryptedDevices.jsx:178
+#: src/components/storage/installation-method/EncryptedDevices.jsx:190
 msgid "Unlock"
 msgstr "Desbloqueja"
 
-#: src/components/storage/installation-method/EncryptedDevices.jsx:138
+#: src/components/storage/installation-method/EncryptedDevices.jsx:146
 msgid "Unlock encrypted devices"
 msgstr "Desbloquejar dispositius xifrats"
 
@@ -1826,6 +1854,20 @@ msgid ""
 msgstr ""
 "Desbloqueja les particions xifrades amb LUKS per mantenir les dades "
 "existents i mostrar més mètodes d'instal·lació."
+
+#: src/components/storage/installation-method/FCOETarget.jsx:168
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|FCoE"
+#| msgid "Use _DCB"
+msgid "Use DCB"
+msgstr "Utilitza _DCB"
+
+#: src/components/storage/installation-method/FCOETarget.jsx:175
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|FCoE"
+#| msgid "Use auto _VLAN"
+msgid "Use auto VLAN"
+msgstr "Utilitza auto _vlan"
 
 #: src/components/storage/scenarios/use-configured-storage/index.js:27
 #: src/components/storage/scenarios/use-configured-storage/index.js:41
@@ -1852,9 +1894,9 @@ msgstr "Usa el dispositiu RAID per a les particions automàtiques"
 msgid "User creation"
 msgstr "Creació d'usuari"
 
-#: src/components/storage/installation-method/ISCSITarget.jsx:144
-#: src/components/storage/installation-method/ISCSITarget.jsx:277
 #: src/components/users/Accounts.jsx:289
+#: src/components/storage/installation-method/ISCSITarget.jsx:144
+#: src/components/storage/installation-method/ISCSITarget.jsx:279
 msgid "User name"
 msgstr "Nom d'usuari"
 
@@ -1952,9 +1994,9 @@ msgstr "pas completat"
 msgid "current step"
 msgstr "pas actual"
 
-#: src/components/storage/StorageReview.jsx:168
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:401
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:415
+#: src/components/storage/StorageReview.jsx:168
 msgid "delete"
 msgstr "suprimeix"
 
@@ -4324,9 +4366,6 @@ msgstr "desfer"
 #~ msgid "Network Config Box"
 #~ msgstr "Requadre de configuració de la xarxa"
 
-#~ msgid "Network Name"
-#~ msgstr "Nom de la xarxa"
-
 #~ msgid "Network configuration is not available."
 #~ msgstr "La configuració de la xarxa no està disponible."
 
@@ -4699,13 +4738,6 @@ msgstr "desfer"
 #~ msgid "Please select new root password. You will have to type it twice."
 #~ msgstr ""
 #~ "Definiu una nova contrasenya de root. L'haureu d'escriure dues vegades."
-
-#~ msgid ""
-#~ "Please select the network interface which is connected to your FCoE "
-#~ "switch."
-#~ msgstr ""
-#~ "Seleccioneu la interfície de xarxa que estigui connectada al vostre "
-#~ "commutador FCoE."
 
 #~ msgid "Please select the timezone. Use numbers or type names directly"
 #~ msgstr ""
@@ -6100,14 +6132,6 @@ msgstr "desfer"
 #~ msgid "Use Network Time"
 #~ msgstr "Utilitza l'hora de xarxa"
 
-#~ msgctxt "GUI|Advanced Storage|FCoE"
-#~ msgid "Use _DCB"
-#~ msgstr "Utilitza _DCB"
-
-#~ msgctxt "GUI|Advanced Storage|FCoE"
-#~ msgid "Use auto _VLAN"
-#~ msgstr "Utilitza auto _vlan"
-
 #, python-format
 #~ msgid "Use of this product is subject to the license agreement found at %s"
 #~ msgstr ""
@@ -6693,10 +6717,6 @@ msgstr "desfer"
 #~ msgctxt "GUI|Network|Add Device Dialog"
 #~ msgid "_Add"
 #~ msgstr "_Afegeix"
-
-#~ msgctxt "GUI|Advanced Storage|FCoE"
-#~ msgid "_Add FCoE Disk(s)"
-#~ msgstr "_Afegeix disc(s) FCoE"
 
 #~ msgctxt "GUI|Storage"
 #~ msgid "_Add a disk..."

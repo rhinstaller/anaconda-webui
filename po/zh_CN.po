@@ -46,7 +46,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anaconda 32.22\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 13:41+0000\n"
+"POT-Creation-Date: 2026-12-15 22:08+0000\n"
 "PO-Revision-Date: 2026-10-06 09:25+0000\n"
 "Last-Translator: Kung Kun <kun17.kung317@silomails.com>\n"
 "Language-Team: Chinese (Simplified) <https://translate.fedoraproject.org/"
@@ -63,14 +63,14 @@ msgstr ""
 msgid "$0 $1"
 msgstr "$0 $1"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:343
 #: src/components/storage/installation-method/InstallationDestination.jsx:158
 #: src/components/storage/installation-method/InstallationDestination.jsx:265
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:343
 msgid "$0 ($1)"
 msgstr "$0 ($1)"
 
-#: src/components/storage/Common.jsx:58
 #: src/components/storage/cockpit-storage-integration/CheckStorageDialog.jsx:74
+#: src/components/storage/Common.jsx:58
 msgid "$0 error"
 msgid_plural "$0 errors"
 msgstr[0] "$0 个错误"
@@ -94,8 +94,8 @@ msgstr ""
 msgid "$0 is required, but only $1 is available."
 msgstr "需要 $0 ，但只有 $1 可用。"
 
-#: src/components/storage/Common.jsx:74
 #: src/components/storage/cockpit-storage-integration/CheckStorageDialog.jsx:90
+#: src/components/storage/Common.jsx:74
 msgid "$0 warning"
 msgid_plural "$0 warnings"
 msgstr[0] "$0 个警告"
@@ -108,15 +108,15 @@ msgstr "$0 将被删除"
 msgid "'$0' filesystem cannot be on an encrypted block device"
 msgstr "'$0' 文件系统不能位于加密块设备上"
 
-#: src/helpers/storage.js:302
+#: src/helpers/storage.js:346
 msgid "'$0' must be assigned to $1"
 msgstr "'$0' 必须分配给 $1"
 
-#: src/helpers/storage.js:305
+#: src/helpers/storage.js:349
 msgid "'$0' must be on a device formatted to '$1'"
 msgstr "'$0' 必须位于格式化为 '$1' 的设备上"
 
-#: src/helpers/storage.js:296
+#: src/helpers/storage.js:340
 msgid ""
 "'$0' must be on an EFI System Partition. The selected partition uses a FAT "
 "filesystem, but is not marked as an ESP. Set the partition type to EFI "
@@ -149,10 +149,25 @@ msgstr "关于"
 msgid "Account"
 msgstr "账户"
 
-#: src/components/storage/StorageReview.jsx:248
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:160
+#: src/components/storage/StorageReview.jsx:248
 msgid "Actions"
 msgstr "操作"
+
+#: src/components/storage/installation-method/FCOETarget.jsx:187
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|FCoE"
+#| msgid "_Add FCoE Disk(s)"
+msgid "Add FCoE disk(s)"
+msgstr "添加 FCoE 磁盘(_A)"
+
+#: src/components/storage/installation-method/FCOETarget.jsx:86
+#: src/components/storage/installation-method/FCOETarget.jsx:151
+#, fuzzy
+#| msgctxt "GUI|Installation Destination|Filter"
+#| msgid "Add _iSCSI Target..."
+msgid "Add FCoE target"
+msgstr "添加 iSCSI 对象 (_I)..."
 
 #: src/components/datetime/CustomNTPModal.jsx:232
 msgid "Add another server..."
@@ -195,7 +210,7 @@ msgstr "LVM 简单配置"
 msgid "All changes made in the storage editor take effect immediately."
 msgstr "在存储编辑器中所做的所有更改都会立即生效。"
 
-#: src/components/storage/installation-method/EncryptedDevices.jsx:133
+#: src/components/storage/installation-method/EncryptedDevices.jsx:141
 msgid "All devices using this passphrase will be unlocked"
 msgstr "所有使用此密码的设备都将被解锁"
 
@@ -288,7 +303,7 @@ msgstr ""
 "点击 \"继续\" ，则说明您了解并接受预发行版的风险，只将该软件用于测试和开发，"
 "并且愿意报告所有程序错误或问题，以便改进本软件。"
 
-#: src/components/storage/installation-method/ISCSITarget.jsx:273
+#: src/components/storage/installation-method/ISCSITarget.jsx:275
 #, fuzzy
 #| msgid "No credentials (discovery authentication disabled)"
 msgid "CHAP credentials for initiator authentication by target"
@@ -301,15 +316,16 @@ msgstr "无凭据（发现身份验证已禁用）"
 msgid "CHAP discovery authentication"
 msgstr "查找认证类型(_D)："
 
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:382
-#: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:72
-#: src/components/storage/installation-method/InstallationDestination.jsx:371
-#: src/components/storage/installation-method/ISCSITarget.jsx:208
-#: src/components/storage/installation-method/ISCSITarget.jsx:312
-#: src/components/storage/installation-method/ReclaimSpaceModal.jsx:229
 #: src/components/localization/Keyboard.jsx:282
 #: src/components/error/Error.jsx:163 src/components/review/Hostname.jsx:127
 #: src/components/datetime/CustomNTPModal.jsx:252
+#: src/components/storage/installation-method/ISCSITarget.jsx:208
+#: src/components/storage/installation-method/ISCSITarget.jsx:314
+#: src/components/storage/installation-method/ReclaimSpaceModal.jsx:229
+#: src/components/storage/installation-method/FCOETarget.jsx:195
+#: src/components/storage/installation-method/InstallationDestination.jsx:371
+#: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:72
+#: src/components/storage/storage-configuration/PartitioningScheme.jsx:382
 msgid "Cancel"
 msgstr "取消"
 
@@ -325,8 +341,8 @@ msgstr "检测到有效的存储布局："
 msgid "Cannot create this layout on the selected disks"
 msgstr "所选磁盘中没有足够剩余空间。"
 
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:427
 #: src/components/review/Hostname.jsx:125
+#: src/components/storage/storage-configuration/PartitioningScheme.jsx:427
 msgid "Change"
 msgstr "变更"
 
@@ -357,9 +373,9 @@ msgstr "此处所做的更改将立即影响系统。无法“撤消”。"
 msgid "Checking installation configuration..."
 msgstr "正在检查安装配置..."
 
-#: src/components/storage/storage-configuration/DiskEncryption.jsx:39
 #: src/components/storage/cockpit-storage-integration/CheckStorageDialog.jsx:481
 #: src/components/storage/cockpit-storage-integration/CheckStorageDialog.jsx:487
+#: src/components/storage/storage-configuration/DiskEncryption.jsx:39
 msgid "Checking storage configuration"
 msgstr "正在检查存储配置"
 
@@ -372,7 +388,7 @@ msgid "Click 'Next' again to proceed despite these warnings."
 msgstr "再次点击“下一步”以忽略这些警告继续操作。"
 
 #: src/components/storage/installation-method/InstallationDestination.jsx:376
-#: src/components/storage/installation-method/EncryptedDevices.jsx:181
+#: src/components/storage/installation-method/EncryptedDevices.jsx:193
 #: src/components/network/CockpitNetworkConfiguration.jsx:64
 msgid "Close"
 msgstr "关闭"
@@ -381,8 +397,8 @@ msgstr "关闭"
 msgid "Close storage editor"
 msgstr "关闭存储编辑器"
 
-#: src/components/source/InstallationSource.jsx:41
 #: src/components/source/SourceReviewDescription.jsx:34
+#: src/components/source/InstallationSource.jsx:41
 msgid "Closest mirror"
 msgstr "最近的镜像"
 
@@ -417,7 +433,7 @@ msgstr "配置自定义 NTP 服务器"
 msgid "Configure network"
 msgstr "配置网络"
 
-#: src/components/storage/installation-method/SpecializedDisksSelect.jsx:35
+#: src/components/storage/installation-method/SpecializedDisksSelect.jsx:37
 #, fuzzy
 #| msgid "Specialized & Network Disks"
 msgid "Configure specialized & network disks"
@@ -443,8 +459,8 @@ msgstr "正在配置已安装系统"
 msgid "Configuring installation source..."
 msgstr "正在设置安装源..."
 
-#: src/components/storage/storage-configuration/DiskEncryption.jsx:96
 #: src/components/users/Accounts.jsx:208 src/components/users/Accounts.jsx:411
+#: src/components/storage/storage-configuration/DiskEncryption.jsx:96
 msgid "Confirm passphrase"
 msgstr "确认密码"
 
@@ -452,8 +468,8 @@ msgstr "确认密码"
 msgid "Continue"
 msgstr "继续"
 
-#: src/components/installation/InstallationNonCriticalErrorDialog.jsx:43
 #: src/components/AnacondaWizardFooter.jsx:126
+#: src/components/installation/InstallationNonCriticalErrorDialog.jsx:43
 msgid "Continue installation"
 msgstr "继续安装"
 
@@ -534,8 +550,8 @@ msgstr "问题详述"
 msgid "Detected valid storage layout:"
 msgstr "检测到有效的存储布局："
 
-#: src/components/storage/StorageReview.jsx:246
 #: src/components/storage/mount-point-mapping/MountPointMapping.jsx:614
+#: src/components/storage/StorageReview.jsx:246
 msgid "Device"
 msgstr "设备"
 
@@ -680,7 +696,7 @@ msgstr "隐藏 PIN 密钥"
 msgid "Hide confirmed password"
 msgstr "隐藏确认的密码"
 
-#: src/components/storage/installation-method/EncryptedDevices.jsx:166
+#: src/components/storage/installation-method/EncryptedDevices.jsx:178
 msgid "Hide passphrase"
 msgstr "隐藏口令"
 
@@ -761,9 +777,9 @@ msgstr "初始化中..."
 msgid "Initiator name"
 msgstr "iSCSI 发起程序名称(_I)："
 
-#: src/components/storage/scenarios/use-free-space/index.js:27
 #: src/components/storage/scenarios/use-configured-storage/index.js:25
 #: src/components/storage/scenarios/use-configured-storage/index.js:39
+#: src/components/storage/scenarios/use-free-space/index.js:27
 msgid "Install"
 msgstr "安装"
 
@@ -874,17 +890,17 @@ msgstr "将两个密码框都留空以使用空密码。"
 msgid "Location"
 msgstr "位置"
 
-#: src/components/storage/installation-method/EncryptedDevices.jsx:147
+#: src/components/storage/installation-method/EncryptedDevices.jsx:158
 msgid "Locked devices"
 msgstr "锁定的设备"
 
 #: src/components/storage/installation-method/ISCSITarget.jsx:184
-#: src/components/storage/installation-method/ISCSITarget.jsx:304
+#: src/components/storage/installation-method/ISCSITarget.jsx:306
 #: src/components/login/LoginPage.jsx:118
 msgid "Log in"
 msgstr "登录"
 
-#: src/components/storage/installation-method/ISCSITarget.jsx:266
+#: src/components/storage/installation-method/ISCSITarget.jsx:268
 msgid "Log in to iSCSI target $0"
 msgstr ""
 
@@ -927,14 +943,14 @@ msgstr "父设备和子设备重新格式化选择不匹配。"
 msgid "Modern storage pooling"
 msgstr "已修改的存储"
 
-#: src/components/storage/StorageReview.jsx:250
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:222
 #: src/components/storage/mount-point-mapping/MountPointMapping.jsx:613
+#: src/components/storage/storage-configuration/PartitioningScheme.jsx:222
+#: src/components/storage/StorageReview.jsx:250
 msgid "Mount point"
 msgstr "挂载点"
 
-#: src/components/storage/scenarios/mount-point-mapping/index.js:23
 #: src/components/storage/mount-point-mapping/MountPointMapping.jsx:611
+#: src/components/storage/scenarios/mount-point-mapping/index.js:23
 msgid "Mount point assignment"
 msgstr "挂载点配置"
 
@@ -976,10 +992,16 @@ msgstr "至少需要 $0"
 msgid "Network"
 msgstr "网络"
 
-#: src/components/network/index.js:20
 #: src/components/network/CockpitNetworkConfiguration.jsx:46
+#: src/components/network/index.js:20
 msgid "Network Configuration"
 msgstr "网络配置"
+
+#: src/components/storage/installation-method/FCOETarget.jsx:159
+#, fuzzy
+#| msgid "Network Name"
+msgid "Network interface"
+msgstr "网络名称"
 
 #: src/components/error/Error.jsx:59
 msgid ""
@@ -1000,8 +1022,8 @@ msgstr "网络插件失败"
 msgid "Next"
 msgstr "下一个"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:618
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:162
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:618
 msgid "No devices"
 msgstr "无设备"
 
@@ -1084,14 +1106,14 @@ msgstr "分区选项"
 msgid "Partitions (advanced)"
 msgstr "分区（高级）"
 
-#: src/components/storage/storage-configuration/DiskEncryption.jsx:93
-#: src/components/storage/installation-method/EncryptedDevices.jsx:150
-#: src/components/storage/installation-method/EncryptedDevices.jsx:157
 #: src/components/users/Accounts.jsx:205 src/components/users/Accounts.jsx:407
+#: src/components/storage/installation-method/EncryptedDevices.jsx:161
+#: src/components/storage/installation-method/EncryptedDevices.jsx:169
+#: src/components/storage/storage-configuration/DiskEncryption.jsx:93
 msgid "Passphrase"
 msgstr "密码"
 
-#: src/components/storage/installation-method/EncryptedDevices.jsx:114
+#: src/components/storage/installation-method/EncryptedDevices.jsx:122
 msgid "Passphrase did not match any locked device"
 msgstr "密码与任何锁定的设备都不匹配"
 
@@ -1100,7 +1122,7 @@ msgid "Passphrases must match"
 msgstr "密码必须匹配"
 
 #: src/components/storage/installation-method/ISCSITarget.jsx:152
-#: src/components/storage/installation-method/ISCSITarget.jsx:285
+#: src/components/storage/installation-method/ISCSITarget.jsx:287
 msgid "Password"
 msgstr "密码"
 
@@ -1125,6 +1147,11 @@ msgstr "手动报告问题"
 #: src/components/storage/installation-method/InstallationDestination.jsx:318
 msgid "Please select at least one disk to continue"
 msgstr "请至少选择一个磁盘以继续"
+
+#: src/components/storage/installation-method/FCOETarget.jsx:155
+msgid ""
+"Please select the network interface which is connected to your FCoE switch."
+msgstr "请选择已连接到您的 FCoE 交换机的网络接口。"
 
 #: src/components/datetime/CustomNTPModal.jsx:198
 msgid "Pool"
@@ -1200,9 +1227,9 @@ msgid "Real hostname must be 64 characters or less"
 msgstr "实际主机名必须不超过 64 个字符"
 
 #: src/components/error/Error.jsx:140
-#: src/components/installation/InstallationProgress.jsx:252
 #: src/components/AnacondaWizardFooter.jsx:84
 #: src/components/AnacondaWizardFooter.jsx:119
+#: src/components/installation/InstallationProgress.jsx:252
 msgid "Reboot"
 msgstr "重启"
 
@@ -1256,10 +1283,10 @@ msgstr "已注册。"
 msgid "Reinstall Fedora"
 msgstr "重新安装 Fedora"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:429
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:616
 #: src/components/localization/Keyboard.jsx:157
 #: src/components/localization/Keyboard.jsx:161
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:429
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:616
 msgid "Remove"
 msgstr "删除"
 
@@ -1402,10 +1429,10 @@ msgstr ""
 msgid "SSL verification"
 msgstr ""
 
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:374
 #: src/components/localization/Keyboard.jsx:279
 #: src/components/review/Hostname.jsx:125
 #: src/components/datetime/CustomNTPModal.jsx:245
+#: src/components/storage/storage-configuration/PartitioningScheme.jsx:374
 msgid "Save"
 msgstr "保存"
 
@@ -1509,7 +1536,7 @@ msgstr "显示 PIN 密钥"
 msgid "Show confirmed password"
 msgstr "显示确认密码"
 
-#: src/components/storage/installation-method/EncryptedDevices.jsx:166
+#: src/components/storage/installation-method/EncryptedDevices.jsx:178
 msgid "Show passphrase"
 msgstr "显示密码"
 
@@ -1523,8 +1550,8 @@ msgstr "显示密码"
 msgid "Simple and traditional layout"
 msgstr "更改分区布局"
 
-#: src/components/storage/StorageReview.jsx:247
 #: src/components/storage/storage-configuration/PartitioningScheme.jsx:223
+#: src/components/storage/StorageReview.jsx:247
 msgid "Size"
 msgstr "大小"
 
@@ -1542,8 +1569,8 @@ msgid ""
 "being installed onto your device."
 msgstr "软件安装：存储配置完成。该软件现在正在安装到您的设备上。"
 
-#: src/components/software/index.js:22 src/components/software/index.js:23
 #: src/components/review/ReviewConfiguration.jsx:274
+#: src/components/software/index.js:22 src/components/software/index.js:23
 msgid "Software selection"
 msgstr "软件选择"
 
@@ -1639,8 +1666,8 @@ msgstr ""
 msgid "Strong"
 msgstr "强"
 
-#: src/components/subscription/index.js:21
 #: src/components/review/ReviewConfiguration.jsx:261
+#: src/components/subscription/index.js:21
 #, fuzzy
 #| msgid "Description"
 msgid "Subscription"
@@ -1650,7 +1677,7 @@ msgstr "描述"
 msgid "Successfully installed"
 msgstr "安装成功"
 
-#: src/components/storage/installation-method/EncryptedDevices.jsx:109
+#: src/components/storage/installation-method/EncryptedDevices.jsx:117
 msgid "Successfully unlocked $0."
 msgstr "成功解锁 $0。"
 
@@ -1795,8 +1822,8 @@ msgid ""
 "$0."
 msgstr "要使用此选项，请调整大小或删除现有分区以释放至少 $0。"
 
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:224
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:158
+#: src/components/storage/storage-configuration/PartitioningScheme.jsx:224
 msgid "Type"
 msgstr "类型"
 
@@ -1827,11 +1854,11 @@ msgid "Undo last action"
 msgstr "撤销上次动作"
 
 #: src/components/storage/installation-method/EncryptedDevices.jsx:58
-#: src/components/storage/installation-method/EncryptedDevices.jsx:178
+#: src/components/storage/installation-method/EncryptedDevices.jsx:190
 msgid "Unlock"
 msgstr "解锁"
 
-#: src/components/storage/installation-method/EncryptedDevices.jsx:138
+#: src/components/storage/installation-method/EncryptedDevices.jsx:146
 msgid "Unlock encrypted devices"
 msgstr "解锁加密设备"
 
@@ -1840,6 +1867,20 @@ msgid ""
 "Unlock encrypted partitions to keep existing data and show more installation "
 "methods."
 msgstr "解锁加密分区以保留现有数据并显示更多安装方法。"
+
+#: src/components/storage/installation-method/FCOETarget.jsx:168
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|FCoE"
+#| msgid "Use _DCB"
+msgid "Use DCB"
+msgstr "使用 _DCB"
+
+#: src/components/storage/installation-method/FCOETarget.jsx:175
+#, fuzzy
+#| msgctxt "GUI|Advanced Storage|FCoE"
+#| msgid "Use auto _VLAN"
+msgid "Use auto VLAN"
+msgstr "使用自动 VLAN(V)"
 
 #: src/components/storage/scenarios/use-configured-storage/index.js:27
 #: src/components/storage/scenarios/use-configured-storage/index.js:41
@@ -1866,9 +1907,9 @@ msgstr "使用 RAID 设备进行自动分区"
 msgid "User creation"
 msgstr "创建用户"
 
-#: src/components/storage/installation-method/ISCSITarget.jsx:144
-#: src/components/storage/installation-method/ISCSITarget.jsx:277
 #: src/components/users/Accounts.jsx:289
+#: src/components/storage/installation-method/ISCSITarget.jsx:144
+#: src/components/storage/installation-method/ISCSITarget.jsx:279
 msgid "User name"
 msgstr "用户名"
 
@@ -1959,9 +2000,9 @@ msgstr "已完成操作"
 msgid "current step"
 msgstr "当前操作"
 
-#: src/components/storage/StorageReview.jsx:168
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:401
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:415
+#: src/components/storage/StorageReview.jsx:168
 msgid "delete"
 msgstr "删除"
 
@@ -4264,9 +4305,6 @@ msgstr "撤消"
 #~ msgid "Network Config Box"
 #~ msgstr "网络配置"
 
-#~ msgid "Network Name"
-#~ msgstr "网络名称"
-
 #~ msgid "Network configuration is not available."
 #~ msgstr "网络配置不可用。"
 
@@ -4603,11 +4641,6 @@ msgstr "撤消"
 
 #~ msgid "Please select new root password. You will have to type it twice."
 #~ msgstr "请设置新 root 密码。您需要输入两次。"
-
-#~ msgid ""
-#~ "Please select the network interface which is connected to your FCoE "
-#~ "switch."
-#~ msgstr "请选择已连接到您的 FCoE 交换机的网络接口。"
 
 #~ msgid "Please select the timezone. Use numbers or type names directly"
 #~ msgstr "请选择时区。使用数字或直接输入名称"
@@ -6014,14 +6047,6 @@ msgstr "撤消"
 #~ msgid "Use Network Time"
 #~ msgstr "使用网络时间"
 
-#~ msgctxt "GUI|Advanced Storage|FCoE"
-#~ msgid "Use _DCB"
-#~ msgstr "使用 _DCB"
-
-#~ msgctxt "GUI|Advanced Storage|FCoE"
-#~ msgid "Use auto _VLAN"
-#~ msgstr "使用自动 VLAN(V)"
-
 #, python-format
 #~ msgid "Use of this product is subject to the license agreement found at %s"
 #~ msgstr "使用本产品需要遵守此许可协议 %s"
@@ -6557,10 +6582,6 @@ msgstr "撤消"
 #~ msgctxt "GUI|Network|Add Device Dialog"
 #~ msgid "_Add"
 #~ msgstr "添加(_A)"
-
-#~ msgctxt "GUI|Advanced Storage|FCoE"
-#~ msgid "_Add FCoE Disk(s)"
-#~ msgstr "添加 FCoE 磁盘(_A)"
 
 #~ msgctxt "GUI|Storage"
 #~ msgid "_Add a disk..."
