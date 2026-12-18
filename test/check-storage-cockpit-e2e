@@ -224,7 +224,7 @@ class TestStorageCockpitIntegration_E2E(VirtInstallMachineCase, StorageCase):
         Expected results:
             - The install process should complete successfully and the installed system should boot as expected.
             - The expected partition layout should be created on the target device(s).
-            - The disk-based swap partition should be configured in /etc/fstab of the installed system.
+            - The swap partition should be recorded in /etc/fstab and in the generated kickstart.
             - The disk-based swap partition should be active (you can check /proc/swaps or the output of swapon --show).
         """
         b = self.browser
@@ -268,13 +268,13 @@ class TestStorageCockpitIntegration_E2E(VirtInstallMachineCase, StorageCase):
             part = next(part for part in vda["children"] if part["name"] == dev)
             self.assertEqual(part["mountpoints"], [mountpoint])
 
-        # Check that the swap partition is configured in /etc/fstab of the installed system
-        # (the swap activation check below could pass without it thanks to
-        # systemd-gpt-auto-generator, but the fstab entry is needed e.g. for swap on LVM)
-        fstab = m.execute("cat /etc/fstab")
-        self.assertIn("swap", fstab.split())
+        kickstart = m.execute("cat /root/anaconda-ks.cfg")
+        mount_commands = [line.split()[:3] for line in kickstart.splitlines() if line.startswith("mount ")]
+        self.assertEqual([line for line in mount_commands if line[1] == "/dev/vda4"], [["mount", "/dev/vda4", "none"]])
 
-        # Check that the swap partition is active
+        # GPT swap can be active even without a corresponding fstab entry.
+        swap_sources = m.execute("findmnt --fstab --evaluate --types swap --noheadings --output SOURCE")
+        self.assertIn("/dev/vda4", swap_sources.splitlines())
         self.assertIn("/dev/vda4", m.execute("swapon --show"))
 
 
