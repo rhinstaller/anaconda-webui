@@ -164,6 +164,7 @@ class TestStorageMountPoints(VirtInstallMachineCase, StorageCase):
         b = self.browser
         i = Installer(b, self.machine)
         s = Storage(b, self.machine)
+        r = Review(b, self.machine)
 
         i.open()
         i.reach(i.steps.INSTALLATION_METHOD)
@@ -186,6 +187,14 @@ class TestStorageMountPoints(VirtInstallMachineCase, StorageCase):
         swaps = [request for request in requests if request["format-type"] == "swap"]
         self.assertEqual([(request["mount-point"], request["reformat"]) for request in swaps],
                          [("none", False), ("none", False)])
+
+        r.check_disk("vda", "16.1 GB vda (Virtio Block Device)")
+        r.check_disk_row("vda", "/boot/efi", "vda1", EFI_PARTITION_DEFAULT_SIZE_MB, False)
+        r.check_disk_row("vda", "/boot", "vda2", "1.07 GB", False)
+        r.check_disk_row("vda", "/", "vda3", "10.7 GB", True, "xfs")
+        r.check_disk_row("vda", "swap", "vda4", "268 MB", False)
+        r.check_disk_row("vda", "swap", "vda5", "268 MB", False)
+        b.wait_not_present('#storage-review-table-vda tr[data-device="vda6"]')
 
     def _testNoRootMountPoint_partition_disk(self):
         b = self.browser
