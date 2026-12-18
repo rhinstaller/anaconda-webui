@@ -455,6 +455,14 @@ class StorageDBus():
 
         return ret.split('s ')[1].strip().strip('"')
 
+    def dbus_get_manual_partitioning_requests(self, partitioning):
+        ret = self.machine.execute(f'busctl --address="{self._bus_address}" --json=short \
+            get-property \
+            {STORAGE_SERVICE} \
+            {partitioning} \
+            {STORAGE_INTERFACE}.Partitioning.Manual Requests')
+        return [{name: value["data"] for name, value in request.items()} for request in json.loads(ret)["data"]]
+
     def dbus_get_created_partitioning(self):
         ret = self.machine.execute(f'busctl --address="{self._bus_address}" \
             get-property  \

@@ -195,7 +195,7 @@ export const getLockedEncryptedDevices = (selectedDisks, deviceData) => {
 export const hasDuplicateFields = (requests, fieldName) => {
     let _requests = requests;
     if (fieldName === "mount-point") {
-        /* Swap devices have empty mount points and multiple swap devices are allowed
+        /* Swap devices have no mount path and multiple swap devices are allowed
          * so we need to remove these before checking for duplicates
          */
         _requests = requests.filter(r => r["format-type"] !== "swap");
@@ -351,7 +351,7 @@ export const getMountPointFormatConstraintError = ({ constraint, device, devices
 
 /* Filter requests to remove devices that should not be sent to the backend.
  * Keeps:
- * - Requests with reformat set to true or with specified mount points
+ * - Requests to reformat, mount, or use a device as swap
  *
  * Note: Devices whose parent is reformatted are already filtered by the frontend
  * (via isChildReformatValid in isReformatInvalid), so we don't need to check here.
@@ -365,12 +365,13 @@ export const getMountPointFormatConstraintError = ({ constraint, device, devices
 export const filterPartitioningRequests = (requests) => {
     return requests.filter(request => {
         // Handle both DBus variant format and plain format
-        const mountPoint = request["mount-point"];
-        const hasMountPoint = mountPoint &&
-                             mountPoint !== "none";
+        const mountPoint = request["mount-point"]?.v ?? request["mount-point"];
+        const formatType = request["format-type"]?.v ?? request["format-type"];
+        const reformat = request.reformat?.v ?? request.reformat;
+        const hasMountPoint = mountPoint && mountPoint !== "none";
+        const assignedSwap = formatType === "swap" && mountPoint === "none";
 
-        // Keep requests with mount points or reformatted
-        return request.reformat || hasMountPoint;
+        return reformat || hasMountPoint || assignedSwap;
     });
 };
 
