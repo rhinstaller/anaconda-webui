@@ -38,6 +38,9 @@ def download_from_copr(copr_repo, packages):
 def fetch_rpms(image, compose):
     global destdir, releasever, repodir
 
+    # Extra options for downloads from the distribution repositories
+    distro_repo_opts = ""
+
     scenario = os.environ.get("TEST_SCENARIO")
     custom_iso = os.environ.get("TEST_CUSTOM_ISO")
 
@@ -51,12 +54,16 @@ def fetch_rpms(image, compose):
     repodir = os.path.join(destdir, "repos")
     os.makedirs(repodir, exist_ok=True)
 
-    # If compose is specified enable the custom compose repository and disable the existing ones
+    # If compose is specified, download distribution packages only from the custom compose repository,
+    # using a private reposdir
     if compose:
         compose_base_url = get_compose_url(compose)
         repo_url = f"{compose_base_url}/compose/Everything/x86_64/os/"
-        run("sed -i 's/enabled=1/enabled=0/' /usr/share/dnf5/repos.d/*.repo")
-        run(f"dnf -y config-manager addrepo --set=baseurl={repo_url}")
+        compose_repodir = os.path.join(repodir, "compose")
+        os.makedirs(compose_repodir)
+        with open(os.path.join(compose_repodir, "compose.repo"), "w") as f:
+            f.write(f"[compose]\nbaseurl={repo_url}\ngpgcheck=0\n")
+        distro_repo_opts = f"--setopt=reposdir={compose_repodir} --repo compose"
 
     # Pull cockpit dependencies from the image default compose
     # unless we are testing a PR on cockpit-project/cockpit, then pull it from the PR COPR repo
@@ -78,7 +85,7 @@ def fetch_rpms(image, compose):
                            "anaconda-webui anaconda-webui-browser-ext anaconda-webui-opener-firefox")
     elif compose:
         # If we are testing a custom compose download the anaconda-webui from the compose
-        run(f"dnf download --destdir {destdir} --releasever {releasever} anaconda-webui")
+        run(f"dnf download --destdir {destdir} --releasever {releasever} {distro_repo_opts} anaconda-webui")
 
     if compose or custom_iso:
         # If we are testing a custom compose or a custom ISO do *not* download the blivet packages, they are in the ISO already
@@ -110,7 +117,7 @@ def fetch_rpms(image, compose):
     # FIXME boot.iso on rawhide does not currently contain the new anaconda-webui dependencies
     # This will change once we include this changes upstream and start building boot.iso with the new dependencies
     # Then we can enable this only for the various scenarios above
-    run(f"dnf download --destdir {destdir} --releasever {releasever} {missing_packages}")
+    run(f"dnf download --destdir {destdir} --releasever {releasever} {distro_repo_opts} {missing_packages}")
 
     shutil.rmtree(repodir)
 
