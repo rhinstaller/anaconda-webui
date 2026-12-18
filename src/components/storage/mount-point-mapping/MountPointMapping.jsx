@@ -193,9 +193,8 @@ const MountPointColumn = ({ handleRequestChange, idPrefix, isRecommendedMountPoi
 
     const [mountPointText, setMountPointText] = useState(mountpoint);
 
-    const duplicatedMountPoint = isDuplicateRequestField(requests, "mount-point", mountpoint);
-
-    const swapMountpoint = mountpoint === "swap";
+    const isSwap = request["format-type"] === "swap";
+    const duplicatedMountPoint = !isSwap && isDuplicateRequestField(requests, "mount-point", mountpoint);
 
     useEffect(() => {
         setMountPointText(request["mount-point"] || "");
@@ -204,13 +203,13 @@ const MountPointColumn = ({ handleRequestChange, idPrefix, isRecommendedMountPoi
     return (
         <Flex direction={{ default: "column" }} spaceItems={{ default: "spaceItemsNone" }}>
             <Flex spaceItems={{ default: "spaceItemsMd" }} flexWrap={{ default: "nowrap" }}>
-                {((isRequiredMountPoint || isRecommendedMountPoint) && !duplicatedMountPoint) || swapMountpoint
+                {((isRequiredMountPoint || isRecommendedMountPoint) && !duplicatedMountPoint) || isSwap
                     ? (
                         <FlexItem
                           className={idPrefix + "__mountpoint-text"}
                           id={idPrefix}
                         >
-                            {mountpoint || request["format-type"]}
+                            {isSwap ? "swap" : mountpoint || request["format-type"]}
                         </FlexItem>
                     )
                     : <TextInput
@@ -248,6 +247,8 @@ export const DeviceColumnSelect = ({
     const [isOpen, setIsOpen] = useState(false);
 
     const device = request["device-spec"];
+    // A swap assignment has no filesystem path to carry over to another device.
+    const mountPoint = request["format-type"] === "swap" ? "" : request["mount-point"];
     const optionGroups = {};
 
     for (const device of devices) {
@@ -312,11 +313,11 @@ export const DeviceColumnSelect = ({
           variant="single"
           onOpenChange={setIsOpen}
           onSelect={(_, selection) => {
-              handleRequestChange({ deviceSpec: selection, mountPoint: request["mount-point"], requestIndex });
+              handleRequestChange({ deviceSpec: selection, mountPoint, requestIndex });
               setIsOpen(false);
           }}
           onClear={() => {
-              handleRequestChange({ deviceSpec: "", mountPoint: request["mount-point"], requestIndex });
+              handleRequestChange({ deviceSpec: "", mountPoint, requestIndex });
               setIsOpen(false);
           }}
           popperProps={{ appendTo: "inline" }}
@@ -521,7 +522,7 @@ const getNewRequestProps = ({ deviceSpec, mountPoint, reformat, requests }) => {
     if (deviceSpec !== undefined) {
         newProps["device-spec"] = deviceSpec;
         if (newProps["format-type"] === "swap") {
-            newProps["mount-point"] = "swap";
+            newProps["mount-point"] = "none";
         }
     }
     if (reformat !== undefined) {
@@ -571,7 +572,7 @@ const RequestsTable = ({
             const newRequest = (
                 getNewRequestProps({
                     deviceSpec,
-                    mountPoint: mountPoint || newRequestProps.mountPoint,
+                    mountPoint: mountPoint ?? newRequestProps["mount-point"],
                     reformat: reformat !== undefined ? reformat : newRequestProps.reformat,
                     requests
                 })

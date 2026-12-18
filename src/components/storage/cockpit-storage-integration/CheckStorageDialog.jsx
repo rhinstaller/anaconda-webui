@@ -150,17 +150,17 @@ const preparePartitioning = async ({ devices, newMountPoints, onFail }) => {
                 const existingRequestIndex = (
                     requests.findIndex(request => request["device-spec"].v === deviceSpec)
                 );
-
+                const mountPoint = type === "swap" ? "none" : dir;
                 if (existingRequestIndex !== -1) {
                     requests[existingRequestIndex] = {
                         ...requests[existingRequestIndex],
                         "device-spec": cockpit.variant("s", deviceSpec),
-                        "mount-point": cockpit.variant("s", dir || type),
+                        "mount-point": cockpit.variant("s", mountPoint),
                     };
                 } else {
                     requests.push({
                         "device-spec": cockpit.variant("s", deviceSpec),
-                        "mount-point": cockpit.variant("s", dir || type),
+                        "mount-point": cockpit.variant("s", mountPoint),
                     });
                 }
             } else if (subvolumes) {
