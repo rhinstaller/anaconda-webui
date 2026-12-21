@@ -147,8 +147,12 @@ const updatePartitioningRequests = ({ newRequests, partitioning, requests }) => 
         const newRequestIndex = newRequests.findIndex(r => r["device-spec"] === backendRequest["device-spec"]);
 
         if (newRequestIndex === -1) {
-            // When a 'device' is not selected in the front-end set the mount-point to empty string
-            backendRequests[backendRequestIndex]["mount-point"] = "";
+            // Deselecting a device cancels both its mount point and its reformat.
+            backendRequests[backendRequestIndex] = {
+                ...backendRequest,
+                "mount-point": "",
+                reformat: false,
+            };
         } else if (newRequests[newRequestIndex]?.["device-spec"]) {
             //  Otherwise sync the object from the front-end to back-end
             backendRequests[backendRequestIndex] = newRequests[newRequestIndex];

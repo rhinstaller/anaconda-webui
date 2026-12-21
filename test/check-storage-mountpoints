@@ -181,12 +181,26 @@ class TestStorageMountPoints(VirtInstallMachineCase, StorageCase):
 
         b.wait_not_present(f"{s.table_row(4)} :contains('Duplicate mount point.')")
         b.wait_not_present(f"{s.table_row(5)} :contains('Duplicate mount point.')")
+
+        # Removing a swap assignment must also cancel its pending reformat.
+        s.add_mountpoint_row()
+        s.select_mountpoint_row_device(6, "vda6")
+        s.select_mountpoint_row_reformat(6)
+        partitioning = s.dbus_get_created_partitioning()[-1]
+        b.wait(lambda: any(
+            request["device-spec"] == "vda6" and request["reformat"]
+            for request in s.dbus_get_manual_partitioning_requests(partitioning)
+        ))
+        s.remove_mountpoint_row(6, 6)
+
         i.reach(i.steps.REVIEW)
 
         requests = s.dbus_get_manual_partitioning_requests(s.dbus_get_applied_partitioning())
         swaps = [request for request in requests if request["format-type"] == "swap"]
-        self.assertEqual([(request["mount-point"], request["reformat"]) for request in swaps],
-                         [("none", False), ("none", False)])
+        self.assertCountEqual(
+            [(request["device-spec"], request["mount-point"], request["reformat"]) for request in swaps],
+            [("vda4", "none", False), ("vda5", "none", False)],
+        )
 
         r.check_disk("vda", "16.1 GB vda (Virtio Block Device)")
         r.check_disk_row("vda", "/boot/efi", "vda1", EFI_PARTITION_DEFAULT_SIZE_MB, False)
