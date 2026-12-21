@@ -9,7 +9,7 @@ from language import Language
 from payload_dnf import PayloadDNF
 from progress import Progress
 from review import Review
-from storage import EFI_PARTITION_DEFAULT_SIZE_MB, Storage
+from storage import EFI_PARTITION_DEFAULT_SIZE, EFI_PARTITION_DEFAULT_SIZE_MB, Storage
 from testlib import test_main, timeout  # pylint: disable=import-error
 from timezone import DateAndTime
 from users import Users, create_user, override_user_interface_conf_keys
@@ -123,6 +123,60 @@ class TestKickstartAutomatedPause(VirtInstallMachineCase):
 
         b.wait_visible("#anaconda-screen-accounts-root-account-enable-root-account:not(:disabled)")
         b.wait_visible("#anaconda-screen-accounts-create-account-set-user-account:not(:disabled)")
+
+
+class TestKickstartMountPointMapping(VirtInstallMachineCase):
+    provision = {
+        "machine1": {
+            "kickstart_file_name": "TestKickstartMountPointMapping-testReuseSwap.ks",
+            "payload_type": "dnf",
+            "memory_mb": INSTALLER_VM_MEMORY_MB,
+            "pause_at_summary": True,
+        },
+    }
+
+    def _testReuseSwap_partition_disk(self):
+        s = Storage(self.browser, self.machine)
+        s.partition_disk("/dev/vda", [
+            (EFI_PARTITION_DEFAULT_SIZE, "efi"),
+            ("1GiB", "ext4"),
+            ("10GiB", "xfs"),
+            ("256MiB", "swap"),
+        ])
+
+    def testReuseSwap(self):
+        """
+        Description:
+            Test mount point mapping defined in kickstart is consistent with
+            interactive configuration.
+
+        Expected results:
+            - When configuring mount-point-mapping interactively the kickstart swap
+            assignment is preserved
+        """
+        b = self.browser
+        i = Installer(b, self.machine, scenario="mount-point-mapping")
+        r = Review(b, self.machine)
+        s = Storage(b, self.machine)
+
+        i.open(step=i.steps.REVIEW)
+        r.check_disk_row("vda", "swap", "vda4", "268 MB", False)
+        requests = s.dbus_get_manual_partitioning_requests(s.dbus_get_applied_partitioning())
+        swap = next(request for request in requests if request["device-spec"] == "vda4")
+        self.assertEqual((swap["mount-point"], swap["format-type"], swap["reformat"]), ("none", "", False))
+
+        i.reach_on_sidebar(i.steps.INSTALLATION_METHOD)
+        s.check_scenario_selected("use-configured-storage-kickstart")
+        s.select_mountpoint()
+        s.check_mountpoint_row(4, "swap", "vda4")
+        s.check_mountpoint_row_reformat(4, False)
+        i.reach(i.steps.ACCOUNTS)
+        i.reach(i.steps.REVIEW)
+
+        requests = s.dbus_get_manual_partitioning_requests(s.dbus_get_applied_partitioning())
+        swap = next(request for request in requests if request["device-spec"] == "vda4")
+        self.assertEqual((swap["mount-point"], swap["format-type"], swap["reformat"]), ("none", "swap", False))
+        r.check_disk_row("vda", "swap", "vda4", "268 MB", False)
 
 
 class TestKickstartAutomatedWarning(VirtInstallMachineCase):

@@ -691,7 +691,8 @@ export const usePartitioningReuse = () => {
                     return newReq;
                 }
                 const oldReq = previousRequestsRef.current.find(old => old["device-spec"] === newReq["device-spec"]);
-                return oldReq || newReq;
+                // Kickstart can reuse an existing format without naming it.
+                return oldReq ? { ...oldReq, "format-type": oldReq["format-type"] || newReq["format-type"] } : newReq;
             });
 
             mergedRequestsRef.current = _mergedRequests;
