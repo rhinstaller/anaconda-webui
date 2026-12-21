@@ -39,9 +39,10 @@ import "./StorageReview.scss";
 
 const _ = cockpit.gettext;
 const idPrefix = "storage-review";
+const isSwapDevice = (devices, device) => devices[device]?.formatData.type.v === "swap";
 
 export const StorageReview = ({ isReviewScreen = false }) => {
-    const { diskSelection, partitioning } = useContext(StorageContext);
+    const { appliedPartitioning, diskSelection, partitioning } = useContext(StorageContext);
     const originalDevices = useOriginalDevices();
     const actions = usePlannedActions();
     const mountPoints = usePlannedMountPoints();
@@ -49,16 +50,30 @@ export const StorageReview = ({ isReviewScreen = false }) => {
     const requiredSpace = useRequiredSpace();
     const freeSpace = useFreeSpaceForSystem();
 
+    const requests = partitioning.requests ?? [];
+    let manualSwapDevices;
+    if (partitioning.method === "MANUAL") {
+        // Only use requests for the plan being shown. Ignore unassigned devices
+        // and check the resulting format, since the request can omit it.
+        manualSwapDevices = partitioning.path === appliedPartitioning
+            ? new Set(requests
+                    .filter(request => request["mount-point"] === "none" || request.reformat)
+                    .map(request => request["device-spec"])
+                    .filter(device => isSwapDevice(devices, device)))
+            : [];
+    }
+
     return (
         <StorageReviewLayout
           actions={actions}
           devices={devices}
           freeSpace={freeSpace}
           isReviewScreen={isReviewScreen}
+          manualSwapDevices={manualSwapDevices}
           mountPoints={mountPoints}
           originalDevices={originalDevices}
           requiredSpace={requiredSpace}
-          requests={partitioning.requests}
+          requests={requests}
           selectedDisks={diskSelection.selectedDisks}
         />
     );
@@ -73,13 +88,14 @@ export const StorageReviewLayout = ({
     freeSpace,
     isPreview = false,
     isReviewScreen = false,
+    manualSwapDevices,
     mountPoints,
     originalDevices,
     requests = [],
     requiredSpace,
     selectedDisks,
 }) => {
-    const diskProps = { actions, devices, freeSpace, isReviewScreen, mountPoints, originalDevices, requests, requiredSpace };
+    const diskProps = { actions, devices, freeSpace, isReviewScreen, manualSwapDevices, mountPoints, originalDevices, requests, requiredSpace };
 
     if (!isPreview) {
         return (
@@ -151,6 +167,7 @@ const getDiskContent = ({
     freeSpace,
     isPreview,
     isReviewScreen,
+    manualSwapDevices,
     mountPoints,
     originalDevices,
     requests,
@@ -308,8 +325,14 @@ const getDiskContent = ({
                 }
             });
 
-    const swap = Object.keys(devices).find(device => devices[device].formatData.type.v === "swap");
-    if (swap) {
+    let swapDevices = manualSwapDevices;
+    if (swapDevices === undefined) {
+        // Other partitioning methods and the preview have no per-device requests.
+        const swap = Object.keys(devices).find(device => isSwapDevice(devices, device));
+        swapDevices = swap ? [swap] : [];
+    }
+
+    for (const swap of swapDevices) {
         const parents = getDeviceAncestors(devices, swap);
 
         if (parents.includes(disk) || swap === disk) {
