@@ -6,7 +6,6 @@ import cockpit from "cockpit";
 
 import React, { useState } from "react";
 import {
-    ActionGroup,
     Button,
     Form,
     FormGroup,
@@ -15,7 +14,6 @@ import {
 import {
     Card,
     CardBody,
-    CardTitle
 } from "@patternfly/react-core/dist/esm/components/Card";
 import { HelperText, HelperTextItem } from "@patternfly/react-core/dist/esm/components/HelperText";
 import {
@@ -24,9 +22,12 @@ import {
     TextInputGroupUtilities
 } from "@patternfly/react-core/dist/esm/components/TextInputGroup";
 import { Bullseye } from "@patternfly/react-core/dist/esm/layouts/Bullseye";
+import { ArrowRightIcon } from "@patternfly/react-icons/dist/esm/icons/arrow-right-icon";
 import { ExclamationCircleIcon } from "@patternfly/react-icons/dist/esm/icons/exclamation-circle-icon";
 import { EyeIcon } from "@patternfly/react-icons/dist/esm/icons/eye-icon";
 import { EyeSlashIcon } from "@patternfly/react-icons/dist/esm/icons/eye-slash-icon";
+
+import "./LoginPage.scss";
 
 const _ = cockpit.gettext;
 
@@ -35,6 +36,29 @@ export const LoginPage = () => {
     const [error, setError] = useState("");
     const [isLoading, setIsLoading] = useState(false);
     const [pinHidden, setPinHidden] = useState(true);
+    const [name, setName] = useState("Fedora");
+    const [prettyName, setPrettyName] = useState("Fedora");
+
+    // os-release is symlinked in at installation time (see Makefile) to allow
+    // fetching this info here, as cockpit.info and Anaconda's DBus os-release
+    // interfaces are only available post-authentication.
+    React.useEffect(() => {
+        const parseField = (text, field) => {
+            const m = text.match(new RegExp(`^${field}="(.*)"`, "m")) || text.match(new RegExp(`^${field}=(.*)`, "m"));
+            return m ? m[1].replace(/^"|"$/g, "") : null;
+        };
+
+        fetch("cockpit/static/os-release.anaconda")
+                .then(r => r.ok ? r.text() : null)
+                .then(t => {
+                    if (!t) return;
+                    const parsedName = parseField(t, "NAME");
+                    const parsedPrettyName = parseField(t, "PRETTY_NAME");
+                    if (parsedName) setName(parsedName);
+                    if (parsedPrettyName) setPrettyName(parsedPrettyName);
+                })
+                .catch(() => {});
+    }, []);
 
     const handleSubmit = async (event) => {
         event.preventDefault();
@@ -71,13 +95,15 @@ export const LoginPage = () => {
     };
 
     return (
-
-        <Bullseye>
-            <Card>
-                <CardTitle>{_("Enter PIN to access the installer")}</CardTitle>
+        <Bullseye className="login-page">
+            <Card className="login-card">
                 <CardBody>
-                    <Form onSubmit={handleSubmit}>
-                        <FormGroup isRequired fieldId="pin-input">
+                    <img src="cockpit/static/logo.png" alt={name} className="login-logo" />
+                    <div className="login-product-label">{prettyName}</div>
+                    <h1 className="login-title">{_("Access the remote installer")}</h1>
+                    <p className="login-subtitle">{cockpit.format(_("Install $0 on another machine using this browser."), name)}</p>
+                    <Form onSubmit={handleSubmit} className="login-form">
+                        <FormGroup isRequired fieldId="pin-input" label={_("PIN")}>
                             <TextInputGroup>
                                 <TextInputGroupMain
                                   type={pinHidden ? "password" : "text"}
@@ -97,31 +123,33 @@ export const LoginPage = () => {
                                     </Button>
                                 </TextInputGroupUtilities>
                             </TextInputGroup>
-                            {error && (
-                                <FormHelperText>
-                                    <HelperText>
-                                        <HelperTextItem variant="error" icon={<ExclamationCircleIcon />}>
-                                            {error}
-                                        </HelperTextItem>
-                                    </HelperText>
-                                </FormHelperText>
-                            )}
+                            {error
+                                ? (
+                                    <FormHelperText>
+                                        <HelperText>
+                                            <HelperTextItem variant="error" icon={<ExclamationCircleIcon />}>
+                                                {error}
+                                            </HelperTextItem>
+                                        </HelperText>
+                                    </FormHelperText>
+                                )
+                                : <div className="login-helper-text">{_("Enter the PIN for the machine you are installing.")}</div>}
                         </FormGroup>
-                        <ActionGroup>
+                        <div className="login-submit">
                             <Button
                               variant="primary"
                               type="submit"
-                              isBlock
                               isLoading={isLoading}
                               isDisabled={isLoading}
+                              icon={<ArrowRightIcon />}
+                              iconPosition="end"
                             >
-                                {_("Log in")}
+                                {_("Connect to installer")}
                             </Button>
-                        </ActionGroup>
+                        </div>
                     </Form>
                 </CardBody>
             </Card>
         </Bullseye>
-
     );
 };
