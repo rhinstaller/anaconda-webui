@@ -36,6 +36,29 @@ export const LoginPage = () => {
     const [error, setError] = useState("");
     const [isLoading, setIsLoading] = useState(false);
     const [pinHidden, setPinHidden] = useState(true);
+    const [name, setName] = useState("Fedora");
+    const [prettyName, setPrettyName] = useState("Fedora");
+
+    // os-release is symlinked in at installation time (see Makefile) to allow
+    // fetching this info here, as cockpit.info and Anaconda's DBus os-release
+    // interfaces are only available post-authentication.
+    React.useEffect(() => {
+        const parseField = (text, field) => {
+            const m = text.match(new RegExp(`^${field}="(.*)"`, "m")) || text.match(new RegExp(`^${field}=(.*)`, "m"));
+            return m ? m[1].replace(/^"|"$/g, "") : null;
+        };
+
+        fetch("cockpit/static/os-release.anaconda")
+                .then(r => r.ok ? r.text() : null)
+                .then(t => {
+                    if (!t) return;
+                    const parsedName = parseField(t, "NAME");
+                    const parsedPrettyName = parseField(t, "PRETTY_NAME");
+                    if (parsedName) setName(parsedName);
+                    if (parsedPrettyName) setPrettyName(parsedPrettyName);
+                })
+                .catch(() => {});
+    }, []);
 
     const handleSubmit = async (event) => {
         event.preventDefault();
@@ -75,10 +98,10 @@ export const LoginPage = () => {
         <Bullseye className="login-page">
             <Card className="login-card">
                 <CardBody>
-                    <img src="cockpit/static/logo.png" alt="Fedora" className="login-logo" />
-                    <div className="login-product-label">Fedora</div>
+                    <img src="cockpit/static/logo.png" alt={name} className="login-logo" />
+                    <div className="login-product-label">{prettyName}</div>
                     <h1 className="login-title">{_("Access the remote installer")}</h1>
-                    <p className="login-subtitle">{_("Install Fedora on another machine using this browser.")}</p>
+                    <p className="login-subtitle">{cockpit.format(_("Install $0 on another machine using this browser."), name)}</p>
                     <Form onSubmit={handleSubmit} className="login-form">
                         <FormGroup isRequired fieldId="pin-input" label={_("PIN")}>
                             <TextInputGroup>
