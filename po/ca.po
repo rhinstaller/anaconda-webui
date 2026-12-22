@@ -28,9 +28,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: anaconda 32.22\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 22:08+0000\n"
-"PO-Revision-Date: 2026-12-07 12:06+0000\n"
-"Last-Translator: naly zzwd <xeanhort007@gmail.com>\n"
+"POT-Creation-Date: 2026-12-22 09:32+0000\n"
+"PO-Revision-Date: 2026-12-19 02:46+0000\n"
+"Last-Translator: David Medina <dmedinacpnl@gmail.com>\n"
 "Language-Team: Catalan <https://translate.fedoraproject.org/projects/"
 "anaconda-webui/anaconda-webui/ca/>\n"
 "Language: ca\n"
@@ -38,7 +38,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: src/components/storage/installation-method/InstallationDestination.jsx:138
 #: src/components/storage/installation-method/InstallationDestination.jsx:272
@@ -51,8 +51,8 @@ msgstr "$0 $1"
 msgid "$0 ($1)"
 msgstr "$0 ($1)"
 
-#: src/components/storage/cockpit-storage-integration/CheckStorageDialog.jsx:74
 #: src/components/storage/Common.jsx:58
+#: src/components/storage/cockpit-storage-integration/CheckStorageDialog.jsx:74
 msgid "$0 error"
 msgid_plural "$0 errors"
 msgstr[0] "$0 error"
@@ -78,14 +78,14 @@ msgstr ""
 msgid "$0 is required, but only $1 is available."
 msgstr "Es requereix $0, però només hi ha $1 disponible."
 
-#: src/components/storage/cockpit-storage-integration/CheckStorageDialog.jsx:90
 #: src/components/storage/Common.jsx:74
+#: src/components/storage/cockpit-storage-integration/CheckStorageDialog.jsx:90
 msgid "$0 warning"
 msgid_plural "$0 warnings"
 msgstr[0] "$0 avís"
 msgstr[1] "$0 avisos"
 
-#: src/components/storage/StorageReview.jsx:290
+#: src/components/storage/StorageReview.jsx:400
 msgid "$0 will be deleted"
 msgstr "$0 se suprimirà"
 
@@ -139,24 +139,19 @@ msgstr "Quant a"
 msgid "Account"
 msgstr "Compte"
 
+#: src/components/storage/StorageReview.jsx:362
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:160
-#: src/components/storage/StorageReview.jsx:248
 msgid "Actions"
 msgstr "Accions"
 
 #: src/components/storage/installation-method/FCOETarget.jsx:187
-#, fuzzy
-#| msgctxt "GUI|Advanced Storage|FCoE"
-#| msgid "_Add FCoE Disk(s)"
 msgid "Add FCoE disk(s)"
-msgstr "_Afegeix disc(s) FCoE"
+msgstr "Afegeix disc/s FCoE"
 
 #: src/components/storage/installation-method/FCOETarget.jsx:86
 #: src/components/storage/installation-method/FCOETarget.jsx:151
-#, fuzzy
-#| msgid "Add iSCSI target"
 msgid "Add FCoE target"
-msgstr "Afegeix una destinació iSCSI"
+msgstr "Afegeix una destinació FCoE"
 
 #: src/components/datetime/CustomNTPModal.jsx:232
 msgid "Add another server..."
@@ -204,7 +199,7 @@ msgstr ""
 msgid "Anaconda"
 msgstr "Anaconda"
 
-#: src/index.html:20 src/login.html:8
+#: src/login.html:8 src/index.html:20
 msgid "Anaconda Web UI"
 msgstr "Interfície d'usuari web d'Anaconda"
 
@@ -300,29 +295,30 @@ msgstr "Credencials CHAP perquè la destinació autentiqui l'iniciador"
 msgid "CHAP discovery authentication"
 msgstr "Autenticació CHAP per al descobriment"
 
+#: src/components/error/Error.jsx:163
 #: src/components/localization/Keyboard.jsx:282
-#: src/components/error/Error.jsx:163 src/components/review/Hostname.jsx:127
 #: src/components/datetime/CustomNTPModal.jsx:252
+#: src/components/review/Hostname.jsx:127
+#: src/components/storage/storage-configuration/PartitioningScheme.jsx:363
 #: src/components/storage/installation-method/ISCSITarget.jsx:208
 #: src/components/storage/installation-method/ISCSITarget.jsx:314
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:229
-#: src/components/storage/installation-method/FCOETarget.jsx:195
 #: src/components/storage/installation-method/InstallationDestination.jsx:371
+#: src/components/storage/installation-method/FCOETarget.jsx:195
 #: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:72
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:382
 msgid "Cancel"
 msgstr "Cancel·la"
 
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:359
+#: src/components/storage/storage-configuration/PartitioningScheme.jsx:340
 msgid "Cannot apply this storage layout"
 msgstr "No es pot aplicar aquesta disposició d'emmagatzematge"
 
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:199
+#: src/components/storage/storage-configuration/PartitioningScheme.jsx:202
 msgid "Cannot create this layout on the selected disks"
 msgstr "No es pot crear aquesta disposició als discs seleccionats"
 
 #: src/components/review/Hostname.jsx:125
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:427
+#: src/components/storage/storage-configuration/PartitioningScheme.jsx:413
 msgid "Change"
 msgstr "Canvia"
 
@@ -344,7 +340,7 @@ msgstr "Canvia la disposició de la partició"
 msgid "Change system keyboard layout"
 msgstr "Canvia la disposició del teclat del sistema"
 
-#: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:127
+#: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:132
 msgid ""
 "Changes made here will immediately affect the system. There is no 'undo'."
 msgstr ""
@@ -354,9 +350,9 @@ msgstr ""
 msgid "Checking installation configuration..."
 msgstr "Es comprova la configuració de la instal·lació..."
 
+#: src/components/storage/storage-configuration/DiskEncryption.jsx:39
 #: src/components/storage/cockpit-storage-integration/CheckStorageDialog.jsx:481
 #: src/components/storage/cockpit-storage-integration/CheckStorageDialog.jsx:487
-#: src/components/storage/storage-configuration/DiskEncryption.jsx:39
 msgid "Checking storage configuration"
 msgstr "S'està comprovant la configuració de l'emmagatzematge"
 
@@ -368,13 +364,13 @@ msgstr "Esborrar la cerca"
 msgid "Click 'Next' again to proceed despite these warnings."
 msgstr "Torneu a fer clic a 'Següent' per continuar malgrat aquests avisos."
 
-#: src/components/storage/installation-method/InstallationDestination.jsx:376
 #: src/components/storage/installation-method/EncryptedDevices.jsx:193
+#: src/components/storage/installation-method/InstallationDestination.jsx:376
 #: src/components/network/CockpitNetworkConfiguration.jsx:64
 msgid "Close"
 msgstr "Tanca"
 
-#: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:131
+#: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:137
 msgid "Close storage editor"
 msgstr "Tanca l'editor d'emmagatzematge"
 
@@ -418,7 +414,7 @@ msgstr "Configura la xarxa"
 msgid "Configure specialized & network disks"
 msgstr "Configura discs especialitzats i de xarxa"
 
-#: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:117
+#: src/components/storage/cockpit-storage-integration/CockpitStorageIntegration.jsx:122
 msgid "Configure storage"
 msgstr "Configura l'emmagatzematge"
 
@@ -443,8 +439,8 @@ msgstr "Confirmeu la paraula de pas"
 msgid "Continue"
 msgstr "Continua"
 
-#: src/components/AnacondaWizardFooter.jsx:126
 #: src/components/installation/InstallationNonCriticalErrorDialog.jsx:43
+#: src/components/AnacondaWizardFooter.jsx:126
 msgid "Continue installation"
 msgstr "Continueu la instal·lació"
 
@@ -488,8 +484,8 @@ msgstr "Personalitzat"
 msgid "Date"
 msgstr "Data"
 
-#: src/components/datetime/DateAndTime.jsx:151
 #: src/components/datetime/index.js:21
+#: src/components/datetime/DateAndTime.jsx:151
 msgid "Date and time"
 msgstr "Data i hora"
 
@@ -497,7 +493,7 @@ msgstr "Data i hora"
 msgid "Delete partition"
 msgstr "Esborrar la partició"
 
-#: src/components/storage/StorageReview.jsx:348
+#: src/components/storage/StorageReview.jsx:458
 msgid "Deletion of certain partitions may prevent $0 from booting: $1"
 msgstr "La supressió de certes particions pot impedir que $0 arrenqui: $1"
 
@@ -521,8 +517,9 @@ msgstr "Descripció detallada del problema"
 msgid "Detected valid storage layout:"
 msgstr "S'ha detectat una disposició d'emmagatzematge vàlida:"
 
+#: src/components/storage/StorageReview.jsx:131
+#: src/components/storage/StorageReview.jsx:360
 #: src/components/storage/mount-point-mapping/MountPointMapping.jsx:614
-#: src/components/storage/StorageReview.jsx:246
 msgid "Device"
 msgstr "Dispositiu"
 
@@ -550,7 +547,7 @@ msgstr "Habilita el compte root"
 msgid "Encrypt my data"
 msgstr "Xifra les meves dades"
 
-#: src/components/storage/StorageReview.jsx:249
+#: src/components/storage/StorageReview.jsx:363
 msgid "Encrypted"
 msgstr "Xifrat"
 
@@ -611,7 +608,7 @@ msgstr "No s'ha pogut desar les disposicions"
 msgid "Fedora linux requires at least $0 of disk space."
 msgstr "Fedora linux requereix almenys $0 d'espai de disc."
 
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:320
+#: src/components/storage/storage-configuration/PartitioningScheme.jsx:301
 msgid "File system"
 msgstr "Sistema de fitxers"
 
@@ -647,7 +644,7 @@ msgstr "Nom complet"
 msgid "Full name cannot contain colon characters"
 msgstr "El nom complet no pot contenir el caràcter dos punts"
 
-#: src/components/storage/StorageReview.jsx:251
+#: src/components/storage/StorageReview.jsx:365
 msgid "Helper text"
 msgstr "Text d'ajuda"
 
@@ -748,9 +745,9 @@ msgstr "Inicialitzant..."
 msgid "Initiator name"
 msgstr "Nom de l'iniciador"
 
+#: src/components/storage/scenarios/use-free-space/index.js:27
 #: src/components/storage/scenarios/use-configured-storage/index.js:25
 #: src/components/storage/scenarios/use-configured-storage/index.js:39
-#: src/components/storage/scenarios/use-free-space/index.js:27
 msgid "Install"
 msgstr "_Instal·la"
 
@@ -758,8 +755,8 @@ msgstr "_Instal·la"
 msgid "Installation completed"
 msgstr "S'ha completat la instal·lació"
 
-#: src/components/error/Error.jsx:151
 #: src/components/installation/InstallationProgress.jsx:223
+#: src/components/error/Error.jsx:151
 msgid "Installation failed"
 msgstr "La instal·lació ha fallat"
 
@@ -775,8 +772,8 @@ msgstr "La instal·lació del sistema ha fallat"
 msgid "Installation of the system failed: $0"
 msgstr "La instal·lació del sistema ha fallat: $0"
 
-#: src/components/review/ReviewConfiguration.jsx:268
 #: src/components/source/index.js:24 src/components/source/index.js:25
+#: src/components/review/ReviewConfiguration.jsx:268
 msgid "Installation source"
 msgstr "Origen de la instal·lació"
 
@@ -869,9 +866,9 @@ msgstr "Ubicació"
 msgid "Locked devices"
 msgstr "Dispositius bloquejats"
 
+#: src/components/login/LoginPage.jsx:118
 #: src/components/storage/installation-method/ISCSITarget.jsx:184
 #: src/components/storage/installation-method/ISCSITarget.jsx:306
-#: src/components/login/LoginPage.jsx:118
 msgid "Log in"
 msgstr "Inicia _la sessió"
 
@@ -888,7 +885,7 @@ msgstr "Estableix com a actual"
 msgid "May contain letters, numbers, and dashes."
 msgstr "Pot contenir lletres, números i guions."
 
-#: src/components/storage/StorageReview.jsx:86
+#: src/components/storage/StorageReview.jsx:173
 msgid "May need more free space"
 msgstr "Pot necessitar més espai lliure"
 
@@ -918,14 +915,14 @@ msgstr ""
 msgid "Modern storage pooling"
 msgstr "Agrupament modern d'emmagatzematge"
 
+#: src/components/storage/StorageReview.jsx:134
+#: src/components/storage/StorageReview.jsx:364
 #: src/components/storage/mount-point-mapping/MountPointMapping.jsx:613
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:222
-#: src/components/storage/StorageReview.jsx:250
 msgid "Mount point"
 msgstr "Punt de muntatge"
 
-#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:611
 #: src/components/storage/scenarios/mount-point-mapping/index.js:23
+#: src/components/storage/mount-point-mapping/MountPointMapping.jsx:611
 msgid "Mount point assignment"
 msgstr "Assignació del punt de muntatge"
 
@@ -959,7 +956,7 @@ msgstr "NTS"
 msgid "Name"
 msgstr "Nom"
 
-#: src/components/storage/StorageReview.jsx:84
+#: src/components/storage/StorageReview.jsx:171
 msgid "Needs at least $0"
 msgstr "Necessita com a mínim $0"
 
@@ -967,16 +964,14 @@ msgstr "Necessita com a mínim $0"
 msgid "Network"
 msgstr "Xarxa"
 
-#: src/components/network/CockpitNetworkConfiguration.jsx:46
 #: src/components/network/index.js:20
+#: src/components/network/CockpitNetworkConfiguration.jsx:46
 msgid "Network Configuration"
 msgstr "Configuració de Xarxa"
 
 #: src/components/storage/installation-method/FCOETarget.jsx:159
-#, fuzzy
-#| msgid "Network Name"
 msgid "Network interface"
-msgstr "Nom de la xarxa"
+msgstr "Interfície de xarxa"
 
 #: src/components/error/Error.jsx:59
 msgid ""
@@ -1076,7 +1071,7 @@ msgstr "Opcions"
 msgid "Other keyboards"
 msgstr "Altres teclats"
 
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:312
+#: src/components/storage/storage-configuration/PartitioningScheme.jsx:293
 msgid "Partitioning scheme"
 msgstr "Esquema de particions"
 
@@ -1085,9 +1080,9 @@ msgid "Partitions (advanced)"
 msgstr "Particions (avançat)"
 
 #: src/components/users/Accounts.jsx:205 src/components/users/Accounts.jsx:407
+#: src/components/storage/storage-configuration/DiskEncryption.jsx:93
 #: src/components/storage/installation-method/EncryptedDevices.jsx:161
 #: src/components/storage/installation-method/EncryptedDevices.jsx:169
-#: src/components/storage/storage-configuration/DiskEncryption.jsx:93
 msgid "Passphrase"
 msgstr "Contrasenya"
 
@@ -1151,7 +1146,7 @@ msgstr "Pre-llançament"
 msgid "Prefer to report manually? $0"
 msgstr "Prefereixes informar manualment? $0"
 
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:350
+#: src/components/storage/storage-configuration/PartitioningScheme.jsx:331
 msgid "Preview"
 msgstr "Previsualització"
 
@@ -1201,10 +1196,10 @@ msgstr ""
 msgid "Real hostname must be 64 characters or less"
 msgstr "El nom d'amfitrió real ha de tenir 64 caràcters o menys"
 
+#: src/components/installation/InstallationProgress.jsx:252
 #: src/components/error/Error.jsx:140
 #: src/components/AnacondaWizardFooter.jsx:84
 #: src/components/AnacondaWizardFooter.jsx:119
-#: src/components/installation/InstallationProgress.jsx:252
 msgid "Reboot"
 msgstr "Reiniciar"
 
@@ -1345,7 +1340,7 @@ msgstr "Re-escaneja els dispositius"
 msgid "Rescanning of the disks failed."
 msgstr "No s'ha pogut tornar a escanejar els discs."
 
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:344
+#: src/components/storage/storage-configuration/PartitioningScheme.jsx:325
 msgid "Reset to defaults"
 msgstr "Restableix els valors per defecte"
 
@@ -1357,7 +1352,7 @@ msgstr "Redimensiona"
 msgid "Resize partition"
 msgstr "Redimensionar la partició"
 
-#: src/components/storage/StorageReview.jsx:354
+#: src/components/storage/StorageReview.jsx:464
 msgid "Resizing the following partitions from $0: $1"
 msgstr "S'estan redimensionant les particions següents des de $0: $1"
 
@@ -1411,9 +1406,9 @@ msgid "SSL verification"
 msgstr "Verificació SSL"
 
 #: src/components/localization/Keyboard.jsx:279
-#: src/components/review/Hostname.jsx:125
 #: src/components/datetime/CustomNTPModal.jsx:245
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:374
+#: src/components/review/Hostname.jsx:125
+#: src/components/storage/storage-configuration/PartitioningScheme.jsx:355
 msgid "Save"
 msgstr "Desa"
 
@@ -1533,8 +1528,8 @@ msgstr "Mostra la contrasenya"
 msgid "Simple and traditional layout"
 msgstr "Disposició senzilla i tradicional"
 
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:223
-#: src/components/storage/StorageReview.jsx:247
+#: src/components/storage/StorageReview.jsx:132
+#: src/components/storage/StorageReview.jsx:361
 msgid "Size"
 msgstr "Mida"
 
@@ -1555,8 +1550,8 @@ msgstr ""
 "Instal·lació de programari: s'ha completat la configuració de "
 "l'emmagatzematge. El programari s'instal·la al dispositiu."
 
-#: src/components/review/ReviewConfiguration.jsx:274
 #: src/components/software/index.js:22 src/components/software/index.js:23
+#: src/components/review/ReviewConfiguration.jsx:274
 msgid "Software selection"
 msgstr "Selecció de programari"
 
@@ -1590,9 +1585,9 @@ msgstr "Inicia el descobriment"
 msgid "Storage"
 msgstr "Emmagatzematge"
 
+#: src/components/installation/InstallationProgress.jsx:232
 #: src/components/storage/storage-configuration/index.js:20
 #: src/components/storage/storage-configuration/index.js:21
-#: src/components/installation/InstallationProgress.jsx:232
 msgid "Storage configuration"
 msgstr "Configuració d'emmagatzematge"
 
@@ -1611,7 +1606,7 @@ msgid "Storage is based on the configuration from 'Modify storage'."
 msgstr ""
 "L'emmagatzematge es basa en la configuració de 'Modifica l'emmagatzematge'."
 
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:415
+#: src/components/storage/storage-configuration/PartitioningScheme.jsx:400
 msgid "Storage layout"
 msgstr "Disposició de l'emmagatzematge"
 
@@ -1623,7 +1618,7 @@ msgstr ""
 "La disposició de l’emmagatzematge està definida pel fitxer kickstart. Es pot "
 "revisar la disposició de particions planificada en el pas de resum."
 
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:220
+#: src/components/storage/StorageReview.jsx:128
 msgid "Storage layout preview"
 msgstr "Previsualització de la disposició de l'emmagatzematge"
 
@@ -1635,7 +1630,7 @@ msgstr "El connector d'emmagatzematge ha fallat"
 msgid "Storage requirements not met"
 msgstr "No s'han complert els requisits d'emmagatzematge"
 
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:419
+#: src/components/storage/storage-configuration/PartitioningScheme.jsx:404
 msgid "Storage will be automatically configured using $0."
 msgstr "L'emmagatzematge es configurarà automàticament amb $0."
 
@@ -1647,8 +1642,8 @@ msgstr "Stratis"
 msgid "Strong"
 msgstr "Forta"
 
-#: src/components/review/ReviewConfiguration.jsx:261
 #: src/components/subscription/index.js:21
+#: src/components/review/ReviewConfiguration.jsx:261
 msgid "Subscription"
 msgstr "Subscripció"
 
@@ -1788,8 +1783,8 @@ msgstr "Això trigarà uns instants"
 msgid "Time"
 msgstr "Hora"
 
-#: src/components/review/ReviewConfiguration.jsx:253
 #: src/components/datetime/Timezone.jsx:139
+#: src/components/review/ReviewConfiguration.jsx:253
 msgid "Timezone"
 msgstr "Zona horària"
 
@@ -1813,8 +1808,8 @@ msgstr ""
 "Per a utilitzar aquesta opció, redimensioneu o suprimiu les particions "
 "existents per a alliberar almenys $0."
 
+#: src/components/storage/StorageReview.jsx:133
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:158
-#: src/components/storage/storage-configuration/PartitioningScheme.jsx:224
 msgid "Type"
 msgstr "Tipus"
 
@@ -1856,18 +1851,12 @@ msgstr ""
 "existents i mostrar més mètodes d'instal·lació."
 
 #: src/components/storage/installation-method/FCOETarget.jsx:168
-#, fuzzy
-#| msgctxt "GUI|Advanced Storage|FCoE"
-#| msgid "Use _DCB"
 msgid "Use DCB"
-msgstr "Utilitza _DCB"
+msgstr "Usa DCB"
 
 #: src/components/storage/installation-method/FCOETarget.jsx:175
-#, fuzzy
-#| msgctxt "GUI|Advanced Storage|FCoE"
-#| msgid "Use auto _VLAN"
 msgid "Use auto VLAN"
-msgstr "Utilitza auto _vlan"
+msgstr "Usa auto VLAN"
 
 #: src/components/storage/scenarios/use-configured-storage/index.js:27
 #: src/components/storage/scenarios/use-configured-storage/index.js:41
@@ -1994,9 +1983,9 @@ msgstr "pas completat"
 msgid "current step"
 msgstr "pas actual"
 
+#: src/components/storage/StorageReview.jsx:264
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:401
 #: src/components/storage/installation-method/ReclaimSpaceModal.jsx:415
-#: src/components/storage/StorageReview.jsx:168
 msgid "delete"
 msgstr "suprimeix"
 
@@ -2004,11 +1993,11 @@ msgstr "suprimeix"
 msgid "edit"
 msgstr "edita"
 
-#: src/components/storage/StorageReview.jsx:135
+#: src/components/storage/StorageReview.jsx:223
 msgid "encrypt"
 msgstr "xifra"
 
-#: src/components/storage/StorageReview.jsx:135
+#: src/components/storage/StorageReview.jsx:223
 msgid "encrypted"
 msgstr "xifrat"
 
@@ -2016,7 +2005,7 @@ msgstr "xifrat"
 msgid "extended partition"
 msgstr "Partició estesa"
 
-#: src/components/storage/StorageReview.jsx:104
+#: src/components/storage/StorageReview.jsx:192
 msgid "format as $0"
 msgstr "format com a $0"
 
@@ -2029,7 +2018,7 @@ msgstr "aquí"
 msgid "incomplete"
 msgstr "incomplet"
 
-#: src/components/storage/StorageReview.jsx:108
+#: src/components/storage/StorageReview.jsx:196
 msgid "mount"
 msgstr "munta"
 
@@ -2041,7 +2030,7 @@ msgstr "pas pendent"
 msgid "report the issue manually"
 msgstr "informar manualment del problema"
 
-#: src/components/storage/StorageReview.jsx:173
+#: src/components/storage/StorageReview.jsx:269
 msgid "resized from $0"
 msgstr "redimensionat des de $0"
 
