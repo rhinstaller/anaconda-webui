@@ -10,3 +10,20 @@
 .titlebar-close {
   display: none;
 }
+
+/* Only keep the copy and editing entries of the page context menu, the
+ * installer does not handle others like "Reload" or "Back" well. */
+#contentAreaContextMenu > :not(
+  #context-undo,
+  #context-redo,
+  #context-cut,
+  #context-copy,
+  #context-paste,
+  #context-paste-no-formatting,
+  #context-delete,
+  #context-selectall,
+  #context-copylink,
+  #context-copyimage-contents
+) {
+  display: none;
+}
