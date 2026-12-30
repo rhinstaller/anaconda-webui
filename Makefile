@@ -157,6 +157,13 @@ install: $(DIST_TEST) po/LINGUAS
 	# Staged config, not active by default — webui-desktop copies it to conf.d/ at runtime
 	mkdir -p $(DESTDIR)/usr/share/anaconda/cockpit/conf.d/
 	cp src/config/cockpit/conf.d/50-remote-auth.conf $(DESTDIR)/usr/share/anaconda/cockpit/conf.d/
+	# Logo for login screen — served via cockpit static (symlink to distro logo package)
+	# Fedora: /usr/share/pixmaps/fedora-logo.png (fedora-logos), RHEL: /usr/share/pixmaps/redhat-logo.png (redhat-logos)
+	# Downstream RHEL can change this target without touching JS code
+	ln -sf /usr/share/pixmaps/fedora-logo.png $(DESTDIR)/usr/share/cockpit/$(PACKAGE_NAME)/logo.png
+	# OS release info for login product label (anon static, pre-auth) — symlink to host os-release for runtime PRETTY_NAME
+	mkdir -p $(DESTDIR)/usr/share/cockpit/static
+	ln -sf /etc/os-release $(DESTDIR)/usr/share/cockpit/static/os-release.anaconda
 
 dist: $(TARFILE)
 	@ls -1 $(TARFILE)

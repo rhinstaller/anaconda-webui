@@ -1,0 +1,103 @@
+// adapted from https://smckinno.github.io/anaconda-webui-ux/preview.css
+// referenced classes are present on that page
+.login-page {
+  background-color: var(--pf-t--global--background--color--100);
+
+  .login-card {
+    box-sizing: border-box;
+    width: min(600px, 100vw - 40px);
+    max-width: 600px;
+    border: 1px solid var(--pf-t--global--border--color--default);
+    border-radius: 16px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.13);
+    padding: 56px 64px 60px;
+  }
+
+  .login-card .pf-v6-c-card__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .login-logo {
+    height: 64px;
+    width: auto;
+    margin-bottom: 18px;
+  }
+
+  // .pin-access-eyebrow: not uppercase, large bottom margin before title
+  .login-product-label {
+    margin: 0 0 44px;
+    color: var(--pf-t--global--text--color--subtle);
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  // .welcome-card.pin-access h1
+  // Override --ct-heading-font-size: Cockpit's global
+  // `h1:not([class*=pf-]):not([data-pf-content=true])` rule (pkg/lib) has
+  // higher specificity than a single class selector and would otherwise
+  // force this h1 to --pf-t--global--font--size--4xl (36px).
+  .login-title {
+    --ct-heading-font-size: 24px;
+    margin: 0 0 8px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 32px;
+    color: var(--pf-t--global--text--color--regular);
+    text-align: center;
+  }
+
+  // .welcome-copy, with .pin-access override (margin-top: 0)
+  .login-subtitle {
+    max-width: 420px;
+    margin: 0 auto 24px;
+    color: var(--pf-t--global--text--color--subtle);
+    font-size: 16px;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  // .pin-access form: narrow, left-aligned
+  .login-form {
+    width: min(100%, 254px);
+    margin-inline: auto;
+    text-align: left;
+
+    .pf-v6-c-form__label-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--pf-t--global--text--color--regular);
+    }
+    // .pin-access-visibility
+    .pf-v6-c-text-input-group__utilities .pf-v6-c-button {
+      flex: 0 0 44px;
+      border-radius: 6px;
+    }
+  }
+
+  // .pin-access-helper
+  .login-helper-text {
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--pf-t--global--text--color--regular);
+  }
+
+  // .pin-access-actions
+  .login-submit {
+    display: flex;
+    justify-content: center;
+    margin-top: 51px;
+  }
+
+  // .pin-access-actions button / .pin-access-submit
+  .login-submit .pf-v6-c-button {
+    min-height: 41px;
+    padding: 8px 25px;
+    border-radius: 24px;
+    font-size: 15px;
+  }
+}
