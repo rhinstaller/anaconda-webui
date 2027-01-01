@@ -142,11 +142,11 @@ class VirtInstallMachineCase(MachineCase):
             self.allow_browser_errors(".*client closed.*")
             self.allow_browser_errors(".*Server has closed the connection.*")
 
-    def add_disk(self, size, backing_file=None, target="vda"):
+    def add_disk(self, size, backing_file=None, target="vda", options=""):
         image = self._create_disk_image(size, backing_file=backing_file)
         subprocess.check_call([
             "virt-xml", "-c",  "qemu:///session", self.machine.label,
-            "--update", "--add-device", "--disk", f"{image},format=qcow2,target={target}"
+            "--update", "--add-device", "--disk", f"{image},format=qcow2,target={target}{options}"
         ])
 
         return image

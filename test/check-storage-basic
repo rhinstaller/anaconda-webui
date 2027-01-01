@@ -7,6 +7,7 @@ import os
 
 from anacondalib import VirtInstallMachineCase, disk_images, pixel_tests_ignore
 from installer import Installer
+from review import Review
 from storage import Storage
 from testlib import nondestructive, test_main  # pylint: disable=import-error
 from utils import check_cockpit_module_js_error
@@ -105,6 +106,48 @@ class TestStorageBasic(VirtInstallMachineCase):
         s.check_disk_selected("vda", selected=True)
         s.check_disk_selected(dev, selected=False)
         i.check_next_disabled(False)
+
+    def testDiskIdentity(self):
+        """
+        Description:
+            Test that disks of the same model and size can be told apart
+
+        Expected results:
+            - The serial number of each disk is shown in the disk selection dialog,
+              for the selected disks and in the review
+            - Nothing is shown for a disk without a serial number
+        """
+        b = self.browser
+        i = Installer(b, self.machine)
+        s = Storage(b, self.machine)
+        r = Review(b, self.machine)
+
+        i.open()
+        i.reach(i.steps.INSTALLATION_METHOD)
+        s.check_disk_serial("vda", "")
+
+        # Two identical USB disks. udev reports their serial as "QEMU_QEMU_HARDDISK_<serial>-0:0"
+        disks = {"sda": "FIRST123", "sdb": "SECOND456"}
+        for dev, serial in disks.items():
+            image = self.add_disk(15, target=dev, options=f",bus=usb,serial={serial}")
+            self.addCleanup(self.rem_disk, image)
+            self.machine.execute(f"until test -b /dev/{dev}; do sleep 1; done")
+        s.udevadm_settle()
+        s.rescan_disks(["vda", *disks])
+
+        b.click(f"#{i.steps.INSTALLATION_METHOD}-change-destination-button")
+        for dev, serial in disks.items():
+            b.wait_in_text(f"#{i.steps.INSTALLATION_METHOD}-disk-selection-menu-item-{dev}", f"Serial number: {serial}")
+        b.wait_not_in_text(f"#{i.steps.INSTALLATION_METHOD}-disk-selection-menu-item-vda", "Serial number")
+        b.click(f"#{i.steps.INSTALLATION_METHOD}-change-destination-modal button:contains('Cancel')")
+
+        s.select_disks([("vda", False), ("sda", True), ("sdb", True)])
+        for dev, serial in disks.items():
+            s.check_disk_serial(dev, serial)
+
+        i.reach(i.steps.REVIEW)
+        for dev, serial in disks.items():
+            r.check_disk_serial(dev, serial)
 
     def _testScenarioSelection_partition_disk(self):
         # rhbz#2164792: reference a device which is not on any of the usable disks

@@ -135,6 +135,33 @@ export const getDeviceChildren = ({ device, deviceData }) => {
     }, []);
 };
 
+/* Get the serial number of a disk
+ *
+ * The backend reports ID_SERIAL from udev. It usually has the model in front of
+ * the number, and a USB address or an NVMe namespace behind it. The model alone
+ * means that the disk has no serial number.
+ * @param {Object} device - The device data object
+ * @returns {string} empty if the disk reports no serial number
+ */
+export const getDiskSerial = (device) => {
+    const normalize = value => (value || "").trim().replace(/[\s_]+/g, "_");
+    const model = normalize(device?.attrs?.v?.model);
+    const serial = normalize(device?.attrs?.v?.serial).replace(/-\d+:\d+$/, "");
+
+    if (!model) {
+        return serial;
+    }
+    if (serial.endsWith(model)) {
+        return "";
+    }
+    if (device.name.v.startsWith("nvme") && serial.startsWith(model + "_")) {
+        return serial.slice(model.length + 1).replace(/_\d+$/, "");
+    }
+    // The kernel cuts the model of SCSI, SATA and USB disks to 16 characters,
+    // so it can not be used to find where the serial number starts.
+    return serial.split("_").pop();
+};
+
 /* Check if a device is encrypted (LUKS format or encrypted Stratis pool)
  * @param {Object} device - The device data object
  * @returns {boolean}

@@ -13,6 +13,7 @@ import {
     checkDeviceOnStorageType,
     getDeviceAncestors,
     getDeviceChildren,
+    getDiskSerial,
     getParentPartitions,
     isBootloaderDevice,
     isOnEncryptedDevice,
@@ -140,9 +141,16 @@ const PreviewTable = ({ rows }) => (
     />
 );
 
-const getDiskHeading = (disk, deviceData) => (
-    <span id={`disk-${disk}`}>{cockpit.format_bytes(deviceData.size.v)} {disk} {"(" + deviceData.description.v + ")"}</span>
-);
+const getDiskHeading = (disk, deviceData) => {
+    const serial = getDiskSerial(deviceData);
+
+    return (
+        <>
+            <span id={`disk-${disk}`}>{cockpit.format_bytes(deviceData.size.v)} {disk} {"(" + deviceData.description.v + ")"}</span>
+            {serial && <>{" "}<span id={`disk-${disk}-serial`}>{cockpit.format(_("Serial number: $0"), serial)}</span></>}
+        </>
+    );
+};
 
 const getDiskContent = ({
     actions,
