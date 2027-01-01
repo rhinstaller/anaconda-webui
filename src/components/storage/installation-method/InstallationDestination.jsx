@@ -71,6 +71,31 @@ const DiskSerial = ({ device }) => {
     return serial ? cockpit.format(_("Serial number: $0"), serial) : null;
 };
 
+const DiskContents = ({ device }) => {
+    const devices = useOriginalDevices();
+    const partitions = (devices[device]?.children.v || []).filter(child => devices[child]?.type.v === "partition");
+    const diskFormat = devices[device]?.formatData.type.v;
+    // A disk can also hold a file system, LVM or RAID without a partition table
+    const diskIsFormatted = diskFormat && diskFormat !== "disklabel";
+    const contents = partitions.length === 0 && diskIsFormatted ? [device] : partitions;
+
+    if (contents.length === 0) {
+        return null;
+    }
+
+    return cockpit.format(_("Contents: $0"), contents.map(content => {
+        const { formatData, size } = devices[content];
+        const label = formatData.attrs?.v?.label;
+        const description = formatData.description.v;
+
+        return cockpit.format(
+            _("$0 ($1)"),
+            label ? cockpit.format("$0, $1", label, description) : description,
+            cockpit.format_bytes(size.v)
+        );
+    }).join("; "));
+};
+
 const LocalDisksSelect = ({
     dispatch,
     idPrefix,
@@ -152,6 +177,9 @@ const LocalDisksSelect = ({
                                           </FlexItem>
                                           <FlexItem>
                                               <DiskSerial device={disk} />
+                                          </FlexItem>
+                                          <FlexItem>
+                                              <DiskContents device={disk} />
                                           </FlexItem>
                                       </Flex>
                                   }
@@ -289,6 +317,9 @@ export const InstallationDestination = ({
                             </FlexItem>
                             <FlexItem className={idPrefix + "-target-disk-serial"}>
                                 <DiskSerial device={disk} />
+                            </FlexItem>
+                            <FlexItem className={idPrefix + "-target-disk-contents"}>
+                                <DiskContents device={disk} />
                             </FlexItem>
                         </Flex>
                     ))}

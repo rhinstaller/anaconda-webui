@@ -116,6 +116,7 @@ class TestStorageBasic(VirtInstallMachineCase):
             - The serial number of each disk is shown in the disk selection dialog,
               for the selected disks and in the review
             - Nothing is shown for a disk without a serial number
+            - The contents of each disk are shown, and nothing for an empty disk
         """
         b = self.browser
         i = Installer(b, self.machine)
@@ -125,6 +126,7 @@ class TestStorageBasic(VirtInstallMachineCase):
         i.open()
         i.reach(i.steps.INSTALLATION_METHOD)
         s.check_disk_serial("vda", "")
+        s.check_disk_contents("vda", "")
 
         # Two identical USB disks. udev reports their serial as "QEMU_QEMU_HARDDISK_<serial>-0:0"
         disks = {"sda": "FIRST123", "sdb": "SECOND456"}
@@ -132,6 +134,9 @@ class TestStorageBasic(VirtInstallMachineCase):
             image = self.add_disk(15, target=dev, options=f",bus=usb,serial={serial}")
             self.addCleanup(self.rem_disk, image)
             self.machine.execute(f"until test -b /dev/{dev}; do sleep 1; done")
+        # One disk with partitions, one with a file system directly on it
+        s.partition_disk("/dev/sda", [("1GiB", "ext4", "-F", "-L BACKUP"), ("2GiB", "xfs")])
+        self.machine.execute("mkfs.ext4 -F -L MEDIA /dev/sdb")
         s.udevadm_settle()
         s.rescan_disks(["vda", *disks])
 
@@ -144,6 +149,8 @@ class TestStorageBasic(VirtInstallMachineCase):
         s.select_disks([("vda", False), ("sda", True), ("sdb", True)])
         for dev, serial in disks.items():
             s.check_disk_serial(dev, serial)
+        s.check_disk_contents("sda", "BACKUP, ext4 (1.07 GB); xfs (2.15 GB)")
+        s.check_disk_contents("sdb", "MEDIA, ext4 (16.1 GB)")
 
         i.reach(i.steps.REVIEW)
         for dev, serial in disks.items():
