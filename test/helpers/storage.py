@@ -49,6 +49,20 @@ class StorageDestination():
         if size is not None:
             self.browser.wait_in_text(f"#{INSTALLATION_METHOD}-target-disk-{disk}", size)
 
+    def check_disk_serial(self, disk, serial):
+        disk_selector = f"#{INSTALLATION_METHOD}-target-disk-{disk}"
+        if serial:
+            self.browser.wait_text(f"{disk_selector} .{INSTALLATION_METHOD}-target-disk-serial", f"Serial number: {serial}")
+        else:
+            self.browser.wait_not_in_text(disk_selector, "Serial number")
+
+    def check_disk_contents(self, disk, contents):
+        disk_selector = f"#{INSTALLATION_METHOD}-target-disk-{disk}"
+        if contents:
+            self.browser.wait_text(f"{disk_selector} .{INSTALLATION_METHOD}-target-disk-contents", f"Contents: {contents}")
+        else:
+            self.browser.wait_not_in_text(disk_selector, "Contents")
+
     def check_os_detected(self, disk, value, detected=True):
         disk_sel_selector = f"#{INSTALLATION_METHOD}-target-disk-{disk}"
         if detected:

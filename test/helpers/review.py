@@ -83,6 +83,9 @@ class Review(NetworkDBus, StorageDBus):
     def check_disk(self, disk, text, prefix=""):
         self.browser.wait_text(f"{prefix} #disk-{disk}", text)
 
+    def check_disk_serial(self, disk, serial, prefix=""):
+        self.browser.wait_text(f"{prefix} #disk-{disk}-serial", f"Serial number: {serial}")
+
     def check_disk_row(
         self,
         disk,

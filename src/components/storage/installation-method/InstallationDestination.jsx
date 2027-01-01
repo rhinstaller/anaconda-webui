@@ -20,7 +20,7 @@ import { setBootloaderDrive } from "../../../apis/storage_bootloader.js";
 import { setSelectedDisks } from "../../../apis/storage_disks_selection.js";
 
 import { debug as loggerDebug } from "../../../helpers/log.js";
-import { getDeviceChildren, rescanDevices, selectDefaultDisks } from "../../../helpers/storage.js";
+import { getDeviceChildren, getDiskSerial, rescanDevices, selectDefaultDisks } from "../../../helpers/storage.js";
 import { checkIfArraysAreEqual } from "../../../helpers/utils.js";
 
 import { StorageContext } from "../../../contexts/Common.jsx";
@@ -62,6 +62,38 @@ const DeviceExistingInstallation = ({ device }) => {
             existingSystemsOnDevice.map(system => system["os-name"].v).join(", ")
         )
     );
+};
+
+const DiskSerial = ({ device }) => {
+    const devices = useOriginalDevices();
+    const serial = getDiskSerial(devices[device]);
+
+    return serial ? cockpit.format(_("Serial number: $0"), serial) : null;
+};
+
+const DiskContents = ({ device }) => {
+    const devices = useOriginalDevices();
+    const partitions = (devices[device]?.children.v || []).filter(child => devices[child]?.type.v === "partition");
+    const diskFormat = devices[device]?.formatData.type.v;
+    // A disk can also hold a file system, LVM or RAID without a partition table
+    const diskIsFormatted = diskFormat && diskFormat !== "disklabel";
+    const contents = partitions.length === 0 && diskIsFormatted ? [device] : partitions;
+
+    if (contents.length === 0) {
+        return null;
+    }
+
+    return cockpit.format(_("Contents: $0"), contents.map(content => {
+        const { formatData, size } = devices[content];
+        const label = formatData.attrs?.v?.label;
+        const description = formatData.description.v;
+
+        return cockpit.format(
+            _("$0 ($1)"),
+            label ? cockpit.format("$0, $1", label, description) : description,
+            cockpit.format_bytes(size.v)
+        );
+    }).join("; "));
 };
 
 const LocalDisksSelect = ({
@@ -142,6 +174,12 @@ const LocalDisksSelect = ({
                                           </FlexItem>
                                           <FlexItem>
                                               <DeviceExistingInstallation device={disk} />
+                                          </FlexItem>
+                                          <FlexItem>
+                                              <DiskSerial device={disk} />
+                                          </FlexItem>
+                                          <FlexItem>
+                                              <DiskContents device={disk} />
                                           </FlexItem>
                                       </Flex>
                                   }
@@ -276,6 +314,12 @@ export const InstallationDestination = ({
                             </FlexItem>
                             <FlexItem className={idPrefix + "-target-disk-existing-os"}>
                                 <DeviceExistingInstallation device={disk} />
+                            </FlexItem>
+                            <FlexItem className={idPrefix + "-target-disk-serial"}>
+                                <DiskSerial device={disk} />
+                            </FlexItem>
+                            <FlexItem className={idPrefix + "-target-disk-contents"}>
+                                <DiskContents device={disk} />
                             </FlexItem>
                         </Flex>
                     ))}
