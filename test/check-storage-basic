@@ -130,8 +130,9 @@ class TestStorageBasic(VirtInstallMachineCase):
 
         # Two identical USB disks. udev reports their serial as "QEMU_QEMU_HARDDISK_<serial>-0:0"
         disks = {"sda": "FIRST123", "sdb": "SECOND456"}
-        for dev, serial in disks.items():
-            image = self.add_disk(15, target=dev, options=f",bus=usb,serial={serial}")
+        # The installer ISO already uses the "sda" target in libvirt, but it is sr0 in the guest
+        for target, (dev, serial) in zip(("sdb", "sdc"), disks.items(), strict=True):
+            image = self.add_disk(15, target=target, options=f",bus=usb,serial={serial}")
             self.addCleanup(self.rem_disk, image)
             self.machine.execute(f"until test -b /dev/{dev}; do sleep 1; done")
         # One disk with partitions, one with a file system directly on it
